@@ -1,0 +1,97 @@
+{
+  "name": "factual",
+  "description": "Questions with one settled answer.",
+  "tasks": [
+    {
+      "id": "factual-01",
+      "prompt": "What is the capital city of Australia? Answer with just the city name.",
+      "grader": {
+        "type": "text",
+        "accept": [
+          "Canberra"
+        ]
+      }
+    },
+    {
+      "id": "factual-02",
+      "prompt": "How many sides does a hexagon have? Answer with just the number.",
+      "grader": {
+        "type": "number",
+        "answer": 6
+      }
+    },
+    {
+      "id": "factual-03",
+      "prompt": "What is the chemical formula for table salt? Answer with just the formula.",
+      "grader": {
+        "type": "text",
+        "accept": [
+          "NaCl"
+        ]
+      }
+    },
+    {
+      "id": "factual-04",
+      "prompt": "In what year did World War II end? Answer with just the number.",
+      "grader": {
+        "type": "number",
+        "answer": 1945
+      }
+    },
+    {
+      "id": "factual-05",
+      "prompt": "What is the speed of light in a vacuum, in metres per second? Answer with just the number.",
+      "grader": {
+        "type": "number",
+        "answer": 299792458
+      }
+    },
+    {
+      "id": "factual-06",
+      "prompt": "Who wrote the novel Pride and Prejudice? Answer with just the author's name.",
+      "grader": {
+        "type": "text",
+        "accept": [
+          "Jane Austen",
+          "Austen"
+        ]
+      }
+    },
+    {
+      "id": "factual-07",
+      "prompt": "What is the largest planet in the solar system? Answer with just the name.",
+      "grader": {
+        "type": "text",
+        "accept": [
+          "Jupiter"
+        ]
+      }
+    },
+    {
+      "id": "factual-08",
+      "prompt": "What is the atomic number of iron? Answer with just the number.",
+      "grader": {
+        "type": "number",
+        "answer": 26
+      }
+    },
+    {
+      "id": "factual-09",
+      "prompt": "How many bones does an adult human usually have? Answer with just the number.",
+      "grader": {
+        "type": "number",
+        "answer": 206
+      }
+    },
+    {
+      "id": "factual-10",
+      "prompt": "Which programming language did Guido van Rossum create? Answer with just the name.",
+      "grader": {
+        "type": "text",
+        "accept": [
+          "Python"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local model benchmark</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #ffffff; --ink: #191919; --soft: #5f5f5f; --line: #e4e4e4; --panel: #f6f6f5;
+  --blue: #257de0; --good: #00760f; --bad: #c22f30; --wait: #8a5a00;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #191919; --ink: #efefef; --soft: #a3a3a3; --line: #343434; --panel: #222222;
+    --blue: #338ced; --good: #4cc45c; --bad: #f07c7c; --wait: #e0aa3e;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--page); color: var(--ink); line-height: 1.5; font-size: 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari",
+    "Noto Sans Malayalam", "Noto Sans Telugu", "Noto Sans Tamil", "Nirmala UI", sans-serif;
+}
+main { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .4rem; letter-spacing: -.015em; }
+h2 { font-size: 1.2rem; margin: 3rem 0 .25rem; }
+p { margin: 0 0 1rem; max-width: 44rem; }
+.soft { color: var(--soft); }
+.small { font-size: .875rem; }
+
+.plot { display: grid; grid-template-columns: max-content 1fr 3.2rem; gap: .55rem 1rem;
+  align-items: center; margin-top: 1rem; }
+.plot .name { font-weight: 600; }
+.plot .value { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+.track { position: relative; height: 1.6rem;
+  background: linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat; }
+.track i { position: absolute; top: 50%; background: var(--blue); }
+.track .span { height: 6px; margin-top: -3px; border-radius: 3px; opacity: .32; }
+.track .dot { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--page); }
+.axis { position: relative; height: 1.1rem; color: var(--soft); font-size: .8rem; }
+.axis span { position: absolute; transform: translateX(-50%); }
+
+.scroll { overflow-x: auto; margin-top: .75rem; }
+table { border-collapse: separate; border-spacing: 2px; width: 100%; }
+th { font-weight: 500; color: var(--soft); text-align: right; padding: .3rem .6rem;
+  font-size: .875rem; white-space: nowrap; }
+td { padding: .45rem .6rem; text-align: right; font-variant-numeric: tabular-nums;
+  white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+td:first-child { font-weight: 600; }
+td.heat { border-radius: 3px;
+  background: color-mix(in oklab, var(--blue) calc(var(--v) * 60%), var(--panel)); }
+table.even { table-layout: fixed; min-width: 36rem; }
+table.even th:first-child { width: 9.5rem; }
+ul.plain { margin: .5rem 0 1rem; padding-left: 1.2rem; max-width: 44rem; }
+
+.filters { display: flex; flex-wrap: wrap; gap: .75rem; margin: .9rem 0; align-items: end; }
+.filters label { font-size: .8rem; color: var(--soft); display: grid; gap: .2rem; }
+select { font: inherit; font-size: .95rem; color: var(--ink); background: var(--page);
+  border: 1px solid var(--line); border-radius: 6px; padding: .4rem .5rem; max-width: 15rem; }
+details.item { border-top: 1px solid var(--line); }
+details.item > summary { cursor: pointer; padding: .6rem 0; display: grid;
+  grid-template-columns: 4.6rem 1fr auto; gap: .75rem; list-style: none; align-items: baseline; }
+details.item > summary::-webkit-details-marker { display: none; }
+details.item > summary:hover .q, details.item[open] > summary .q { text-decoration: underline;
+  text-underline-offset: .2em; text-decoration-color: var(--soft); }
+.q { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mark { font-weight: 600; font-variant-numeric: tabular-nums; }
+.mark.right { color: var(--good); } .mark.wrong { color: var(--bad); }
+.mark.none { color: var(--wait); }
+.body { padding: 0 0 1.1rem; }
+.body h3 { font-size: .8rem; color: var(--soft); font-weight: 500; margin: .7rem 0 .2rem; }
+pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel);
+  border-radius: 6px; padding: .75rem .9rem; font-size: .9rem; line-height: 1.5;
+  font-family: ui-monospace, "SF Mono", Consolas, "Noto Sans Mono", "Noto Sans Devanagari",
+    "Noto Sans Malayalam", "Noto Sans Telugu", "Noto Sans Tamil", "Nirmala UI", monospace; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 3px; }
+@media (max-width: 40rem) {
+  main { padding-top: 1.5rem; }
+  .plot { grid-template-columns: 1fr 3.2rem; gap: .1rem .75rem; }
+  .plot .name { grid-column: 1 / -1; margin-top: .5rem; }
+  .plot .axis-pad { display: none; }
+  details.item > summary { grid-template-columns: 4.2rem 1fr; }
+  details.item > summary .who { display: none; }
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const DATA = /*DATA*/null;
+
+const el = (tag, props = {}, ...kids) => {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "style") for (const [s, x] of Object.entries(v)) node.style.setProperty(s, x);
+    else if (k in node) node[k] = v;
+    else node.setAttribute(k, v);
+  }
+  node.append(...kids.filter((k) => k !== null && k !== undefined));
+  return node;
+};
+const pct = (v) => (v === null || v === undefined ? "–" : `${Math.round(v * 100)}%`);
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+const short = (s) => s.replace(/:latest$/, "");
+const app = document.getElementById("app");
+const add = (...nodes) => app.append(...nodes);
+const h2 = (text) => el("h2", {}, text);
+const note = (text) => el("p", { className: "soft" }, text);
+
+function header() {
+  const m = DATA.machine || {};
+  const parts = [
+    `${DATA.models.length} models`, `${DATA.tasks.length} tasks`,
+    m.cpu && `${m.cpu}, ${m.cores} cores`, m.memory_gb && `${m.memory_gb} GB memory`,
+    DATA.ollama && `Ollama ${DATA.ollama}`, DATA.written.slice(0, 10),
+  ].filter(Boolean);
+  add(el("h1", {}, "Local model benchmark"), note(parts.join(" · ")));
+}
+
+function scores() {
+  add(h2("Overall score"), note(
+    "The average of the suite scores. The bar is the 95% range. With this few tasks it is wide, so " +
+    "models whose bars overlap may be equally good."));
+  const plot = el("div", { className: "plot" });
+  for (const m of DATA.models) {
+    const track = el("div", { className: "track" });
+    if (m.overall !== null) {
+      const [low, high] = m.interval;
+      track.title = `${short(m.name)}: ${pct(m.overall)}, range ${pct(low)} to ${pct(high)}`;
+      track.append(
+        el("i", { className: "span", style: { left: `${low * 100}%`, width: `${(high - low) * 100}%` } }),
+        el("i", { className: "dot", style: { left: `${m.overall * 100}%` } }));
+    }
+    plot.append(el("div", { className: "name" }, short(m.name)), track,
+      el("div", { className: "value" }, pct(m.overall)));
+  }
+  const axis = el("div", { className: "axis" });
+  for (const x of [0, 25, 50, 75, 100])
+    axis.append(el("span", { style: { left: `${x}%` } }, `${x}%`));
+  plot.append(el("div", { className: "axis-pad" }), axis, el("div"));
+  add(plot);
+}
+
+function comparisons() {
+  if (!DATA.comparisons.length) return;
+  const clear = DATA.comparisons.filter((c) => c.clear);
+  add(h2("Which gaps are bigger than chance"));
+  if (!clear.length) {
+    add(note("None. Every gap between these models is small enough to be luck."));
+    return;
+  }
+  const list = el("ul", { className: "plain" });
+  for (const m of DATA.models) {
+    const beaten = clear.filter((c) => c.better === m.name).map((c) => short(c.worse));
+    if (beaten.length) list.append(el("li", {}, el("b", {}, short(m.name)),
+      ` beats ${beaten.length > 1 ? beaten.slice(0, -1).join(", ") + " and " : ""}${beaten.at(-1)}`));
+  }
+  const rest = DATA.comparisons.length - clear.length;
+  add(list, note((rest ? `The other ${rest} ${rest === 1 ? "gap" : "gaps"} could be luck. ` : "") +
+    "Each pair was tested on the tasks both models were graded on, with a correction for " +
+    "testing many pairs."));
+}
+
+function heat(title, text, columns, get, count) {
+  add(h2(title), note(text));
+  const head = el("tr", {}, el("th", { scope: "col" }, "Model"),
+    ...columns.map(([, label]) => el("th", { scope: "col" }, label)));
+  const body = DATA.models.map((m) => el("tr", {}, el("td", {}, short(m.name)),
+    ...columns.map(([key, label]) => {
+      const v = get(m)[key];
+      if (v === null || v === undefined) return el("td", { className: "soft" }, "–");
+      return el("td", { className: "heat", style: { "--v": v },
+        title: `${short(m.name)}, ${label}: ${pct(v)} over ${count(m, key)} tasks` }, pct(v));
+    })));
+  add(el("div", { className: "scroll" }, el("table", { className: "even" }, el("thead", {}, head),
+    el("tbody", {}, ...body))));
+}
+
+function speed() {
+  add(h2("Speed and memory"), note(
+    "Typical values for one question at a time, with the model already loaded. They depend on " +
+    "this machine."));
+  const rows = DATA.models.map((m) => el("tr", {},
+    el("td", {}, short(m.name)),
+    el("td", {}, m.tokens_per_s ? m.tokens_per_s.toFixed(1) : "–"),
+    el("td", {}, m.ttft_ms ? `${(m.ttft_ms / 1000).toFixed(2)} s` : "–"),
+    el("td", {}, m.info.memory_mb ? `${(m.info.memory_mb / 1024).toFixed(1)} GB` : "–"),
+    el("td", {}, m.info.parameters), el("td", {}, m.info.quantization)));
+  const head = ["Model", "Tokens per second", "Time to first token", "Memory", "Size", "Precision"];
+  add(el("div", { className: "scroll" }, el("table", {},
+    el("thead", {}, el("tr", {}, ...head.map((t) => el("th", { scope: "col" }, t)))),
+    el("tbody", {}, ...rows))));
+}
+
+function judge() {
+  const missing = DATA.models.reduce((n, m) => n + m.ungraded, 0);
+  const j = DATA.judge;
+  if (!j && !missing) return;
+  add(h2("How far to trust the marking"));
+  if (j) {
+    add(el("p", {}, `Summaries were marked by another model, ${short(j.name)}. On answers with a known ` +
+      `verdict it was right ${pct(j.balanced_accuracy)} of the time.` +
+      (j.trusted ? "" : ` That is below the ${pct(j.pass_mark)} pass mark, so treat those scores with care.`)));
+    if (DATA.models.some((m) => m.name === j.name))
+      add(el("p", {}, `${short(j.name)} is also one of the models tested, so it marked its own summaries.`));
+  }
+  add(el("p", {}, missing
+    ? `${missing} answers could not be graded. They are left out of the scores rather than guessed.`
+    : "Every answer was graded."));
+}
+
+function browser() {
+  add(h2("Every answer"));
+  const tasks = Object.fromEntries(DATA.tasks.map((t) => [t.id, t]));
+  const all = DATA.models.flatMap((m) => m.answers.map((a) => ({ ...a, model: m.name, t: tasks[a.task] })));
+  const pick = (label, options) => {
+    const s = el("select", {}, ...options.map(([v, text]) => el("option", { value: v }, text)));
+    s.addEventListener("change", draw);
+    return [s, el("label", {}, label, s)];
+  };
+  const [model, l1] = pick("Model", [["", "All models"], ...DATA.models.map((m) => [m.name, short(m.name)])]);
+  const [suite, l2] = pick("Suite", [["", "All suites"], ...DATA.suites.map((s) => [s, cap(s)])]);
+  const [state, l3] = pick("Result", [["wrong", "Wrong"], ["part", "Partly right"], ["right", "Right"],
+    ["none", "Not graded"], ["", "Everything"]]);
+  const stateOf = (a) => (a.score === null ? "none" : a.score === 1 ? "right" : a.score === 0 ? "wrong" : "part");
+  const count = el("p", { className: "soft small", role: "status" });
+  const list = el("div");
+  add(el("div", { className: "filters" }, l1, l2, l3), count, list);
+  let shown;
+  const more = el("button", { type: "button" }, "Show more");
+  more.addEventListener("click", () => { shown += 60; paint(); });
+
+  function item(a) {
+    const s = stateOf(a);
+    const word = { right: "Right", wrong: "Wrong", none: "Ungraded" }[s] || pct(a.score);
+    const box = el("details", { className: "item" }, el("summary", {},
+      el("span", { className: `mark ${s}` }, word),
+      el("span", { className: "q" }, a.t.prompt.split("\n").filter(Boolean).slice(-1)[0]),
+      el("span", { className: "soft small who" }, short(a.model))));
+    box.addEventListener("toggle", () => {
+      if (box.childElementCount > 1) return;
+      const body = el("div", { className: "body" },
+        el("h3", {}, "Question"), el("pre", {}, a.t.prompt),
+        el("h3", {}, `Answer from ${short(a.model)}`), el("pre", {}, a.text ?? "(no answer)"),
+        el("h3", {}, "Grade"), el("div", {}, cap(a.reason) + (a.finished === false ? ". The answer hit the length limit." : "")));
+      if (a.missed.length) body.append(el("h3", {}, "Points missed"),
+        el("ul", { className: "plain" }, ...a.missed.map((p) => el("li", {}, p))));
+      box.append(body);
+    });
+    return box;
+  }
+  let found = [];
+  function paint() {
+    list.replaceChildren(...found.slice(0, shown).map(item));
+    if (found.length > shown) list.append(more);
+  }
+  function draw() {
+    found = all.filter((a) => (!model.value || a.model === model.value) &&
+      (!suite.value || a.t.suite === suite.value) && (!state.value || stateOf(a) === state.value));
+    count.textContent = `${found.length} of ${all.length} answers`;
+    shown = 60;
+    paint();
+  }
+  draw();
+}
+
+if (DATA && DATA.models.length) {
+  document.title = `Benchmark of ${DATA.models.length} local models`;
+  const tally = (test) => (m, key) => m.answers.filter((a) => a.score !== null &&
+    test(DATA.tasks.find((t) => t.id === a.task), key)).length;
+  header(); scores(); comparisons();
+  heat("Score by suite", "A stronger colour is a better score.", DATA.suites.map((s) => [s, cap(s)]),
+    (m) => m.suites, tally((t, key) => t.suite === key));
+  if (Object.keys(DATA.languages).length)
+    heat("Score by language", "The same eight questions in each language. The translations were " +
+      "drafted by a machine and have not been checked by native speakers yet.",
+      Object.entries(DATA.languages), (m) => m.languages,
+      tally((t, key) => t.suite === "languages" && t.lang === key));
+  speed(); judge(); browser();
+} else {
+  add(el("h1", {}, "Nothing to show yet"), note("Run llmbench first."));
+}
+</script>
+</body>
+</html>

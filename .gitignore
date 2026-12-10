@@ -1,16 +1,13 @@
-# Node
-node_modules/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
 dist/
 .env
 
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-venv/
-env/
-.env
-
-# OS
-.DS_Store
-Thumbs.db
+# Results stay on your machine. The published ones live in examples/.
+/results/

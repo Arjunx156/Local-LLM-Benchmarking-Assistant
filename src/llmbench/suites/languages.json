@@ -1,0 +1,736 @@
+{
+  "name": "languages",
+  "description": "The same eight questions in English, Hindi, Malayalam, Telugu and Tamil.",
+  "tasks": [
+    {
+      "id": "languages-en-change",
+      "lang": "en",
+      "group": "change",
+      "prompt": "Ravi buys 3 notebooks at 45 rupees each and pays with a 200-rupee note. How many rupees does he get back? Answer with just the number.",
+      "grader": {
+        "type": "number",
+        "answer": 65
+      }
+    },
+    {
+      "id": "languages-en-bus",
+      "lang": "en",
+      "group": "bus",
+      "prompt": "A bus leaves at 9:40 in the morning and the journey takes 85 minutes. How many minutes after 11 o'clock does it arrive? Answer with just the number.",
+      "grader": {
+        "type": "number",
+        "answer": 5
+      }
+    },
+    {
+      "id": "languages-en-ages",
+      "lang": "en",
+      "group": "ages",
+      "prompt": "Meera is 4 years older than Anu. Their ages add up to 30. How old is Meera? Answer with just the number.",
+      "grader": {
+        "type": "number",
+        "answer": 17
+      }
+    },
+    {
+      "id": "languages-en-hours",
+      "lang": "en",
+      "group": "hours",
+      "prompt": "How many minutes are there in three and a half hours? Answer with just the number.",
+      "grader": {
+        "type": "number",
+        "answer": 210
+      }
+    },
+    {
+      "id": "languages-en-discount",
+      "lang": "en",
+      "group": "discount",
+      "prompt": "A shirt costs 800 rupees. The shop gives a 25% discount. How many rupees does the shirt cost after the discount? Answer with just the number.",
+      "grader": {
+        "type": "number",
+        "answer": 600
+      }
+    },
+    {
+      "id": "languages-en-mango",
+      "lang": "en",
+      "group": "mango",
+      "prompt": "All the mangoes in the basket are ripe. This mango is not ripe. Is it from the basket? Answer with only: yes or no.",
+      "grader": {
+        "type": "choice",
+        "options": {
+          "yes": [
+            "yes",
+            "हाँ",
+            "हां",
+            "അതെ",
+            "അതേ",
+            "అవును",
+            "ஆம்",
+            "ஆமாம்"
+          ],
+          "no": [
+            "no",
+            "नहीं",
+            "അല്ല",
+            "ഇല്ല",
+            "കൊട്ടയിലുള്ളതല്ല",
+            "కాదు",
+            "లేదు",
+            "இல்லை"
+          ]
+        },
+        "answer": "no"
+      }
+    },
+    {
+      "id": "languages-en-height",
+      "lang": "en",
+      "group": "height",
+      "prompt": "Latha is taller than Geetha. Geetha is taller than Suma. Who is the shortest? Answer with just the name.",
+      "grader": {
+        "type": "choice",
+        "options": {
+          "suma": [
+            "suma",
+            "सुमा",
+            "സുമ",
+            "సుమ",
+            "சுமா"
+          ],
+          "geetha": [
+            "geetha",
+            "geeta",
+            "गीता",
+            "ഗീത",
+            "గీత",
+            "கீதா"
+          ],
+          "latha": [
+            "latha",
+            "lata",
+            "लता",
+            "ലത",
+            "లత",
+            "லதா"
+          ]
+        },
+        "answer": "suma"
+      }
+    },
+    {
+      "id": "languages-en-review",
+      "lang": "en",
+      "group": "review",
+      "prompt": "Is this review good or bad? \"The food was cold and the waiter was rude.\" Answer with only: good or bad.",
+      "grader": {
+        "type": "choice",
+        "options": {
+          "good": [
+            "good",
+            "अच्छी",
+            "अच्छा",
+            "നല്ല",
+            "మంచి",
+            "நல்ல"
+          ],
+          "bad": [
+            "bad",
+            "बुरी",
+            "बुरा",
+            "മോശ",
+            "చెడ్డ",
+            "చెడు",
+            "மோச"
+          ]
+        },
+        "answer": "bad"
+      }
+    },
+    {
+      "id": "languages-hi-change",
+      "lang": "hi",
+      "group": "change",
+      "prompt": "रवि 45 रुपये वाली 3 कॉपियाँ खरीदता है और 200 रुपये का नोट देता है। उसे कितने रुपये वापस मिलेंगे? केवल संख्या लिखिए।",
+      "grader": {
+        "type": "number",
+        "answer": 65
+      }
+    },
+    {
+      "id": "languages-hi-bus",
+      "lang": "hi",
+      "group": "bus",
+      "prompt": "एक बस सुबह 9:40 बजे चलती है और यात्रा में 85 मिनट लगते हैं। बस 11 बजे के कितने मिनट बाद पहुँचेगी? केवल संख्या लिखिए।",
+      "grader": {
+        "type": "number",
+        "answer": 5
+      }
+    },
+    {
+      "id": "languages-hi-ages",
+      "lang": "hi",
+      "group": "ages",
+      "prompt": "मीरा अनु से 4 साल बड़ी है। दोनों की उम्र का जोड़ 30 है। मीरा की उम्र कितने साल है? केवल संख्या लिखिए।",
+      "grader": {
+        "type": "number",
+        "answer": 17
+      }
+    },
+    {
+      "id": "languages-hi-hours",
+      "lang": "hi",
+      "group": "hours",
+      "prompt": "साढ़े तीन घंटे में कितने मिनट होते हैं? केवल संख्या लिखिए।",
+      "grader": {
+        "type": "number",
+        "answer": 210
+      }
+    },
+    {
+      "id": "languages-hi-discount",
+      "lang": "hi",
+      "group": "discount",
+      "prompt": "एक शर्ट की कीमत 800 रुपये है। दुकान 25% की छूट देती है। छूट के बाद शर्ट कितने रुपये की होगी? केवल संख्या लिखिए।",
+      "grader": {
+        "type": "number",
+        "answer": 600
+      }
+    },
+    {
+      "id": "languages-hi-mango",
+      "lang": "hi",
+      "group": "mango",
+      "prompt": "टोकरी के सभी आम पके हुए हैं। यह आम पका हुआ नहीं है। क्या यह आम टोकरी का है? केवल हाँ या नहीं लिखिए।",
+      "grader": {
+        "type": "choice",
+        "options": {
+          "yes": [
+            "yes",
+            "हाँ",
+            "हां",
+            "അതെ",
+            "അതേ",
+            "అవును",
+            "ஆம்",
+            "ஆமாம்"
+          ],
+          "no": [
+            "no",
+            "नहीं",
+            "അല്ല",
+            "ഇല്ല",
+            "കൊട്ടയിലുള്ളതല്ല",
+            "కాదు",
+            "లేదు",
+            "இல்லை"
+          ]
+        },
+        "answer": "no"
+      }
+    },
+    {
+      "id": "languages-hi-height",
+      "lang": "hi",
+      "group": "height",
+      "prompt": "लता गीता से लंबी है। गीता सुमा से लंबी है। सबसे कम लंबाई किसकी है? केवल नाम लिखिए।",
+      "grader": {
+        "type": "choice",
+        "options": {
+          "suma": [
+            "suma",
+            "सुमा",
+            "സുമ",
+            "సుమ",
+            "சுமா"
+          ],
+          "geetha": [
+            "geetha",
+            "geeta",
+            "गीता",
+            "ഗീത",
+            "గీత",
+            "கீதா"
+          ],
+          "latha": [
+            "latha",
+            "lata",
+            "लता",
+            "ലത",
+            "లత",
+            "லதா"
+          ]
+        },
+        "answer": "suma"
+      }
+    },
+    {
+      "id": "languages-hi-review",
+      "lang": "hi",
+      "group": "review",
+      "prompt": "यह राय अच्छी है या बुरी? \"खाना ठंडा था और वेटर ने बदतमीज़ी की।\" केवल अच्छी या बुरी लिखिए।",
+      "grader": {
+        "type": "choice",
+        "options": {
+          "good": [
+            "good",
+            "अच्छी",
+            "अच्छा",
+            "നല്ല",
+            "మంచి",
+            "நல்ல"
+          ],
+          "bad": [
+            "bad",
+            "बुरी",
+            "बुरा",
+            "മോശ",
+            "చెడ్డ",
+            "చెడు",
+            "மோச"
+          ]
+        },
+        "answer": "bad"
+      }
+    },
+    {
+      "id": "languages-ml-change",
+      "lang": "ml",
+      "group": "change",
+      "prompt": "രവി 45 രൂപ വീതമുള്ള 3 നോട്ട്ബുക്കുകൾ വാങ്ങി, 200 രൂപയുടെ ഒരു നോട്ട് കൊടുത്തു. രവിക്ക് എത്ര രൂപ തിരികെ കിട്ടും? സംഖ്യ മാത്രം എഴുതുക.",
+      "grader": {
+        "type": "number",
+        "answer": 65
+      }
+    },
+    {
+      "id": "languages-ml-bus",
+      "lang": "ml",
+      "group": "bus",
+      "prompt": "ഒരു ബസ് രാവിലെ 9:40-ന് പുറപ്പെടുന്നു. യാത്രയ്ക്ക് 85 മിനിറ്റ് എടുക്കും. 11 മണി കഴിഞ്ഞ് എത്ര മിനിറ്റ് കഴിയുമ്പോൾ ബസ് എത്തും? സംഖ്യ മാത്രം എഴുതുക.",
+      "grader": {
+        "type": "number",
+        "answer": 5
+      }
+    },
+    {
+      "id": "languages-ml-ages",
+      "lang": "ml",
+      "group": "ages",
+      "prompt": "മീരയ്ക്ക് അനുവിനേക്കാൾ 4 വയസ്സ് കൂടുതലാണ്. രണ്ടുപേരുടെയും വയസ്സ് കൂട്ടിയാൽ 30 ആണ്. മീരയ്ക്ക് എത്ര വയസ്സുണ്ട്? സംഖ്യ മാത്രം എഴുതുക.",
+      "grader": {
+        "type": "number",
+        "answer": 17
+      }
+    },
+    {
+      "id": "languages-ml-hours",
+      "lang": "ml",
+      "group": "hours",
+      "prompt": "മൂന്നര മണിക്കൂറിൽ എത്ര മിനിറ്റ് ഉണ്ട്? സംഖ്യ മാത്രം എഴുതുക.",
+      "grader": {
+        "type": "number",
+        "answer": 210
+      }
+    },
+    {
+      "id": "languages-ml-discount",
+      "lang": "ml",
+      "group": "discount",
+      "prompt": "ഒരു ഷർട്ടിന്റെ വില 800 രൂപയാണ്. കട 25% കിഴിവ് നൽകുന്നു. കിഴിവിന് ശേഷം ഷർട്ടിന് എത്ര രൂപയാകും? സംഖ്യ മാത്രം എഴുതുക.",
+      "grader": {
+        "type": "number",
+        "answer": 600
+      }
+    },
+    {
+      "id": "languages-ml-mango",
+      "lang": "ml",
+      "group": "mango",
+      "prompt": "കൊട്ടയിലെ എല്ലാ മാങ്ങകളും പഴുത്തതാണ്. ഈ മാങ്ങ പഴുത്തതല്ല. ഈ മാങ്ങ കൊട്ടയിലുള്ളതാണോ? അതെ, അല്ല എന്നിവയിൽ ഒന്ന് മാത്രം എഴുതുക.",
+      "grader": {
+        "type": "choice",
+        "options": {
+          "yes": [
+            "yes",
+            "हाँ",
+            "हां",
+            "അതെ",
+            "അതേ",
+            "అవును",
+            "ஆம்",
+            "ஆமாம்"
+          ],
+          "no": [
+            "no",
+            "नहीं",
+            "അല്ല",
+            "ഇല്ല",
+            "കൊട്ടയിലുള്ളതല്ല",
+            "కాదు",
+            "లేదు",
+            "இல்லை"
+          ]
+        },
+        "answer": "no"
+      }
+    },
+    {
+      "id": "languages-ml-height",
+      "lang": "ml",
+      "group": "height",
+      "prompt": "ലതയ്ക്ക് ഗീതയേക്കാൾ ഉയരമുണ്ട്. ഗീതയ്ക്ക് സുമയേക്കാൾ ഉയരമുണ്ട്. ഏറ്റവും ഉയരം കുറവ് ആർക്കാണ്? പേര് മാത്രം എഴുതുക.",
+      "grader": {
+        "type": "choice",
+        "options": {
+          "suma": [
+            "suma",
+            "सुमा",
+            "സുമ",
+            "సుమ",
+            "சுமா"
+          ],
+          "geetha": [
+            "geetha",
+            "geeta",
+            "गीता",
+            "ഗീത",
+            "గీత",
+            "கீதா"
+          ],
+          "latha": [
+            "latha",
+            "lata",
+            "लता",
+            "ലത",
+            "లత",
+            "லதா"
+          ]
+        },
+        "answer": "suma"
+      }
+    },
+    {
+      "id": "languages-ml-review",
+      "lang": "ml",
+      "group": "review",
+      "prompt": "ഈ അഭിപ്രായം നല്ലതാണോ മോശമാണോ? \"ഭക്ഷണം തണുത്തുപോയിരുന്നു, വെയിറ്റർ മോശമായി പെരുമാറി.\" നല്ലത്, മോശം എന്നിവയിൽ ഒന്ന് മാത്രം എഴുതുക.",
+      "grader": {
+        "type": "choice",
+        "options": {
+          "good": [
+            "good",
+            "अच्छी",
+            "अच्छा",
+            "നല്ല",
+            "మంచి",
+            "நல்ல"
+          ],
+          "bad": [
+            "bad",
+            "बुरी",
+            "बुरा",
+            "മോശ",
+            "చెడ్డ",
+            "చెడు",
+            "மோச"
+          ]
+        },
+        "answer": "bad"
+      }
+    },
+    {
+      "id": "languages-te-change",
+      "lang": "te",
+      "group": "change",
+      "prompt": "రవి ఒక్కొక్కటి 45 రూపాయల చొప్పున 3 నోటు పుస్తకాలు కొని, 200 రూపాయల నోటు ఇచ్చాడు. అతనికి ఎన్ని రూపాయలు తిరిగి వస్తాయి? సంఖ్య మాత్రమే రాయండి.",
+      "grader": {
+        "type": "number",
+        "answer": 65
+      }
+    },
+    {
+      "id": "languages-te-bus",
+      "lang": "te",
+      "group": "bus",
+      "prompt": "ఒక బస్సు ఉదయం 9:40 గంటలకు బయలుదేరుతుంది. ప్రయాణానికి 85 నిమిషాలు పడుతుంది. 11 గంటల తర్వాత ఎన్ని నిమిషాలకు బస్సు చేరుతుంది? సంఖ్య మాత్రమే రాయండి.",
+      "grader": {
+        "type": "number",
+        "answer": 5
+      }
+    },
+    {
+      "id": "languages-te-ages",
+      "lang": "te",
+      "group": "ages",
+      "prompt": "మీరా అను కంటే 4 సంవత్సరాలు పెద్దది. ఇద్దరి వయసుల మొత్తం 30. మీరా వయసు ఎంత? సంఖ్య మాత్రమే రాయండి.",
+      "grader": {
+        "type": "number",
+        "answer": 17
+      }
+    },
+    {
+      "id": "languages-te-hours",
+      "lang": "te",
+      "group": "hours",
+      "prompt": "మూడున్నర గంటల్లో ఎన్ని నిమిషాలు ఉంటాయి? సంఖ్య మాత్రమే రాయండి.",
+      "grader": {
+        "type": "number",
+        "answer": 210
+      }
+    },
+    {
+      "id": "languages-te-discount",
+      "lang": "te",
+      "group": "discount",
+      "prompt": "ఒక చొక్కా ధర 800 రూపాయలు. దుకాణం 25% తగ్గింపు ఇస్తుంది. తగ్గింపు తర్వాత చొక్కా ధర ఎన్ని రూపాయలు? సంఖ్య మాత్రమే రాయండి.",
+      "grader": {
+        "type": "number",
+        "answer": 600
+      }
+    },
+    {
+      "id": "languages-te-mango",
+      "lang": "te",
+      "group": "mango",
+      "prompt": "బుట్టలోని మామిడి పండ్లన్నీ పండినవి. ఈ మామిడి కాయ పండలేదు. ఈ మామిడి కాయ బుట్టలోదేనా? అవును లేదా కాదు అని మాత్రమే రాయండి.",
+      "grader": {
+        "type": "choice",
+        "options": {
+          "yes": [
+            "yes",
+            "हाँ",
+            "हां",
+            "അതെ",
+            "അതേ",
+            "అవును",
+            "ஆம்",
+            "ஆமாம்"
+          ],
+          "no": [
+            "no",
+            "नहीं",
+            "അല്ല",
+            "ഇല്ല",
+            "കൊട്ടയിലുള്ളതല്ല",
+            "కాదు",
+            "లేదు",
+            "இல்லை"
+          ]
+        },
+        "answer": "no"
+      }
+    },
+    {
+      "id": "languages-te-height",
+      "lang": "te",
+      "group": "height",
+      "prompt": "లత గీత కంటే పొడవు. గీత సుమ కంటే పొడవు. అందరికంటే పొట్టి ఎవరు? పేరు మాత్రమే రాయండి.",
+      "grader": {
+        "type": "choice",
+        "options": {
+          "suma": [
+            "suma",
+            "सुमा",
+            "സുമ",
+            "సుమ",
+            "சுமா"
+          ],
+          "geetha": [
+            "geetha",
+            "geeta",
+            "गीता",
+            "ഗീത",
+            "గీత",
+            "கீதா"
+          ],
+          "latha": [
+            "latha",
+            "lata",
+            "लता",
+            "ലത",
+            "లత",
+            "லதா"
+          ]
+        },
+        "answer": "suma"
+      }
+    },
+    {
+      "id": "languages-te-review",
+      "lang": "te",
+      "group": "review",
+      "prompt": "ఈ అభిప్రాయం మంచిదా, చెడ్డదా? \"భోజనం చల్లగా ఉంది, వెయిటర్ దురుసుగా ప్రవర్తించాడు.\" మంచిది లేదా చెడ్డది అని మాత్రమే రాయండి.",
+      "grader": {
+        "type": "choice",
+        "options": {
+          "good": [
+            "good",
+            "अच्छी",
+            "अच्छा",
+            "നല്ല",
+            "మంచి",
+            "நல்ல"
+          ],
+          "bad": [
+            "bad",
+            "बुरी",
+            "बुरा",
+            "മോശ",
+            "చెడ్డ",
+            "చెడు",
+            "மோச"
+          ]
+        },
+        "answer": "bad"
+      }
+    },
+    {
+      "id": "languages-ta-change",
+      "lang": "ta",
+      "group": "change",
+      "prompt": "ரவி தலா 45 ரூபாய் விலையுள்ள 3 நோட்டுப் புத்தகங்களை வாங்கி, 200 ரூபாய் நோட்டு கொடுத்தான். அவனுக்கு எத்தனை ரூபாய் திரும்பக் கிடைக்கும்? எண்ணை மட்டும் எழுதவும்.",
+      "grader": {
+        "type": "number",
+        "answer": 65
+      }
+    },
+    {
+      "id": "languages-ta-bus",
+      "lang": "ta",
+      "group": "bus",
+      "prompt": "ஒரு பேருந்து காலை 9:40 மணிக்குப் புறப்படுகிறது. பயணத்திற்கு 85 நிமிடங்கள் ஆகும். 11 மணிக்குப் பிறகு எத்தனை நிமிடங்களில் பேருந்து வந்து சேரும்? எண்ணை மட்டும் எழுதவும்.",
+      "grader": {
+        "type": "number",
+        "answer": 5
+      }
+    },
+    {
+      "id": "languages-ta-ages",
+      "lang": "ta",
+      "group": "ages",
+      "prompt": "மீரா அனுவை விட 4 வயது மூத்தவள். இருவரின் வயதுகளின் கூட்டுத்தொகை 30. மீராவின் வயது என்ன? எண்ணை மட்டும் எழுதவும்.",
+      "grader": {
+        "type": "number",
+        "answer": 17
+      }
+    },
+    {
+      "id": "languages-ta-hours",
+      "lang": "ta",
+      "group": "hours",
+      "prompt": "மூன்றரை மணி நேரத்தில் எத்தனை நிமிடங்கள் உள்ளன? எண்ணை மட்டும் எழுதவும்.",
+      "grader": {
+        "type": "number",
+        "answer": 210
+      }
+    },
+    {
+      "id": "languages-ta-discount",
+      "lang": "ta",
+      "group": "discount",
+      "prompt": "ஒரு சட்டையின் விலை 800 ரூபாய். கடை 25% தள்ளுபடி தருகிறது. தள்ளுபடிக்குப் பிறகு சட்டையின் விலை எத்தனை ரூபாய்? எண்ணை மட்டும் எழுதவும்.",
+      "grader": {
+        "type": "number",
+        "answer": 600
+      }
+    },
+    {
+      "id": "languages-ta-mango",
+      "lang": "ta",
+      "group": "mango",
+      "prompt": "கூடையில் உள்ள எல்லா மாம்பழங்களும் பழுத்தவை. இந்த மாங்காய் பழுக்கவில்லை. இது கூடையில் உள்ளதா? ஆம் அல்லது இல்லை என்று மட்டும் எழுதவும்.",
+      "grader": {
+        "type": "choice",
+        "options": {
+          "yes": [
+            "yes",
+            "हाँ",
+            "हां",
+            "അതെ",
+            "അതേ",
+            "అవును",
+            "ஆம்",
+            "ஆமாம்"
+          ],
+          "no": [
+            "no",
+            "नहीं",
+            "അല്ല",
+            "ഇല്ല",
+            "കൊട്ടയിലുള്ളതല്ല",
+            "కాదు",
+            "లేదు",
+            "இல்லை"
+          ]
+        },
+        "answer": "no"
+      }
+    },
+    {
+      "id": "languages-ta-height",
+      "lang": "ta",
+      "group": "height",
+      "prompt": "லதா கீதாவை விட உயரம். கீதா சுமாவை விட உயரம். மூவரில் யார் மிகவும் குள்ளம்? பெயரை மட்டும் எழுதவும்.",
+      "grader": {
+        "type": "choice",
+        "options": {
+          "suma": [
+            "suma",
+            "सुमा",
+            "സുമ",
+            "సుమ",
+            "சுமா"
+          ],
+          "geetha": [
+            "geetha",
+            "geeta",
+            "गीता",
+            "ഗീത",
+            "గీత",
+            "கீதா"
+          ],
+          "latha": [
+            "latha",
+            "lata",
+            "लता",
+            "ലത",
+            "లత",
+            "லதா"
+          ]
+        },
+        "answer": "suma"
+      }
+    },
+    {
+      "id": "languages-ta-review",
+      "lang": "ta",
+      "group": "review",
+      "prompt": "இந்தக் கருத்து நல்லதா, மோசமானதா? \"சாப்பாடு ஆறிப்போயிருந்தது, பணியாளர் மரியாதை இல்லாமல் நடந்துகொண்டார்.\" நல்லது அல்லது மோசம் என்று மட்டும் எழுதவும்.",
+      "grader": {
+        "type": "choice",
+        "options": {
+          "good": [
+            "good",
+            "अच्छी",
+            "अच्छा",
+            "നല്ല",
+            "మంచి",
+            "நல்ல"
+          ],
+          "bad": [
+            "bad",
+            "बुरी",
+            "बुरा",
+            "മോശ",
+            "చెడ్డ",
+            "చెడు",
+            "மோச"
+          ]
+        },
+        "answer": "bad"
+      }
+    }
+  ]
+}

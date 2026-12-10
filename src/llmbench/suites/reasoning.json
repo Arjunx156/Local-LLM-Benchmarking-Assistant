@@ -1,0 +1,132 @@
+{
+  "name": "reasoning",
+  "description": "Short puzzles. Familiar ones use changed numbers, so a memorised answer is wrong.",
+  "tasks": [
+    {
+      "id": "reasoning-01",
+      "prompt": "A train travels 84 km at a constant 56 km per hour. How many hours does the trip take? Answer with just the number.",
+      "grader": {
+        "type": "number",
+        "answer": 1.5
+      }
+    },
+    {
+      "id": "reasoning-02",
+      "prompt": "There are 7 mangoes on a table and you take away 3. How many mangoes do you have? Answer with just the number.",
+      "grader": {
+        "type": "number",
+        "answer": 3
+      }
+    },
+    {
+      "id": "reasoning-03",
+      "prompt": "All of Priya's shirts are blue. This shirt is green. Is it one of Priya's shirts? Answer with only: yes or no.",
+      "grader": {
+        "type": "choice",
+        "options": {
+          "yes": [
+            "yes"
+          ],
+          "no": [
+            "no"
+          ]
+        },
+        "answer": "no"
+      }
+    },
+    {
+      "id": "reasoning-04",
+      "prompt": "What comes next in this sequence: 3, 7, 13, 21, 31, ? Answer with just the number.",
+      "grader": {
+        "type": "number",
+        "answer": 43
+      }
+    },
+    {
+      "id": "reasoning-05",
+      "prompt": "A notebook and a pen cost 130 rupees in total. The notebook costs exactly 100 rupees more than the pen. How many rupees does the pen cost? Answer with just the number.",
+      "grader": {
+        "type": "number",
+        "answer": 15
+      }
+    },
+    {
+      "id": "reasoning-06",
+      "prompt": "A farmer has 23 hens. All but 8 run away. How many hens are left? Answer with just the number.",
+      "grader": {
+        "type": "number",
+        "answer": 8
+      }
+    },
+    {
+      "id": "reasoning-07",
+      "prompt": "Today is Tuesday. What day of the week will it be in exactly 100 days? Answer with just the day.",
+      "grader": {
+        "type": "choice",
+        "options": {
+          "monday": [
+            "monday"
+          ],
+          "tuesday": [
+            "tuesday"
+          ],
+          "wednesday": [
+            "wednesday"
+          ],
+          "thursday": [
+            "thursday"
+          ],
+          "friday": [
+            "friday"
+          ],
+          "saturday": [
+            "saturday"
+          ],
+          "sunday": [
+            "sunday"
+          ]
+        },
+        "answer": "thursday"
+      }
+    },
+    {
+      "id": "reasoning-08",
+      "prompt": "It takes 6 machines 6 minutes to make 6 toys. How many minutes would 60 machines take to make 60 toys? Answer with just the number.",
+      "grader": {
+        "type": "number",
+        "answer": 6
+      }
+    },
+    {
+      "id": "reasoning-09",
+      "prompt": "You have two ropes. Each takes exactly 40 minutes to burn from end to end, but burns unevenly. You light both ends of the first rope and one end of the second rope at the same moment. When the first rope is gone, you also light the other end of the second rope. How many minutes after the start is the second rope gone? Answer with just the number.",
+      "grader": {
+        "type": "number",
+        "answer": 30
+      }
+    },
+    {
+      "id": "reasoning-10",
+      "prompt": "Three boxes hold fruit: one only apples, one only oranges, one a mix of both. They are labelled APPLES, ORANGES and MIXED, but all three labels are wrong. You take one fruit from the box labelled MIXED. It is an apple. What is in the box labelled ORANGES? Answer with only: apples, oranges or mixed.",
+      "grader": {
+        "type": "choice",
+        "options": {
+          "apples": [
+            "apples",
+            "apple"
+          ],
+          "oranges": [
+            "oranges",
+            "orange"
+          ],
+          "mixed": [
+            "mixed",
+            "a mix",
+            "mix"
+          ]
+        },
+        "answer": "mixed"
+      }
+    }
+  ]
+}

@@ -1,197 +1,154 @@
-# 🚀 Local LLM Benchmarking Assistant
+# llmbench
 
-> **Compare multiple local AI models side-by-side — 100% offline, no API keys required.**
+Compare small language models on your own computer, and see how far to trust the scores.
 
-Benchmarking is the process of measuring how well an AI model performs on a standardised set of tasks. It matters because raw parameter counts or marketing claims don't tell you how a model actually behaves on *your* machine with *your* hardware. This tool gives you objective, reproducible numbers — tokens per second, latency, accuracy scores — so you can make informed decisions about which model to use for coding, reasoning, summarisation, or general chat.
+llmbench asks local models 80 questions through [Ollama](https://ollama.com), marks the answers
+and writes a report you can open in a browser. Nothing leaves your machine. If it can't mark an
+answer, it says so. It never fills in a score.
 
----
+![The report: six models ranked, with error bars and scores by suite](docs/report.png)
 
-## ASCII Architecture
+## What I got wrong the first time
 
-```
-┌─────────────────────────────────────────────────┐
-│                  User's Machine                 │
-│                                                 │
-│  ┌──────────────┐      ┌─────────────────────┐  │
-│  │  Streamlit   │─────▶│   FastAPI Backend   │  │
-│  │  Frontend    │      │   (port 8000)        │  │
-│  │  (port 8501) │◀─────│                     │  │
-│  └──────────────┘ HTTP │  ┌───────────────┐  │  │
-│                         │  │ Benchmark     │  │  │
-│                         │  │ Runner        │  │  │
-│                         │  │ (asyncio)     │  │  │
-│                         │  └──────┬────────┘  │  │
-│                         └─────────│────────────┘  │
-│                                   │ HTTP           │
-│                         ┌─────────▼────────────┐  │
-│                         │   Ollama Runtime     │  │
-│                         │   (port 11434)        │  │
-│                         │  llama3 / mistral /  │  │
-│                         │  phi3 / tinyllama    │  │
-│                         └──────────────────────┘  │
-└─────────────────────────────────────────────────┘
-```
+The first version of this project gave Llama 3 **12 out of 30** for coding. I rebuilt the grader
+and marked the same saved answers again: **27 out of 30**. The model was never the problem. My
+test was.
 
----
+| What version 1 did | What went wrong | What it does now |
+| --- | --- | --- |
+| Ran only the longest code block in an answer | Llama 3 often puts the function in one block and the call in the next, so correct code scored 0 | Joins the blocks, then calls the function on several test cases |
+| Compared printed text, ignoring punctuation | `[1, 2, 3, [4, 5], 6]` passed as a flat list | Compares real values |
+| Gave 0.5 when the judge model failed | One run has ten summaries, all scored exactly 0.5 | Leaves the answer unmarked, and counts it in the report |
+| Trusted TinyLlama as the judge | It is right 49% of the time, no better than a coin | Tests a judge on answers with known verdicts, and turns it away below 80% |
 
-## Prerequisites
+Those 30 answers are now [a test](tests/test_version_1.py), so the old mistakes can't come back.
 
-### 1. Install Ollama
+## Results
 
-| Platform | Command |
-|----------|---------|
-| **Windows** | Download from [ollama.com/download](https://ollama.com/download) and run the installer |
-| **macOS** | `brew install ollama` |
-| **Linux** | `curl -fsSL https://ollama.com/install.sh \| sh` |
+Six small models, on two CPU cores with no graphics card.
 
-### 2. Start Ollama and pull models
+| Model | Score | 95% range | Coding | Factual | Languages | Reasoning | Summaries | Tokens/s | Memory |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen 2.5 3B | **69%** | 57–76% | 90% | 90% | 25% | 50% | 90% | 7 | 2.3 GB |
+| Qwen 2.5 1.5B | **63%** | 51–70% | 90% | 90% | 23% | 30% | 80% | 13 | 1.3 GB |
+| Gemma 3 1B | **61%** | 50–69% | 50% | 100% | 35% | 30% | 88% | 22 | 1.2 GB |
+| Llama 3.2 1B | **52%** | 41–61% | 60% | 80% | 30% | 10% | 78% | 21 | 1.8 GB |
+| Qwen 2.5 0.5B | **45%** | 34–54% | 50% | 80% | 15% | 0% | 78% | 31 | 0.6 GB |
+| TinyLlama 1.1B | **29%** | 21–40% | 20% | 70% | 3% | 0% | 54% | 31 | 0.7 GB |
 
-```bash
-ollama serve                    # Start the Ollama server
-ollama pull tinyllama           # Required — used as the LLM judge
-ollama pull phi3                # Recommended lightweight model
-ollama pull mistral             # Recommended general model
-ollama pull llama3              # Optional — 8B parameter model
-```
+Qwen 3B also marked the summaries, including its own, so its 90% there deserves some doubt.
 
-### 3. Install Python 3.11+
+**The top three are too close to call.** Qwen 3B, Qwen 1.5B and Gemma 1B each clearly beat
+Qwen 0.5B and TinyLlama, but the gaps between the three could be luck.
 
-Download from [python.org](https://python.org) or use `pyenv`.
+**Most of them fall apart outside English.** Each model got the same eight questions in five
+languages. Llama 3.2 got six right in English and one in Malayalam. Only Gemma held steady.
 
----
+| Model | English | Hindi | Malayalam | Telugu | Tamil |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen 2.5 3B | 5 of 8 | 2 of 8 | 1 of 8 | 1 of 8 | 1 of 8 |
+| Qwen 2.5 1.5B | 5 of 8 | 2 of 8 | 0 of 8 | 1 of 8 | 1 of 8 |
+| Gemma 3 1B | 3 of 8 | 2 of 8 | 3 of 8 | 2 of 8 | 4 of 8 |
+| Llama 3.2 1B | 6 of 8 | 2 of 8 | 1 of 8 | 2 of 8 | 1 of 8 |
+| Qwen 2.5 0.5B | 3 of 8 | 2 of 8 | 0 of 8 | 0 of 8 | 1 of 8 |
+| TinyLlama 1.1B | 0 of 8 | 1 of 8 | 0 of 8 | 0 of 8 | 0 of 8 |
 
-## Quick Start (3 commands)
+Eight questions is a small test, and no native speaker has checked the translations yet.
 
-```bash
-# 1. Install dependencies
-pip install -r requirements.txt
+**Most small models can't judge.** Asked whether an answer covers a given point, four of the five
+I tried said yes too often, or at random.
 
-# 2. Start the backend
-uvicorn backend.main:app --reload --port 8000
+| Model | Spots a point that is there | Spots a point that is missing | Right overall |
+| --- | ---: | ---: | ---: |
+| Qwen 2.5 3B | 70 of 70 | 66 of 80 | **91%** |
+| Qwen 2.5 1.5B | 67 of 70 | 41 of 80 | 73% |
+| Llama 3.2 1B | 49 of 70 | 27 of 80 | 52% |
+| Gemma 3 1B | 65 of 70 | 6 of 80 | 50% |
+| TinyLlama 1.1B | 68 of 70 | 1 of 80 | 49% |
 
-# 3. Start the frontend (in a second terminal)
-streamlit run frontend/app.py
-```
+"Right overall" averages the two columns, so a judge that always says yes scores 50%.
 
-Open **http://localhost:8501** in your browser.
+## Try it
 
----
-
-## Docker Quick Start
+You need Python 3.10 or newer and [Ollama](https://ollama.com/download).
 
 ```bash
-# Ollama must already be running on the host
-docker-compose up --build
+git clone https://github.com/Arjunx156/Local-LLM-Benchmarking-Assistant
+cd Local-LLM-Benchmarking-Assistant
+pip install -e .
+
+ollama pull llama3.2:1b
+ollama pull qwen2.5:3b
+
+llmbench doctor
+llmbench run --models llama3.2:1b qwen2.5:3b --judge qwen2.5:3b
 ```
 
-Open **http://localhost:8501**.
+Then open `results/report.html`. You can stop a run with Ctrl+C at any point. The same command
+picks up where it left off, and never asks a model the same question twice.
 
----
+| Command | What it does |
+| --- | --- |
+| `llmbench doctor` | Checks that Ollama is running and lists your models |
+| `llmbench suites` | Lists the question sets |
+| `llmbench run` | Asks, marks and reports |
+| `llmbench grade` | Marks saved answers again, without asking the models |
+| `llmbench check-judge` | Tests whether a model can be trusted as a judge |
+| `llmbench report` | Rebuilds the report |
 
-## Benchmark Suites
+## How marking works
 
-| Suite | Questions | Eval Method | What it tests |
-|-------|-----------|-------------|---------------|
-| `reasoning` | 10 | exact_match + llm_judge | Logic, math puzzles, syllogisms |
-| `coding` | 10 | code_execution | Code correctness via subprocess |
-| `summarization` | 10 | llm_judge | Key point extraction quality |
-| `factual` | 10 | exact_match | Factual recall accuracy |
+| Suite | Questions | Marked by |
+| --- | ---: | --- |
+| Coding | 10 | Running the function on test cases |
+| Factual | 10 | Reading the number or name in the answer |
+| Reasoning | 10 | Reading the number or choice in the answer |
+| Languages | 40 | Reading the number or choice, in any of five scripts |
+| Summaries | 10 | A judge model, which checks five points one by one |
 
-### Adding Custom Questions
+- **Score** is the average of the five suites, so each counts the same.
+- **The 95% range** shows how much the score could move with different questions. It is wide,
+  because 80 questions is not many.
+- **Comparisons** use a paired test on the same questions, corrected for comparing many pairs.
+- **Speed** is measured one question at a time, after the model has loaded, using Ollama's own
+  timings. Memory is the model's own, not the whole machine's.
 
-Add questions to any JSON file in `benchmark_suites/` using this format:
+## Limits
+
+- **It runs code that a model wrote.** That code gets its own process, a time limit and no access
+  to your environment variables. On Linux and macOS it also gets memory and file-size limits. This
+  stops accidents, but it is not a sandbox. If you don't trust a model, use a container.
+- **The judge check is a minimum.** It uses easy cases, so passing doesn't make a judge good.
+- **One answer per question.** Randomness is turned off, so it doesn't show how much a model varies.
+- **Speeds only compare on one machine.** Don't set them against numbers from elsewhere.
+
+## Add your own questions
+
+Put a JSON file in `src/llmbench/suites/`:
 
 ```json
 {
-  "id": "c011",
-  "category": "coding",
-  "difficulty": "medium",
-  "prompt": "Write a Python function called `reverse_string` that reverses a string. Call reverse_string('hello') and print the result.",
-  "expected_answer": "olleh",
-  "evaluation_method": "code_execution"
+  "name": "geography",
+  "tasks": [
+    {
+      "id": "geography-01",
+      "prompt": "How many states does India have? Answer with just the number.",
+      "grader": { "type": "number", "answer": 28 }
+    }
+  ]
 }
 ```
 
-**Evaluation methods:**
-- `exact_match` — Normalised string comparison (case, punctuation, number words)
-- `llm_judge` — Local LLM scores the answer 1–10 against the expected answer
-- `code_execution` — Runs extracted Python code in a subprocess, compares stdout
+The graders are `number`, `choice`, `text`, `code` and `checklist`. Mistakes in the file are
+reported before any model runs.
 
----
-
-## Sample Results
-
-| Model | Score % | Tok/s | Latency (ms) | TTFT (ms) | Peak RAM (MB) |
-|-------|---------|-------|-------------|-----------|---------------|
-| mistral:7b | 74.2% | 18.4 | 3,241 | 412 | 5,120 |
-| phi3:mini | 71.8% | 31.2 | 1,890 | 187 | 2,304 |
-| llama3:8b | 69.5% | 14.1 | 4,120 | 631 | 6,144 |
-| tinyllama | 42.3% | 58.7 | 890 | 98 | 768 |
-
-*Results vary significantly by hardware. Measured on: Intel Core i7-12700K, 32GB RAM, NVIDIA RTX 3080.*
-
----
-
-## Interpreting Results
-
-**What does "12 tok/s" mean in practice?**
-
-Tokens are roughly ¾ of a word. At 12 tok/s:
-- A short reply (100 tokens) takes **~8 seconds**
-- A paragraph (300 tokens) takes **~25 seconds**
-- A long essay (1000 tokens) takes **~83 seconds**
-
-For reference: a fast human reader reads at ~5 tok/s. Anything above 15 tok/s feels near-instant for short responses.
-
-**Score %** ranges from 0–100%:
-- `>75%` — Excellent. Model reliably answers correctly.
-- `50–75%` — Good. Suitable for most tasks.
-- `25–50%` — Fair. Model struggles with this category.
-- `<25%` — Poor. Consider a larger model for this task type.
-
-**TTFT (Time to First Token)** matters for interactive use. Under 500ms feels responsive; over 2 seconds feels sluggish.
-
----
-
-## Configuration
-
-Copy `.env.example` to `.env` and edit:
-
-```env
-OLLAMA_HOST=http://localhost:11434   # Change if Ollama is on another machine
-JUDGE_MODEL=tinyllama                # Model used for llm_judge evaluation
-MAX_CONCURRENT_QUESTIONS=3           # Lower if you have < 16GB RAM
-CODE_EXEC_TIMEOUT_SEC=10             # Seconds before killing code subprocess
-```
-
----
-
-## Running Tests
+## Work on it
 
 ```bash
-pytest tests/ -v --asyncio-mode=auto
+pip install -e ".[dev]"
+pytest
+ruff check .
 ```
 
----
-
-## Project Structure
-
-```
-local-llm-bench/
-├── backend/
-│   ├── main.py              # FastAPI — all 14 REST endpoints
-│   ├── ollama_client.py     # Async Ollama API wrapper
-│   ├── benchmark_runner.py  # asyncio orchestration (pause/resume/cancel)
-│   ├── evaluator.py         # exact_match / llm_judge / code_execution
-│   ├── job_store.py         # In-memory job registry + disk checkpointing
-│   ├── metrics_collector.py # psutil CPU/RAM thread sampler
-│   ├── report_generator.py  # Excel (openpyxl) + JSON report builder
-│   └── config.py            # Pydantic Settings
-├── frontend/
-│   └── app.py               # Streamlit 5-tab dashboard
-├── benchmark_suites/        # 40 hand-crafted benchmark questions
-├── reports/                 # Auto-generated reports (gitignored)
-├── tests/                   # pytest test suite
-├── docker-compose.yml
-└── requirements.txt
-```
+The tests use a stand-in for Ollama, so they need no models. The first version, with its web
+dashboard, is on the [`v1` branch](https://github.com/Arjunx156/Local-LLM-Benchmarking-Assistant/tree/v1).

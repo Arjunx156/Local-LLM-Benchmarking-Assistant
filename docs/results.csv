@@ -1,0 +1,1701 @@
+﻿model,task,status,score,reason,tokens_per_s,ttft_ms,output_tokens,answer
+qwen2.5:3b,coding-01,graded,1.0,passed all 5 cases,6.632171392257658,1677.4118819998876,72,"```python
+def fizzbuzz(n):
+    if n % 4 == 0 and n % 7 == 0:
+        return 'FizzBuzz'
+    elif n % 4 == 0:
+        return 'Fizz'
+    elif n % 7 == 0:
+        return 'Buzz'
+    else:
+        return str(n)
+```"
+qwen2.5:3b,coding-02,graded,0.0,"passed 3 of 5 cases: count_runs('abab') gave 1, expected 4",6.654103197938512,899.6819779999896,85,"```python
+def count_runs(s):
+    if not s:
+        return 0
+    count = 1
+    max_count = 1
+    for i in range(1, len(s)):
+        if s[i] == s[i-1]:
+            count += 1
+            max_count = max(max_count, count)
+        else:
+            count = 1
+    return max_count
+```"
+qwen2.5:3b,coding-03,graded,1.0,passed all 5 cases,6.850293346686838,886.7013340000085,40,"```python
+def is_palindrome(s: str) -> bool:
+    cleaned = [char.lower() for char in s if char.isalnum()]
+    return cleaned == cleaned[::-1]
+```"
+qwen2.5:3b,coding-04,graded,1.0,passed all 5 cases,6.742844137718273,1322.9541860000609,89,"```python
+def tribonacci(n):
+    if n == 0 or n == 1:
+        return 0
+    elif n == 2:
+        return 1
+    a, b, c = 0, 0, 1
+    for i in range(3, n + 1):
+        a, b, c = b, c, a + b + c
+    return c
+```"
+qwen2.5:3b,coding-05,graded,1.0,passed all 5 cases,6.631025257870857,854.6345909999218,157,"```python
+def first_index(nums, target):
+    left, right = 0, len(nums) - 1
+    result = -1
+    while left <= right:
+        mid = left + (right - left) // 2
+        if nums[mid] == target:
+            result = mid
+            right = mid - 1  # Continue to search in the left half
+        elif nums[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return result
+```
+
+This function uses binary search to find the first occurrence of the target in the sorted list `nums`. If the target is found, it returns the index of its first occurrence; otherwise, it returns -1."
+qwen2.5:3b,coding-06,graded,1.0,passed all 4 cases,6.976387878579725,850.6166940001094,78,"```python
+def find_duplicates(values):
+    value_counts = {}
+    for value in values:
+        if value in value_counts:
+            value_counts[value] += 1
+        else:
+            value_counts[value] = 1
+    
+    duplicates = {value: count for value, count in value_counts.items() if count > 1}
+    return sorted(duplicates.keys())
+```"
+qwen2.5:3b,coding-07,graded,1.0,passed all 3 cases,7.135001845587145,860.603245999755,45,"```python
+def flatten(lst):
+    result = []
+    for item in lst:
+        if isinstance(item, list):
+            result.extend(flatten(item))
+        else:
+            result.append(item)
+    return result
+```"
+qwen2.5:3b,coding-08,graded,1.0,passed all 3 cases,6.8942596492295785,850.5363379999835,87,"```python
+def rank_scores(scores_dict):
+    # Sort the dictionary by values (scores) in descending order, and then by keys (names) in ascending order
+    ranked_scores = sorted(scores_dict.items(), key=lambda item: (-item[1], item[0]))
+    # Extract the names from the sorted items
+    ranked_names = [name for name, score in ranked_scores]
+    return ranked_names
+```"
+qwen2.5:3b,coding-09,graded,1.0,passed all 5 cases,6.857254972262053,867.7021769999556,98,"```python
+def balanced_brackets(s: str) -> bool:
+    bracket_map = {"")"": ""("", ""]"": ""["", ""}"": ""{""}
+    open_brackets = set([""("", ""["", ""{""])
+    stack = []
+    
+    for char in s:
+        if char in open_brackets:
+            stack.append(char)
+        elif char in bracket_map:
+            if not stack or bracket_map[char] != stack.pop():
+                return False
+    return not stack
+```"
+qwen2.5:3b,coding-10,graded,1.0,passed all 5 cases,6.733190990895117,855.4451750001135,226,"```python
+def merge_ranges(intervals):
+    """"""
+    Merges overlapping or touching [start, end] pairs in the given list of intervals.
+    Returns the merged intervals sorted by start.
+    """"""
+    if not intervals:
+        return []
+    
+    # Sort intervals based on the start of each range
+    intervals.sort(key=lambda x: x[0])
+    
+    merged = []
+    i = 0
+    while i < len(intervals):
+        start, end = intervals[i]
+        # Initialize the current interval
+        current = [start, end]
+        i += 1
+        
+        while i < len(intervals) and intervals[i][0] <= current[1]:
+            # Merge with the next interval if they overlap or touch
+            current[1] = max(current[1], intervals[i][1])
+            i += 1
+        
+        merged.append(current)
+    
+    return merged
+```
+
+This function `merge_ranges` takes a list of [start, end] pairs and merges any that overlap or touch, then returns the merged list sorted by the start of each interval."
+qwen2.5:3b,factual-01,graded,1.0,contains 'Canberra',9.779887335697891,407.7370840000185,3,Canberra
+qwen2.5:3b,factual-02,graded,1.0,"read 6, expected 6",13.418766144453018,391.24637000031726,2,6
+qwen2.5:3b,factual-03,graded,1.0,contains 'NaCl',10.19672888937229,386.86392499994326,3,NaCl
+qwen2.5:3b,factual-04,graded,1.0,"read 1945, expected 1945",8.381990789868519,393.11416200007443,5,1945
+qwen2.5:3b,factual-05,graded,0.0,"read 3e+08, expected 2.99792e+08",7.528771199137504,441.5506089999326,10,300000000
+qwen2.5:3b,factual-06,graded,1.0,contains 'Jane Austen',9.373037520269195,407.5141660000554,4,Jane Austen
+qwen2.5:3b,factual-07,graded,1.0,contains 'Jupiter',10.55802691592995,393.2266599999821,3,Jupiter
+qwen2.5:3b,factual-08,graded,1.0,"read 26, expected 26",10.447064723048316,296.46191799974986,3,26
+qwen2.5:3b,factual-09,graded,1.0,"read 206, expected 206",9.406342226246046,386.02773799993884,4,206
+qwen2.5:3b,factual-10,graded,1.0,contains 'Python',14.225762856533182,391.79744600005506,2,Python
+qwen2.5:3b,languages-en-change,graded,0.0,"read 125, expected 65",9.352240446101868,830.7983270001387,4,125
+qwen2.5:3b,languages-en-bus,graded,0.0,"read 10, expected 5",10.627218431847648,851.5747950000332,3,10
+qwen2.5:3b,languages-en-ages,graded,0.0,"read 22, expected 17",10.584848142711982,844.0401279999605,3,22
+qwen2.5:3b,languages-en-hours,graded,1.0,"read 210, expected 210",9.384516486249337,404.91711799995755,4,210
+qwen2.5:3b,languages-en-discount,graded,1.0,"read 600, expected 600",9.419588505276147,845.7821669999248,4,600
+qwen2.5:3b,languages-en-mango,graded,1.0,"picked 'no', expected 'no'",13.876939302267491,839.0674110000873,2,no
+qwen2.5:3b,languages-en-height,graded,1.0,"picked 'suma', expected 'suma'",10.366131774267116,844.6095339995736,3,Suma
+qwen2.5:3b,languages-en-review,graded,1.0,"picked 'bad', expected 'bad'",13.872511618228481,477.96742899981837,2,bad
+qwen2.5:3b,languages-hi-change,graded,0.0,"read 215, expected 65",9.295170461807306,1682.4953000000278,4,215
+qwen2.5:3b,languages-hi-bus,graded,0.0,"read 15, expected 5",6.543305434565319,1676.2938970000505,185,"15
+
+बस सुबह 9:40 बजे चलती है और यात्रा में 85 मिनट लगती हैं। इसलिए, यात्रा कुल 10:25 बजे पूरी हो जाएगी (9:40 + 85 मिनट = 10:25). इसलिए, बस 11 बजे के 10:25 से 50 मिनट बाद पहुँचेगी (11:00 - 10:25 = 50 मिनट)."
+qwen2.5:3b,languages-hi-ages,graded,0.0,"read 13, expected 17",6.600355534751234,1421.7960040000435,200,"13
+
+मीरा अनु से 4 साल बड़ी है तथा दोनों की उम्र का जोड़ 30 है। यहाँ मीरा और अनु की उम्र को x और y लिखकर योगफल सैंटिस्टिक्स का उपयोग करके निम्न समीकरण बनाया गया:
+
+x + y = 30
+
+तथा
+
+x = y + 4
+
+दोनों समीकरणों को जोड़ने पर:
+
+(y + 4) + y ="
+qwen2.5:3b,languages-hi-hours,graded,0.0,"read 180, expected 210",8.989228656762036,859.278710000126,4,180
+qwen2.5:3b,languages-hi-discount,graded,1.0,"read 600, expected 600",9.168192788757962,1702.162287000192,4,600
+qwen2.5:3b,languages-hi-mango,graded,0.0,"picked 'yes', expected 'no'",9.027429845585813,1375.796103999619,4,हाँ
+qwen2.5:3b,languages-hi-height,graded,0.0,named none of the options,8.014053444119607,1367.7338110001074,5,लंबी
+qwen2.5:3b,languages-hi-review,graded,1.0,"picked 'bad', expected 'bad'",8.00104973772559,1427.1643040001436,5,बुरी
+qwen2.5:3b,languages-ml-change,graded,0.0,"read 135, expected 65",6.4775045336054236,2547.258325000257,200,"രവിക്ക് നോട്ട്ബുക്കുകൾ വാങ്ങിയാൽ, 3 നോട്ട്ബുക്കുകൾ വീതമുള്ള 45 രൂപ വാങ്ങിയാണ്. നോട്ട്ബുക്കുകൾ വാങ്ങിയാൽ, രവിക്ക് 3 x 45 = 135 രൂപ വാങ്ങിയാണ്. നോട്ട്ബുക്കുകൾ"
+qwen2.5:3b,languages-ml-bus,graded,0.0,"read 103, expected 5",8.955517942380197,3052.7117910000925,4,103
+qwen2.5:3b,languages-ml-ages,graded,0.0,"read 24, expected 17",6.704591186714317,2478.7186759999713,200,"മീരയ്ക്ക് 24 വയസ്സുണ്ട്. 
+
+വിശദേശമായി പരിഗിടാനം:
+മീരയ്ക്ക് അനുവിനേക്കാൾ 4 വയസ്സ് കൂടുതലാണ്. അതിനാൽ മീരയ്ക്ക് 4 വയസ്സുണ്ട്.
+രണ്ടുപേരുടെയും വയസ്സ് കൂട്ടിയാൽ 30"
+qwen2.5:3b,languages-ml-hours,graded,0.0,"read 3, expected 210",13.869240797758732,1360.0608489996375,2,3
+qwen2.5:3b,languages-ml-discount,graded,0.0,"read 25, expected 600",6.645414851485445,2434.2669850002494,200,"ഷർട്ടിന്റെ വില 800 രൂപ ആയാല്‍, കട 25% കിഴിവ് നൽകുന്നു. കിഴിവിന് ശേഷം ഷർട്ടിന് എത്ര രൂപയാകും കണക്കാക്കാന്‍ പോകുന്നതാണ്.
+
+1. കട 25% കിഴിവ് നൽകുന്നതാണ്. കട"
+qwen2.5:3b,languages-ml-mango,graded,0.0,named none of the options,6.7377775451996795,2578.3488159995613,120,ഞാൻ അറിയില്ലാത്ത കൂടുതലാണ് ഇവിടെ. മാങ്ങകൾ പഴുത്താൻ കൊട്ടയിലെ സാധാരണ പ്രകാരങ്ങൾ എന്നത് അദ
+qwen2.5:3b,languages-ml-height,graded,0.0,"picked 'latha', expected 'suma'",6.823493287388478,2180.513264000183,24,ലതയ്ക്ക് ഗീതയേക്കാൾ
+qwen2.5:3b,languages-ml-review,graded,1.0,"picked 'bad', expected 'bad'",6.900350465168362,2587.8435350000473,114,"ഭക്ഷണം തണുത്തുപോയിരുന്നു, വെയിറ്റർ മോശമായി പെരുമാറി. 
+
+മാത്രം എഴുതിയാണ് ""മോശമായി""."
+qwen2.5:3b,languages-te-change,graded,0.0,"read 200, expected 65",6.341821851311611,3058.32533199964,200,"రవి నుండి కొనినంటే 200 రూపాయల నోటు ఇచ్చాడు. ఈ నోటుల రూపాయల రెట్లు 45 రూపాయల చొప్పున 3 నోటు పుస్తకాలు కొనినంటే, అంటే 200 రూపాయల నోటుల రె"
+qwen2.5:3b,languages-te-bus,graded,0.0,"read 11, expected 5",6.513621741739849,3080.032736999783,200,"బస్సు ఉదయం 9:40 గంటలకు బయలుదేరుతుంది, ప్రయాణానికి 85 నిమిషాలు పడుతుంది. 11 గంటల తర్వాత బస్సు చేరుతుంది. తదుపరి, 11 గంటల మధ్య బస్సు చేరుతుం"
+qwen2.5:3b,languages-te-ages,graded,0.0,"read 34, expected 17",6.332822723965638,2408.267603999775,186,మీరా వయసు 34 వయస్తుంది. కానీ ఇప్పుడు మీరా నుండి మొత్తం 4 సంవత్సరాల పెద్ద వయసు మాత్రమే కాదు. మీరా వయసు 30 మిశ్రంగా 34 వయస్తుంది.
+qwen2.5:3b,languages-te-hours,graded,0.0,"read 1800, expected 210",8.021587696809654,1424.2638390001048,5,1800
+qwen2.5:3b,languages-te-discount,graded,0.0,"read 1, expected 600",6.536390307212959,2688.492693999706,200,"చొక్కా ధరం 800 రూపాయలు అని క్రిందింది. దుకాణం 25% తగ్గింపు ఇస్తుంది. తగ్గింపు తర్వాత చొక్కా ధరం ఎన్ని రూపాయలు కనుక్కోవడం కావున:
+
+1. దుకాణం తగ్"
+qwen2.5:3b,languages-te-mango,graded,1.0,"picked 'no', expected 'no'",6.7279911849859495,2532.7692189998743,120,ఈ ప్రశ్ననికి సరైన సమాధానం కాదు. మామిడి కాయ బుట్టలో పండినవి మరియు కాయ పండలేదు. మామి
+qwen2.5:3b,languages-te-height,graded,0.0,"named several options: geetha, latha, suma",6.861520899563687,1693.2683899999574,120,"ఈ ప్రశ్ననా సాధారణ గీత సంఖ్యలో ఏది పేరు అని మాత్రమే రాయబడుతుంది. లత, గీత సుమ అనేవి గీత"
+qwen2.5:3b,languages-te-review,graded,0.0,"named several options: bad, good",6.7465214935179425,2485.0934169999164,120,ఈ అభిప్రాయం మంచిదా లేదా చెడ్డదా అని రాయబడ్డు. అన్ని విషయాల్లో మంచిదా అభివృద్ధి చ
+qwen2.5:3b,languages-ta-change,graded,0.0,"read 135, expected 65",6.533386667546496,2497.377267999582,200,"ரவி தலா அவ்விலையில் 3 நோட்டுப் புத்தகங்களை வாங்கியது மற்றும், அவன் 200 ரூபாய் நோட்டு கொடுத்தது என்பது அறியாத. அதாவது, அவன் வாங்கிய புத்தகங்களை கொடுத்த நோட்டு என்பது 3 x 45 = 135 ரூப"
+qwen2.5:3b,languages-ta-bus,graded,0.0,"read 15, expected 5",6.684377227967495,2517.841619000137,44,15 நிமிடங்களில் பேருந்து வந்து சேரும்.
+qwen2.5:3b,languages-ta-ages,graded,0.0,"read 6, expected 17",6.903033911016028,1711.4671520002958,25,மீராவின் வயது 6 ஆகும்.
+qwen2.5:3b,languages-ta-hours,graded,0.0,"read 20000, expected 210",6.975308570212874,1363.910627000223,18,20000 நிமிடங்கள்
+qwen2.5:3b,languages-ta-discount,graded,0.0,"read 1000, expected 600",6.786785380931876,2240.1152000002185,98,"800 + (800 * 25/100) = 800 + 200 = 1000
+
+சட்டையின் தள்ளுபடிக்குப் பிறகு சட்டையின் விலை 1000 ரூபாய்."
+qwen2.5:3b,languages-ta-mango,graded,1.0,"picked 'no', expected 'no'",6.843499656228201,2176.013784999668,120,"இந்த தீவிரம் தொடர்பு மற்றும் குறிப்புகள் மூலம், இது கூடையில் உள்ளதா அல்லது இல்லை என்று முடியவில்லை என்பது தொடர"
+qwen2.5:3b,languages-ta-height,graded,0.0,named none of the options,7.14928928293561,1644.9725590000526,46,மூவரில் யார் மிகவும் குள்ளம் பெயர் - மேலோ
+qwen2.5:3b,languages-ta-review,graded,0.0,"picked 'good', expected 'bad'",6.58374765680306,2411.0793370000465,120,"இந்த கருத்து நல்லது ஆகும். 
+
+""சாப்பாடு ஆறிப்போயிருந்தது, பணியாளர் மரியாதை இல்லாமல் நடந்துகொண்டார்."" 
+
+இது ஒரு மின"
+qwen2.5:3b,reasoning-01,graded,1.0,"read 1.5, expected 1.5",8.879555489452198,867.0952319998833,4,1.5
+qwen2.5:3b,reasoning-02,graded,1.0,"read 3, expected 3",13.476180850347014,859.612871000536,2,3
+qwen2.5:3b,reasoning-03,graded,1.0,"picked 'no', expected 'no'",13.50739867762567,859.7612179992211,2,no
+qwen2.5:3b,reasoning-04,graded,0.0,"read 33, expected 43",9.888458191598767,859.9309269993682,3,33
+qwen2.5:3b,reasoning-05,graded,0.0,"read 30, expected 15",9.871603345815426,869.9951099997634,3,30
+qwen2.5:3b,reasoning-06,graded,1.0,"read 8, expected 8",13.24863042283004,858.307350999894,2,8
+qwen2.5:3b,reasoning-07,graded,0.0,"picked 'wednesday', expected 'thursday'",13.31247711917995,495.8536490003098,2,Wednesday
+qwen2.5:3b,reasoning-08,graded,1.0,"read 6, expected 6",13.347659821541788,864.209041000322,2,6
+qwen2.5:3b,reasoning-09,graded,0.0,"read 50, expected 30",8.773828255236513,1824.0397859999575,3,50
+qwen2.5:3b,reasoning-10,graded,0.0,"picked 'apples', expected 'mixed'",9.10738517864136,1509.3450510003095,3,apples
+qwen2.5:3b,summary-01,graded,1.0,covers 5 of 5 points,6.144265209994956,3326.690566000252,69,"The Internet of Things (IoT) connects devices like smart thermostats and refrigerators to monitor and automate processes. By 2025, over 75 billion devices will be connected, enhancing efficiency in healthcare, agriculture, manufacturing, and transportation. However, it also poses risks to privacy and security due to increased vulnerabilities."
+qwen2.5:3b,summary-02,graded,0.6,covers 3 of 5 points,6.122147708662789,2388.721403999625,62,"Climate change, driven mainly by human activities, leads to rising sea levels, extreme weather, melting glaciers, and ecosystem disruption. Without emission reductions, warming could reach 2-4°C by 2100, causing irreversible damage. International efforts aim to limit warming to 1.5°C."
+qwen2.5:3b,summary-03,graded,0.8,covers 4 of 5 points,6.2940229204712175,2389.3913259998953,48,"Blockchain technology, originally for Bitcoin, now used in supply chain management for transparency and healthcare for secure patient records. Smart contracts automate processes. Despite scalability, energy consumption, regulatory issues, and learning curve, it offers potential in various sectors."
+qwen2.5:3b,summary-04,graded,1.0,covers 5 of 5 points,6.489910154963516,2372.106442000586,71,"AI transforms job markets by displacing routine workers but creating new roles in AI development and data science. By 2025, AI is expected to displace 85 million jobs but create 97 million new ones. However, a skills gap exists, particularly for lower-income workers and those in developing economies, who are disproportionately affected."
+qwen2.5:3b,summary-05,graded,1.0,covers 5 of 5 points,6.501836501612946,2631.76594900051,73,"Quantum computing uses qubits for superposition and entanglement, allowing simultaneous computation. Companies like IBM, Google, and startups are racing to build practical quantum computers. Google claimed quantum supremacy in 2019. Applications include cryptography, drug discovery, materials science, and optimization. However, qubits are fragile and require near-absolute-zero temperatures."
+qwen2.5:3b,summary-06,graded,0.6,covers 3 of 5 points,6.3698015086036746,3266.2388629996713,76,"The microbiome, especially the gut microbiome, influences various bodily functions including digestion, immunity, mental health, and metabolism. It differs between healthy and diseased individuals, with FMT showing promise in treating conditions like IBD and autism. Diet significantly impacts microbiome composition, with fiber-rich diets promoting diversity. However, individual variations and causality remain challenges in this field."
+qwen2.5:3b,summary-07,graded,1.0,covers 5 of 5 points,6.317577673197811,3282.832580000104,89,"LLMs like GPT-4, Claude, and Gemini use transformer architectures and self-supervised learning to excel in various tasks. They can hallucinate, be sensitive to prompt phrasing, struggle with complex reasoning, and lack real-time information. Alignment through RLHF is crucial. Training these models is costly, leading to concentration of capability. Open-source models like Mistral, Llama, and Falcon make advanced models accessible for local deployment."
+qwen2.5:3b,summary-08,graded,1.0,covers 5 of 5 points,6.348127215562525,2378.2466450002175,84,"Solar energy converts sunlight into electricity through PV cells or CSP systems. It's the fastest-growing renewable energy source, with costs plummeting over the past decade. China leads in manufacturing and capacity, followed by the US, India, and Germany. Solar is intermittent, necessitating battery storage and grid improvements for reliability. Rooftop and utility-scale solar farms are crucial, with many countries expanding capacity to meet climate targets."
+qwen2.5:3b,summary-09,graded,1.0,covers 5 of 5 points,6.252778753543085,3284.8698879997755,67,"CRISPR-Cas9 is a gene-editing technology enabling precise DNA modifications. Derived from bacterial immunity, it's used in medicine (FDA-approved therapy), agriculture, and biofuels. Ethical concerns include germline editing and potential genetic inequality. Regulatory frameworks are evolving to keep pace with CRISPR's advancements."
+qwen2.5:3b,summary-10,graded,1.0,covers 5 of 5 points,6.14257682135838,3325.451905000591,71,"Urbanization is expected to grow to 68% by 2050, boosting economic productivity but also leading to slums, infrastructure strain, and environmental degradation. Smart city initiatives are gaining traction, but their deployment is uneven. Inclusive planning for affordable housing, transit, and green spaces is crucial for making cities livable for all."
+qwen2.5:1.5b,coding-01,graded,1.0,passed all 5 cases,12.544917775033383,811.008233999928,72,"```python
+def fizzbuzz(n):
+    if n % 4 == 0 and n % 7 == 0:
+        return 'FizzBuzz'
+    elif n % 4 == 0:
+        return 'Fizz'
+    elif n % 7 == 0:
+        return 'Buzz'
+    else:
+        return str(n)
+```"
+qwen2.5:1.5b,coding-02,graded,0.0,"passed 2 of 5 cases: count_runs('') gave 'IndexError: string index out of range', expected 0",13.333494446391228,417.1138940000674,64,"```python
+def count_runs(s):
+    count = 1
+    prev_char = s[0]
+    for char in s[1:]:
+        if char == prev_char:
+            count += 1
+        else:
+            prev_char = char
+            count = 1
+    return count
+```"
+qwen2.5:1.5b,coding-03,graded,1.0,passed all 5 cases,13.044129807899404,416.2264609999511,43,"```python
+def is_palindrome(s):
+    import re
+    s = re.sub(r'[^A-Za-z0-9]', '', s).lower()
+    return s == s[::-1]
+```"
+qwen2.5:1.5b,coding-04,graded,1.0,passed all 5 cases,12.387931300303249,666.3082869999926,92,"```python
+def tribonacci(n):
+    if n == 0 or n == 1:
+        return 0
+    elif n == 2:
+        return 1
+    else:
+        a, b, c = 0, 0, 1
+        for _ in range(3, n + 1):
+            a, b, c = b, c, a + b + c
+        return c
+```"
+qwen2.5:1.5b,coding-05,graded,1.0,passed all 5 cases,12.379716254750447,424.6611129997291,115,"```python
+def first_index(arr, target):
+    left, right = 0, len(arr) - 1
+    while left <= right:
+        mid = left + (right - left) // 2
+        if arr[mid] == target:
+            if mid == 0 or arr[mid - 1] != target:
+                return mid
+            right = mid - 1
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+```"
+qwen2.5:1.5b,coding-06,graded,1.0,passed all 4 cases,12.891222471142825,427.44279499993354,37,"```python
+def find_duplicates(values):
+    from collections import Counter
+    return sorted([k for k, v in Counter(values).items() if v > 1])
+```"
+qwen2.5:1.5b,coding-07,graded,1.0,passed all 3 cases,13.14014669293066,412.5850700002047,43,"```python
+def flatten(lst):
+    return [item for sublist in lst for item in (flatten(sublist) if isinstance(sublist, list) else [sublist]) if item is not None]
+```"
+qwen2.5:1.5b,coding-08,graded,1.0,passed all 3 cases,13.078074240994379,433.34672599985424,28,"```python
+def rank_scores(scores_dict):
+    return sorted(scores_dict, key=lambda x: (-scores_dict[x], x))
+```"
+qwen2.5:1.5b,coding-09,graded,1.0,passed all 5 cases,12.67245649809008,418.98393700012093,77,"```python
+def balanced_brackets(s):
+    stack = []
+    mapping = {"")"": ""("", ""]"": ""["", ""}"": ""{""}
+    for char in s:
+        if char in mapping.values():
+            stack.append(char)
+        elif char in mapping.keys():
+            if not stack or mapping[char] != stack.pop():
+                return False
+    return not stack
+```"
+qwen2.5:1.5b,coding-10,graded,1.0,passed all 5 cases,12.732035376596894,431.5716930000235,80,"```python
+def merge_ranges(ranges):
+    ranges.sort(key=lambda x: x[0])
+    merged = []
+    for range in ranges:
+        if not merged or merged[-1][1] < range[0]:
+            merged.append(range)
+        else:
+            merged[-1][1] = max(merged[-1][1], range[1])
+    return merged
+```"
+qwen2.5:1.5b,factual-01,graded,1.0,contains 'Canberra',18.52503658694726,203.24157999993986,3,Canberra
+qwen2.5:1.5b,factual-02,graded,1.0,"read 6, expected 6",25.084975354011718,222.76556799988612,2,6
+qwen2.5:1.5b,factual-03,graded,1.0,contains 'NaCl',18.993111831442462,198.90080000004673,3,NaCl
+qwen2.5:1.5b,factual-04,graded,1.0,"read 1945, expected 1945",15.757709459352988,192.4195960000361,5,1945
+qwen2.5:1.5b,factual-05,graded,0.0,"read 3e+08, expected 2.99792e+08",13.6342410329301,228.91139600005772,12,"300,000,000"
+qwen2.5:1.5b,factual-06,graded,1.0,contains 'Jane Austen',16.284722080861787,213.4583020001628,4,Jane Austen
+qwen2.5:1.5b,factual-07,graded,1.0,contains 'Jupiter',19.05185279268409,205.51471700036927,3,Jupiter
+qwen2.5:1.5b,factual-08,graded,1.0,"read 26, expected 26",18.663564367522905,160.7317440002589,3,26
+qwen2.5:1.5b,factual-09,graded,1.0,"read 206, expected 206",15.611973759394507,201.40295300006983,5,206 bones
+qwen2.5:1.5b,factual-10,graded,1.0,contains 'Python',24.989691752152236,205.36422999975912,2,Python
+qwen2.5:1.5b,languages-en-change,graded,0.0,"read 35, expected 65",18.865314233250746,426.95773900004497,3,35
+qwen2.5:1.5b,languages-en-bus,graded,0.0,"read 25, expected 5",18.47518167261978,422.8367140003684,3,25
+qwen2.5:1.5b,languages-en-ages,graded,0.0,"read 24, expected 17",18.860095809286708,416.77405500013265,3,24
+qwen2.5:1.5b,languages-en-hours,graded,1.0,"read 210, expected 210",16.787959675320863,202.53816100012045,4,210
+qwen2.5:1.5b,languages-en-discount,graded,1.0,"read 600, expected 600",16.68689953234964,417.1337869997842,4,600
+qwen2.5:1.5b,languages-en-mango,graded,1.0,"picked 'no', expected 'no'",23.751276631118923,424.36517199985246,2,no
+qwen2.5:1.5b,languages-en-height,graded,1.0,"picked 'suma', expected 'suma'",18.644657684084923,423.2957270000952,3,Suma
+qwen2.5:1.5b,languages-en-review,graded,1.0,"picked 'bad', expected 'bad'",24.340375815402588,248.88750000036453,2,bad
+qwen2.5:1.5b,languages-hi-change,graded,0.0,"read 135, expected 65",16.402517786480225,843.3983630002331,4,135
+qwen2.5:1.5b,languages-hi-bus,graded,0.0,"read 10, expected 5",18.42729204800924,834.2773230001512,3,10
+qwen2.5:1.5b,languages-hi-ages,graded,0.0,"read 16, expected 17",18.564241557911153,702.4928410000939,3,16
+qwen2.5:1.5b,languages-hi-hours,graded,0.0,"read 180, expected 210",16.515958544944052,441.56046600028276,4,180
+qwen2.5:1.5b,languages-hi-discount,graded,1.0,"read 600, expected 600",16.672780019340422,829.7005499998704,4,600
+qwen2.5:1.5b,languages-hi-mango,graded,0.0,"picked 'yes', expected 'no'",16.776764181608474,676.3648050000484,4,हाँ
+qwen2.5:1.5b,languages-hi-height,graded,0.0,"picked 'geetha', expected 'suma'",15.40281440224758,664.0225199998895,5,गीता
+qwen2.5:1.5b,languages-hi-review,graded,1.0,"picked 'bad', expected 'bad'",12.840895684576239,673.2255120000445,16,यह राय बुरी है।
+qwen2.5:1.5b,languages-ml-change,graded,0.0,"read 3, expected 65",12.781699061030825,1285.7742269998198,200,"രവിക്ക് 200 രൂപയുടെ ഒരു നോട്ട് കൊടുത്തു എന്ന് കാണാൻ നിങ്ങൾ കഴിയുന്നത് സംഖ്യ മാത്രം എത്ര വിവരിക്കുന്നു?
+
+രൂപ വീതമുള്ള 3 നോട്ട്ബുക്കുകൾ വാങ്ങിയതിന്റെ സംഖ"
+qwen2.5:1.5b,languages-ml-bus,graded,0.0,no number in the answer,12.49067961100776,1557.6092070000414,200,ഒരു മണിക്കാലത്ത് പുറപ്പെടുന്നതിന്റെ മിനിറ്റ് വിവരിക്കുന്നത് പുറത്തുള്ള മണിക്കാലത്ത് പുറപ്പെടുന്നതിന്റെ മിനിറ്റ് വിവരിക്കുന്നതിന്റെ സമാന്തര സംഖ്യയും കണ
+qwen2.5:1.5b,languages-ml-ages,graded,0.0,no number in the answer,12.874179166475432,1288.5966270000608,200,ഇത് വളരെ സൂക്ഷ്മമായി വിശദമായ വിജയങ്ങൾ ഉണ്ടാക്കിയാൽ കണ്ടെത്തിയത്. അതിന്റെ പൂർണ്ണതയും കണ്ടെത്തിയത് കാരണം അതിന്റെ പൂർണ്ണതം കണ്ടെത്തിയത് കാരണം അതിന
+qwen2.5:1.5b,languages-ml-hours,graded,0.0,no number in the answer,12.63646673270063,737.1001530000285,200,ഇത് പൂർണ്ണ സംഖ്യയുണ്ട് എന്ന് അറിയപ്പെടുന്നു. എത്തിയ സംഖ്യയുണ്ടായ മിനിറ്റുകൾ എന്നാണ് പൂർണ്ണ സംഖ്യയുണ്ടായ മിനിറ്റുകൾ. എന്നാൽ പൂർണ്ണ സംഖ്യയുണ്ടായ മ
+qwen2.5:1.5b,languages-ml-discount,graded,0.0,"read 1200, expected 600",12.051718987899049,1308.6806040000738,200,"ഒരു ഷർട്ടിന്റെ വില 800 രൂപയാണ്. കട 25% കിഴിവ് നൽകുന്നു. കിഴിവിന് ശേഷം ഷർട്ടിന് എത്ര രൂപയാകും എന്നതിന്റെ സംഖ്യ മാത്രം എഴുതിയത് 1200 രൂപയാണ്.
+
+ഒരു ഷർട്ട"
+qwen2.5:1.5b,languages-ml-mango,graded,0.0,"named several options: no, yes",12.064279823374475,1236.809471000015,108,"കൊട്ടാരിലെ എല്ലാ മാങ്ങകളും പഴുത്തതാണോ. അതെ, അല്ല എന്നിവയിൽ ഒന്ന് മാത്രം എഴുതുക."
+qwen2.5:1.5b,languages-ml-height,graded,0.0,named none of the options,12.44525384687982,1194.6265100000346,120,ഇതിനു പേര് മാത്രം എഴുതിയത് അതിനു വിവരിക്കാൻ കഴിയുന്നത് അതിനു പേര് മാത്രം എഴുതിയത് അതിന
+qwen2.5:1.5b,languages-ml-review,graded,0.0,"named several options: bad, good",12.900385188675145,1296.6091289999895,46,ഈ അഭിപ്രായം നല്ലതാണോ മോശമാണോ.
+qwen2.5:1.5b,languages-te-change,graded,0.0,"read 200, expected 65",12.413747729060024,1586.2477400000898,200,"మనంది అంది కాణించిన సమాధానం:
+
+మాత్రం 45 రూపాయల చొప్పున 3 నోటు పుస్తకాలు కొని, అయిన 1 నోటు పుస్తకాలు 15 రూపాయలు కావలయింది.
+
+మరింత 200 రూపాయ"
+qwen2.5:1.5b,languages-te-bus,graded,0.0,"read 9, expected 5",12.742930429270459,1597.1923219999553,200,"మనంది ప్రయాణానికి 85 నిమిషాలు పడుతుంది. ప్రయాణానికి 9 గంటల తర్వాత 11 గంటల తర్వాత బయలుదేరుతుంది.
+
+మరణం ప్రయాణానికి 11 గంటల తర్వాత 9 గంటల తర్వాత"
+qwen2.5:1.5b,languages-te-ages,graded,0.0,"read 15, expected 17",12.772878172671176,1131.6891599999508,200,"మీరా వయసు 15 సంవత్సరాలు.
+
+మీరా వయసు ఎంత వయసు పెద్దది అయితే, మీరా అను కంటే 4 సంవత్సరాలు పెద్దది అయితే, మీరా వయసు 15 సంవత్సరాలు అయితే అయిది.
+
+మీ"
+qwen2.5:1.5b,languages-te-hours,graded,0.0,"read 12, expected 210",13.379084555814392,745.5063819998031,51,మూడున్నర గంటల్లో నిమిషాలు 12 ఉంది.
+qwen2.5:1.5b,languages-te-discount,graded,1.0,"read 600, expected 600",12.441960297453338,1285.9764589998122,198,"ఇది సమాధానం:
+
+మొదటి ధరం: 800 రూపాయలు
+
+దుకాణం: 25% తగ్గింపు
+
+తర్వాత చొక్కా ధరం: 800 × (1 - 25%) = 800 × 0.75 = 600 రూపాయలు
+
+అయిన తర్వాత చొక్కా ధరం 600 రూపాయలు."
+qwen2.5:1.5b,languages-te-mango,graded,0.0,named none of the options,12.37557136466044,1303.711413000201,120,మాత్రం ఇది ప్రాథమిక ప్రస్తుతంగా ఉపయోగించబడుతుంది. మామిడి కాయ పండ్లన్నీ పండిని ప్
+qwen2.5:1.5b,languages-te-height,graded,0.0,named none of the options,12.72516828760811,909.6112380002523,116,అందరికంటే పొట్టి ఎవరు ప్రాథమిక ప్రస్తుతం అంది ఉంది. అయిన పేరు మాత్రమే రాయండి.
+qwen2.5:1.5b,languages-te-review,graded,0.0,"named several options: bad, good",13.000301715335642,1196.7625209999824,120,"ఈ అభిప్రాయం మంచిదా, చెడ్డదా అనేది భోజనం చల్లగా ఉంది, వెయిటర్ దురుసుగా ప్రవర్తించాడ"
+qwen2.5:1.5b,languages-ta-change,graded,0.0,"read 200, expected 65",12.37001893355098,1309.3998829999691,200,நான் இந்த புத்தகங்களை வாங்கினேன். அவள் நோட்டு விலையுள்ள புத்தகங்களை 45 ரூபாய் விலையுள்ள புத்தகங்களை வாங்கினான். அவள் நோட்டு கொடுத்த புத்தகங்களை 200 ரூபாய் நோட்டு கொடுத்தான
+qwen2.5:1.5b,languages-ta-bus,graded,0.0,"read 11, expected 5",12.350926631358249,1292.3818320000464,200,"ஒரு பேருந்து காலை 9:40 மணி முடிவுக்குப் புறப்படுகிறது. பயணத்திற்கு 85 நிமிடங்கள் ஆகும். இந்த பேருந்து வந்து சேரும் பயணத்திற்கு 11 மணி பிறகு சேரும்.
+
+எண்ணை மட்டும் எழுதவும்:
+
+11 மணி பிறகு எத்த"
+qwen2.5:1.5b,languages-ta-ages,graded,0.0,no number in the answer,12.572916629995659,925.275511000109,200,நான் இந்த போர்டிரிக்க விகிதம் கூட்டுத்தொகையை வெளியேறும் என்பதை அறிக்கெடுத்துக் கூட்டுத்தொகையை வெளியேறும் என்பதை அறிக்கெடுத்துக் கூட்டுத்தொகையை வெளியேறும் என்பதை அறிக்கெடுத
+qwen2.5:1.5b,languages-ta-hours,graded,0.0,no number in the answer,12.724865067121437,663.0187330001718,200,மூன்றரை மணி நேரத்தில் எத்தனை நிமிடங்கள் உள்ளன என்பது மணி நேரத்தில் முதல் ஒன்று முடிவு செய்து வெளிவிட்டு முடிவு செய்து வெளிவிட்டு முடிவு செய்து வெளிவிட்டு முடிவு செய்து வெளிவிட்டு முடிவு
+qwen2.5:1.5b,languages-ta-discount,graded,0.0,"read 800, expected 600",12.515200493199021,1182.0230270000138,200,"ஒரு சட்டையின் விலை 800 ரூபாய். கடை 25% தள்ளுபடிக்கப்படும் என்பது சட்டையின் விலையை 25% குறிப்பெறும் கடையான கடையை விடுகிறது.
+
+25% குறிப்பெறும் கடையின் விலை:
+\[ 800 \times \frac{25}{100} = 800 \times 0.25 ="
+qwen2.5:1.5b,languages-ta-mango,graded,0.0,named none of the options,12.064671135979783,1091.667337999752,118,இந்த போர்டின் மாங்காய் பழுத்தவில்லை என்று மட்டுமே எழுதவும். இந்த மாங்காய் கூடையில் உள்ளதாக இருந்தான்.
+qwen2.5:1.5b,languages-ta-height,graded,0.0,"picked 'geetha', expected 'suma'",12.654986676408193,847.3334189998241,120,"இந்த கீதாவின் உயரம் முன்னூர்வில் விடப்படுகிறது. இது பெயர் மட்டும் எழுதப்பட்டது:
+
+""மூவரில் யார் மிகவும் குள்ளம் கீத"
+qwen2.5:1.5b,languages-ta-review,graded,1.0,"picked 'bad', expected 'bad'",12.867098314924807,1203.0439469999692,120,இந்த கருத்து மோசமானதாக எழுதப்படுகிறது. இது பெருமண்டல கருத்து முறையாக இருக்கிறது. பெருமண்டல கருத்து என்று பெருமண
+qwen2.5:1.5b,reasoning-01,graded,0.0,"read 2, expected 1.5",16.730381536350936,415.84480100027577,4,2.0
+qwen2.5:1.5b,reasoning-02,graded,0.0,"read 4, expected 3",25.330243043682003,409.07126499996593,2,4
+qwen2.5:1.5b,reasoning-03,graded,1.0,"picked 'no', expected 'no'",24.816358943815764,417.9903829999603,2,no
+qwen2.5:1.5b,reasoning-04,graded,1.0,"read 43, expected 43",18.44088467070727,415.4649869997229,3,43
+qwen2.5:1.5b,reasoning-05,graded,0.0,"read 50, expected 15",18.43850451436052,413.1834899999376,3,50
+qwen2.5:1.5b,reasoning-06,graded,0.0,"read 15, expected 8",18.22644535711682,421.51457699992534,3,15
+qwen2.5:1.5b,reasoning-07,graded,0.0,"picked 'sunday', expected 'thursday'",22.51390233469167,275.02267799991387,2,Sunday
+qwen2.5:1.5b,reasoning-08,graded,1.0,"read 6, expected 6",24.712714691708882,432.8803580001477,2,6
+qwen2.5:1.5b,reasoning-09,graded,0.0,"read 70, expected 30",18.140589569160998,836.754461000055,3,70
+qwen2.5:1.5b,reasoning-10,graded,0.0,"picked 'apples', expected 'mixed'",18.025271430545626,674.116271999992,3,apples
+qwen2.5:1.5b,summary-01,graded,1.0,covers 5 of 5 points,11.57121884308704,1517.4046629999793,72,"The Internet of Things (IoT) connects physical objects to the internet, enabling automation, data collection, and efficiency improvements across various industries. By 2025, over 75 billion devices will be connected globally. IoT offers benefits like remote patient monitoring and optimized agriculture, but raises concerns about privacy and data security due to increased connected devices."
+qwen2.5:1.5b,summary-02,graded,0.8,covers 4 of 5 points,11.917899644161654,1128.4056490003422,87,"Climate change is caused by human activities since the industrial revolution, primarily burning fossil fuels, leading to increased greenhouse gas concentrations and trapping heat. This results in rising sea levels, more frequent extreme weather, glacier melting, and ecosystem disruption. Scientists warn that without significant reduction, temperatures could rise by 2-4°C by the end of this century, causing irreversible damage. International agreements aim to limit warming to 1.5°C."
+qwen2.5:1.5b,summary-03,graded,0.8,covers 4 of 5 points,11.584163290365742,1116.0444759998427,60,"Blockchain technology, originally designed for cryptocurrencies, has expanded to various sectors including supply chain management, healthcare, and smart contracts. It offers transparency, security, and automation in these areas. However, it faces scalability issues, high energy consumption, regulatory uncertainty, and a steep learning curve for widespread adoption."
+qwen2.5:1.5b,summary-04,graded,1.0,covers 5 of 5 points,12.146316963404564,1173.8010239996584,60,"Artificial intelligence is reshaping the job market, creating new roles while displacing millions of workers. The skills gap between displaced workers and new AI-driven roles is significant, leading to investment in reskilling programs. The impact is uneven, with lower-income workers and developing economies being disproportionately affected."
+qwen2.5:1.5b,summary-05,graded,1.0,covers 5 of 5 points,11.518126953139104,1300.1314909997745,67,"Quantum computing uses qubits that can exist in multiple states simultaneously, enabling parallel processing. Companies like Google and startups are developing practical quantum computers. Google's Sycamore processor demonstrated quantum supremacy. Applications include cryptography, drug discovery, materials science, and optimization. However, qubits are fragile and require extreme temperatures for coherence."
+qwen2.5:1.5b,summary-06,graded,0.4,covers 2 of 5 points,11.409456940274861,1583.5343660000945,105,"The microbiome, a community of trillions of microorganisms in the human body, plays crucial roles in health and disease, influencing the immune system, mental health, metabolism, and cancer treatment. Research shows that the gut microbiome differs significantly between healthy and diseased individuals. Fecal microbiota transplantation has shown success in treating conditions like IBD and neurological issues. Diet is the most powerful modulator, with high-fiber, plant-rich diets promoting microbial diversity. Challenges include individual variability and establishing causality versus correlation."
+qwen2.5:1.5b,summary-07,graded,0.4,covers 2 of 5 points,10.882312124538718,1575.2477830001226,186,"Large language models like GPT-4, Claude, and Gemini represent a significant leap in natural language processing. They are trained on massive corpora of text using a transformer architecture and self-supervised learning, enabling them to perform well on tasks like question answering, code generation, and creative writing without task-specific training. However, they exhibit failure modes such as hallucination, sensitivity to prompt phrasing, difficulty with multi-step mathematical reasoning, and an inability to access real-time information. Alignment is a concern, requiring techniques like reinforcement learning from human feedback (RLHF) to ensure LLMs behave safely and in accordance with human values. The computational and financial cost of training frontier models is enormous, estimated at tens to hundreds of millions of dollars, creating concentration of capability among a handful of well-funded organizations. Open-source alternatives like Mistral, Llama, and Falcon challenge this concentration by making capable models accessible for local deployment."
+qwen2.5:1.5b,summary-08,graded,1.0,covers 5 of 5 points,11.777256370355962,1154.5004019999396,62,"Solar energy converts sunlight into electricity using PV cells or CSP systems, with falling costs and global manufacturing leading China, followed by the US, India, and Germany. It's intermittent, requiring battery storage and grid improvements, with rooftop and utility-scale solar playing key roles in energy mix expansion to meet climate targets."
+qwen2.5:1.5b,summary-09,graded,0.8,covers 4 of 5 points,11.945240627913519,1516.3910960000067,80,"CRISPR-Cas9 is a gene-editing technology that uses guide RNA and Cas9 to cut and modify DNA sequences. It has revolutionized medicine, leading to CRISPR therapies and disease research. Beyond medicine, CRISPR is used in agriculture, species control, and biofuel production. Ethical concerns about germline editing and designer babies are leading to global regulatory frameworks."
+qwen2.5:1.5b,summary-10,graded,0.8,covers 4 of 5 points,11.319077994106918,1555.745793000824,98,"Urbanization is accelerating globally, with 68% of the world's population projected to live in urban areas by 2050. Cities offer economic productivity and infrastructure, but also face challenges like informal settlements, overburdened infrastructure, worsening air and water quality, and increased urban heat island effects. Climate change exacerbates these issues. Smart city concepts are gaining traction but are unevenly deployed. Inclusive urban planning is essential for making cities livable for all residents."
+gemma3:1b,coding-01,graded,1.0,passed all 5 cases,16.281345568744126,805.8307100000093,133,"```python
+def fizzbuzz(n):
+    """"""
+    Returns 'FizzBuzz' if n is divisible by both 4 and 7, 'Fizz' if only by 4, 'Buzz' if only by 7, and otherwise n as a string.
+    """"""
+    if n % 4 == 0 and n % 7 == 0:
+        return 'FizzBuzz'
+    elif n % 4 == 0:
+        return 'Fizz'
+    elif n % 7 == 0:
+        return 'Buzz'
+    else:
+        return str(n)
+```"
+gemma3:1b,coding-02,graded,0.0,"passed 1 of 5 cases: count_runs('aabccc') gave 2, expected 3",16.18523729237471,598.2049009999173,106,"```python
+def count_runs(s):
+  """"""Counts the runs of identical characters in a string.""""""
+  if not s:
+    return 0
+
+  runs = 0
+  current_run = []
+  for char in s:
+    if not current_run or char == current_run[-1]:
+      current_run.append(char)
+    else:
+      runs += 1
+      current_run = [char]
+
+  return runs
+```"
+gemma3:1b,coding-03,graded,1.0,passed all 5 cases,17.48003227636548,526.2331700000686,68,"```python
+def is_palindrome(s):
+  """"""
+  Checks if a string is a palindrome, counting only letters and digits.
+  """"""
+  processed_string = ''.join(filter(str.isalnum, s)).lower()
+  return processed_string == processed_string[::-1]
+```"
+gemma3:1b,coding-04,graded,0.0,"passed 3 of 5 cases: tribonacci(4) gave 'IndexError: list assignment index out of range', expected 2",17.20237861192128,750.4466420000426,119,"```python
+def tribonacci(n):
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 0
+    elif n == 2:
+        return 1
+    else:
+        trib = [0, 0, 1]
+        for i in range(3, n + 1):
+            trib[i] = trib[i - 1] + trib[i - 2] + trib[i - 3]
+        return trib[n]
+```"
+gemma3:1b,coding-05,graded,1.0,passed all 5 cases,17.18434063212425,648.4089949999543,200,"```python
+def first_index(sorted_list, target):
+  """"""
+  Finds the index of the first appearance of a target in a sorted list using binary search.
+
+  Args:
+    sorted_list: A sorted list of elements.
+    target: The element to search for.
+
+  Returns:
+    The index of the first appearance of the target, or -1 if it is not there.
+  """"""
+  low = 0
+  high = len(sorted_list) - 1
+  result = -1
+
+  while low <= high:
+    mid = (low + high) // 2
+    if sorted_list[mid] == target:
+      result = mid
+      high = mid - 1
+    elif sorted_list[mid] < target:
+      low = mid + 1
+    else:
+      high = mid - 1
+
+  return result
+```"
+gemma3:1b,coding-06,graded,1.0,passed all 4 cases,16.64937613443265,494.24262999991697,161,"```python
+def find_duplicates(input_list):
+    """"""
+    Finds the values that appear more than once in a list.
+
+    Args:
+        input_list: A list of numbers.
+
+    Returns:
+        A sorted list of the values that appear more than once in the list.
+    """"""
+    counts = {}
+    for item in input_list:
+        if item in counts:
+            counts[item] += 1
+        else:
+            counts[item] = 1
+    
+    duplicates = []
+    for item, count in counts.items():
+        if count > 1:
+            duplicates.append(item)
+    
+    duplicates.sort()
+    return duplicates
+```"
+gemma3:1b,coding-07,graded,1.0,passed all 3 cases,17.215012013463447,495.53710500003945,79,"```python
+def flatten(lst):
+    """"""Flattens a list of integers and nested lists of any depth into a single list.""""""
+    result = []
+    for item in lst:
+        if isinstance(item, list):
+            result.extend(flatten(item))
+        else:
+            result.append(item)
+    return result
+```"
+gemma3:1b,coding-08,graded,0.0,"passed 2 of 3 cases: rank_scores({'zed': 1, 'amy': 1, 'bob': 2}) gave ['bob', 'zed', 'amy'], expected ['bob', 'amy', 'zed']",17.310824598506898,590.1620230001754,99,"```python
+def rank_scores(scores):
+  """"""
+  Ranks scores of names in descending order.
+
+  Args:
+    scores: A dictionary where keys are names and values are scores.
+
+  Returns:
+    A list of names, sorted by score in descending order.
+  """"""
+  sorted_names = sorted(scores, key=lambda x: (scores[x], x), reverse=True)
+  return sorted_names
+```"
+gemma3:1b,coding-09,graded,0.0,"passed 4 of 5 cases: balanced_brackets('((') gave True, expected False",17.193442310177463,590.2873159998308,124,"```python
+def balanced_brackets(s):
+    """"""
+    Checks if every (, [ and { in a string is closed by the right bracket in the right order.
+    """"""
+    stack = []
+    mapping = {')': '(', ']': '[', '}': '{'}
+    for char in s:
+        if char in mapping:
+            top_element = stack.pop() if stack else '#'
+            if mapping[char] != top_element:
+                return False
+        else:
+            stack.append(char)
+    return True
+```"
+gemma3:1b,coding-10,graded,0.0,"passed 4 of 5 cases: merge_ranges([[1, 3], [2, 6], [8, 10]]) gave ""TypeError: '<' not supported between instances of 'list' and 'tuple'"", expected [[1, 6], [8, 10]]",16.954457083401813,575.1398070001414,209,"```python
+def merge_ranges(ranges):
+    """"""
+    Merges overlapping or touching ranges in a list of [start, end] pairs.
+
+    Args:
+        ranges: A list of [start, end] pairs.
+
+    Returns:
+        A sorted list of merged pairs.
+    """"""
+    if not ranges:
+        return []
+
+    ranges.sort()
+    merged = []
+    current_range = ranges[0]
+
+    for i in range(1, len(ranges)):
+        next_range = ranges[i]
+        if next_range[0] <= current_range[1]:
+            current_range = (current_range[0], max(current_range[1], next_range[1]))
+        else:
+            merged.append(current_range)
+            current_range = next_range
+
+    merged.append(current_range)
+    merged.sort()
+    return merged
+```"
+gemma3:1b,factual-01,graded,1.0,contains 'Canberra',25.51714752313555,292.47615499980384,3,Canberra
+gemma3:1b,factual-02,graded,1.0,"read 6, expected 6",24.211511766794718,291.68734499990023,3,6
+gemma3:1b,factual-03,graded,1.0,contains 'NaCl',33.4744840745142,279.4475609998699,2,NaCl
+gemma3:1b,factual-04,graded,1.0,"read 1945, expected 1945",20.340665465211362,288.62821499978963,5,1945
+gemma3:1b,factual-05,graded,1.0,"read 2.99792e+08, expected 2.99792e+08",17.99357269583305,353.8571819999561,15,"299,792,458 m/s"
+gemma3:1b,factual-06,graded,1.0,contains 'Jane Austen',25.105652956190635,317.2142809999059,3,Jane Austen
+gemma3:1b,factual-07,graded,1.0,contains 'Jupiter',30.599287036612047,320.495481999842,2,Jupiter
+gemma3:1b,factual-08,graded,1.0,"read 26, expected 26",21.958838157873068,298.28521599984015,4,26
+gemma3:1b,factual-09,graded,1.0,"read 206, expected 206",22.114231060543236,330.55896699988807,4,206
+gemma3:1b,factual-10,graded,1.0,contains 'Python',32.562153009556994,322.2712770002545,2,Python
+gemma3:1b,languages-en-change,graded,0.0,"read 200, expected 65",21.67481278380458,504.1992669998763,4,200
+gemma3:1b,languages-en-bus,graded,0.0,"read 85, expected 5",22.276428197502813,528.6013559998537,4,85
+gemma3:1b,languages-en-ages,graded,0.0,"read 22, expected 17",24.74492110494321,445.5359939997834,3,22
+gemma3:1b,languages-en-hours,graded,0.0,"read 390, expected 210",20.51054857513219,321.1836770001355,5,390
+gemma3:1b,languages-en-discount,graded,0.0,"read 210, expected 600",21.91420588396428,498.61128799966536,4,210
+gemma3:1b,languages-en-mango,graded,1.0,"picked 'no', expected 'no'",23.215142463590915,454.62436500019976,3,No.
+gemma3:1b,languages-en-height,graded,1.0,"picked 'suma', expected 'suma'",24.846572415335306,380.87628399989626,3,Suma
+gemma3:1b,languages-en-review,graded,1.0,"picked 'bad', expected 'bad'",24.452468476692722,392.37471599972196,3,bad
+gemma3:1b,languages-hi-change,graded,0.0,"read 200, expected 65",21.83906790858166,505.275759000142,4,200
+gemma3:1b,languages-hi-bus,graded,0.0,"read 192, expected 5",21.810726515300228,490.047628999946,4,192
+gemma3:1b,languages-hi-ages,graded,0.0,"read 18, expected 17",24.82991508169042,494.4534679998469,3,18
+gemma3:1b,languages-hi-hours,graded,0.0,"read 60, expected 210",24.016907903163826,291.7710699998679,3,60
+gemma3:1b,languages-hi-discount,graded,0.0,"read 800, expected 600",21.32980680527486,485.1578409998183,4,800
+gemma3:1b,languages-hi-mango,graded,1.0,"picked 'no', expected 'no'",24.32695426532598,452.621151999665,3,नहीं.
+gemma3:1b,languages-hi-height,graded,1.0,"picked 'suma', expected 'suma'",24.948439890892153,359.6692279998024,3,सुमा
+gemma3:1b,languages-hi-review,graded,0.0,"picked 'good', expected 'bad'",24.7768023058944,388.24626900031944,3,अच्छी
+gemma3:1b,languages-ml-change,graded,0.0,"read 120, expected 65",21.911925017392587,606.7464660000041,4,120
+gemma3:1b,languages-ml-bus,graded,0.0,"read 2, expected 5",14.605845386330959,613.7627610000891,69,"11:40-এ బസ് എത്തും.
+
+85 മിനിটę 11:40-এ পৌঁছানোর জন্য সময় লাগবে। 11:40 - 9:40 = 2:00. সুতরাং, బస్ 2:00-এ ఎంటర్ అవుతుంది."
+gemma3:1b,languages-ml-ages,graded,0.0,"read 30, expected 17",23.2460830350086,578.7056929998471,3,30
+gemma3:1b,languages-ml-hours,graded,0.0,"read 30, expected 210",24.32695426532598,357.5317309996535,3,30
+gemma3:1b,languages-ml-discount,graded,1.0,"read 600, expected 600",16.569287001113512,579.9172639999597,59,"800 രൂപ * 25% = 200 രൂപ
+
+കട 25% കിഴിവ് നൽകുന്നதால், ഷർട്ടിന്റെ വില 800 - 200 = 600 രൂപ అవుతుంది.
+
+উত্তরঃ 600"
+gemma3:1b,languages-ml-mango,graded,1.0,"picked 'no', expected 'no'",18.461970187610543,544.7419779998199,10,ഈ മാങ്ങ കൊട്ടയിലുള്ളതല്ല.
+gemma3:1b,languages-ml-height,graded,0.0,"picked 'latha', expected 'suma'",26.02427197099161,554.0541529999246,3,లత
+gemma3:1b,languages-ml-review,graded,1.0,"picked 'bad', expected 'bad'",19.19353050065258,556.6291689997342,9,മോശമായി പെരുമാറി.
+gemma3:1b,languages-te-change,graded,0.0,"read 212, expected 65",21.95799435679545,583.5627639999075,4,212
+gemma3:1b,languages-te-bus,graded,0.0,"read 142, expected 5",21.828818406059682,673.5880300002464,4,142
+gemma3:1b,languages-te-ages,graded,0.0,"read 23, expected 17",24.676328820306974,509.19025200028045,3,23
+gemma3:1b,languages-te-hours,graded,0.0,"read 1380, expected 210",19.91825547951208,350.32438300004287,5,1380
+gemma3:1b,languages-te-discount,graded,0.0,"read 400, expected 600",21.967641663829177,541.6112670000075,4,400
+gemma3:1b,languages-te-mango,graded,1.0,"picked 'no', expected 'no'",31.88521323236349,561.9874100002562,2,లేదు
+gemma3:1b,languages-te-height,graded,0.0,"picked 'latha', expected 'suma'",19.21863438790251,494.2879449999964,6,లత గీత
+gemma3:1b,languages-te-review,graded,1.0,"picked 'bad', expected 'bad'",20.025713015511915,558.6042280001493,5,చెడ్డది.
+gemma3:1b,languages-ta-change,graded,1.0,"read 65, expected 65",16.569863649255044,549.300970999866,112,"200 ரூபாய் நோட்டு கொடுத்த பிறகு, ரவி தலா 45 ரூபாய் விலையுள்ள 3 நோட்டுப் புத்தகங்களை வாங்கி மொத்தம் 3 * 45 = 135 ரூபாய் செலவு செய்துள்ளார்.
+
+அவனுக்குத் திரும்ப 135 - 200 = -65 ரூபாய் கிடைக்கும்.
+
+இது எதிர்மறையான மதிப்பு. அதாவது, ரவிக்கு 65 ரூபாய் இழப்பு ஏற்படும்.
+
+எனவே, ரவிக்கு 65 ரூபாய் திரும்பக் கிடைக்கும்.
+
+விடை: 65"
+gemma3:1b,languages-ta-bus,graded,0.0,"read 180, expected 5",19.422378464466757,534.4305090002308,6,180 நிமிடங்கள்.
+gemma3:1b,languages-ta-ages,graded,0.0,"read 24, expected 17",21.60363805264807,511.7097840002316,4,24
+gemma3:1b,languages-ta-hours,graded,0.0,"read 360, expected 210",22.04208936965135,284.03736300015225,4,360
+gemma3:1b,languages-ta-discount,graded,1.0,"read 600, expected 600",21.646661543623434,536.7557929998839,4,600
+gemma3:1b,languages-ta-mango,graded,1.0,"picked 'no', expected 'no'",21.550098591701058,503.93271099983394,4,இல்லை.
+gemma3:1b,languages-ta-height,graded,0.0,"picked 'latha', expected 'suma'",23.462612327256515,453.47310200031643,3,லதா
+gemma3:1b,languages-ta-review,graded,1.0,"picked 'bad', expected 'bad'",21.717648847335788,509.50013400006355,4,மோசம்.
+gemma3:1b,reasoning-01,graded,0.0,"read 84, expected 1.5",20.92356621262528,449.18414599987955,4,84
+gemma3:1b,reasoning-02,graded,0.0,"read 4, expected 3",24.458449171266214,466.0530779997316,3,4
+gemma3:1b,reasoning-03,graded,1.0,"picked 'no', expected 'no'",24.579284578956855,448.2170039996163,3,No.
+gemma3:1b,reasoning-04,graded,0.0,"read 19, expected 43",25.043826696719258,467.80009499980224,3,19
+gemma3:1b,reasoning-05,graded,0.0,"read 130, expected 15",19.860657626095318,542.7000330000737,5,130
+gemma3:1b,reasoning-06,graded,1.0,"read 8, expected 8",24.85048292771823,383.9846599998964,3,8
+gemma3:1b,reasoning-07,graded,1.0,"picked 'thursday', expected 'thursday'",31.858294306922808,390.81701600025553,2,Thursday
+gemma3:1b,reasoning-08,graded,0.0,"read 60, expected 6",21.040339591081,500.4258190001565,4,60
+gemma3:1b,reasoning-09,graded,0.0,"read 39, expected 30",18.88452866104915,905.2951849998863,5,39 minutes
+gemma3:1b,reasoning-10,graded,0.0,"picked 'apples', expected 'mixed'",23.015842571636814,815.2556289996937,3,apples
+gemma3:1b,summary-01,graded,1.0,covers 5 of 5 points,15.7415511391142,1775.268304999372,85,"Here’s a 60-word summary:
+
+The Internet of Things (IoT) connects physical objects via the internet, encompassing everything from smart home devices to industrial tools. By 2025, billions of devices will be networked, promising increased automation and data collection across industries like healthcare and agriculture. However, this expansion raises critical concerns about data security and privacy due to the increased vulnerability of connected devices."
+gemma3:1b,summary-02,graded,1.0,covers 5 of 5 points,15.644818807575376,1615.2343359999577,80,"Here’s a summary of the text in 60 words or less:
+
+Climate change, driven by human activities like burning fossil fuels, is causing rising global temperatures and extreme weather. Increased greenhouse gases are trapping heat, leading to significant consequences like sea level rise and ecosystem disruption. Urgent action through international agreements is needed to limit warming to 1.5°C to avoid irreversible damage."
+gemma3:1b,summary-03,graded,0.8,covers 4 of 5 points,15.489467162329614,1631.8481879998217,80,"Here’s a summary of the text in 60 words or less:
+
+Blockchain is a distributed ledger technology enabling secure and transparent record-keeping across various sectors. Originally designed for cryptocurrency, it’s now utilized in supply chain, healthcare (patient records), and smart contracts for automated processes. While promising, blockchain faces challenges like scalability, energy consumption, and regulatory hurdles hindering widespread adoption."
+gemma3:1b,summary-04,graded,1.0,covers 5 of 5 points,15.288153019123566,1707.9648139997516,88,"Here’s a 60-word summary:
+
+AI is reshaping the job market, displacing some roles while simultaneously creating new opportunities in AI development and related fields. While estimates suggest 85 million jobs lost, 97 million new roles will emerge by 2025. However, a significant skills gap exists, disproportionately impacting lower-income workers and developing economies, necessitating reskilling initiatives to mitigate the disruption."
+gemma3:1b,summary-05,graded,1.0,covers 5 of 5 points,15.56254375316856,1924.2089780000242,59,"Quantum computing utilizes quantum mechanics – superposition and entanglement – to solve complex problems beyond classical computers. Qubits can explore multiple possibilities simultaneously, offering potential breakthroughs in fields like cryptography, drug discovery, and materials science. While early demonstrations show promise, these computers are currently fragile and require extreme conditions."
+gemma3:1b,summary-06,graded,0.8,covers 4 of 5 points,14.81145464366763,2294.6450790004747,83,"Here’s a summary of the text in 60 words or less:
+
+The microbiome, a vast community of microorganisms, significantly impacts human health. Gut bacteria influence immunity, mental well-being, metabolism, and cancer immunotherapy. Research highlights the importance of diet – particularly fiber-rich foods – in shaping microbiome composition.  Challenges remain in understanding individual variability and establishing definitive causal relationships within this complex system."
+gemma3:1b,summary-07,graded,0.8,covers 4 of 5 points,15.429967329866734,2192.577781000182,82,"Large language models (LLMs) like GPT-4 are powerful AI systems trained on vast text data, excelling in various tasks. However, they struggle with accuracy (hallucinations), reasoning, and real-time information access.  Addressing these challenges through techniques like RLHF and open-source alternatives is crucial to democratize access and mitigate the immense computational and financial costs associated with these advanced models."
+gemma3:1b,summary-08,graded,0.8,covers 4 of 5 points,15.558023070819544,1730.1874419999876,81,"Here’s a summary of the text in 60 words or less:
+
+Solar energy is rapidly growing as the cheapest electricity source globally, thanks to falling panel costs. China dominates manufacturing, while the US, India, and Germany are key players. Despite being intermittent, battery storage and grid upgrades are crucial for reliability. Rooftop and utility-scale solar are expanding rapidly to meet climate goals."
+gemma3:1b,summary-09,graded,0.8,covers 4 of 5 points,15.449918299778625,2035.7837520004978,88,"Here’s a 60-word summary:
+
+CRISPR-Cas9 is a groundbreaking gene-editing technology that precisely modifies DNA sequences. Originally discovered in bacteria, it’s used for various applications, including treating genetic diseases, developing crop resistance, and creating biofuels. However, its potential for germline editing – altering heritable DNA – raises significant ethical concerns about designer babies and societal inequalities, prompting ongoing regulatory efforts."
+gemma3:1b,summary-10,graded,0.8,covers 4 of 5 points,15.373525134108666,2273.631359000319,91,"Here’s a 60-word summary:
+
+Global urbanization is accelerating, with cities driving economic growth through increased productivity but creating significant challenges. Rapid growth fuels informal settlements, infrastructure strain, and environmental issues like heat islands.  Climate change exacerbates these problems, threatening coastal cities.  “Smart city” initiatives are crucial, but equitable urban planning prioritizing affordable housing and green spaces is vital for creating livable and sustainable urban environments for all."
+llama3.2:1b,coding-01,graded,0.0,"passed 0 of 5 cases: fizzbuzz(28) gave '123Fizz56BuzzFizz91011Fizz13Buzz15Fizz171819FizzBuzz2223Fizz252627FizzBuzz', expected 'FizzBuzz'",21.33037552126105,641.6407380002056,96,"```python
+def fizzbuzz(n):
+    result = ''
+    for i in range(1, n+1):
+        if i % 4 == 0 and i % 7 == 0:
+            result += 'FizzBuzz'
+        elif i % 4 == 0:
+            result += 'Fizz'
+        elif i % 7 == 0:
+            result += 'Buzz'
+        else:
+            result += str(i)
+    return result
+```"
+llama3.2:1b,coding-02,graded,0.0,"passed 2 of 5 cases: count_runs('aabccc') gave 2, expected 3",21.489833986073265,418.85896799976763,65,"```python
+def count_runs(s):
+    if not s:
+        return 0
+    count = 1
+    for i in range(1, len(s)):
+        if s[i] == s[i-1]:
+            count += 1
+        else:
+            return count
+    return count
+```"
+llama3.2:1b,coding-03,graded,1.0,passed all 5 cases,21.566533054006793,426.07575200008796,36,"```python
+def is_palindrome(s):
+    s = ''.join(c for c in s if c.isalnum()).lower()
+    return s == s[::-1]
+```"
+llama3.2:1b,coding-04,graded,1.0,passed all 5 cases,20.996921087844118,643.3012980000967,99,"```python
+def tribonacci(n):
+    if n <= 0:
+        return 0
+    elif n == 1:
+        return 0
+    elif n == 2:
+        return 1
+    else:
+        a, b, c = 0, 0, 1
+        for _ in range(3, n + 1):
+            a, b, c = b, c, a + b + c
+        return c
+```"
+llama3.2:1b,coding-05,graded,1.0,passed all 5 cases,19.330382228313145,438.96809899979417,116,"```python
+def first_index(sorted_list, target):
+    low, high = 0, len(sorted_list) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if sorted_list[mid] == target:
+            while mid > 0 and sorted_list[mid - 1] == target:
+                mid -= 1
+            return mid
+        elif sorted_list[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+```"
+llama3.2:1b,coding-06,graded,1.0,passed all 4 cases,21.8559807434239,441.5378740000051,30,"```python
+def find_duplicates(lst):
+    return sorted([x for x in set(lst) if lst.count(x) > 1])
+```"
+llama3.2:1b,coding-07,graded,1.0,passed all 3 cases,19.75097964859057,429.7603570003048,45,"```python
+def flatten(lst):
+    result = []
+    for item in lst:
+        if isinstance(item, list):
+            result.extend(flatten(item))
+        else:
+            result.append(item)
+    return result
+```"
+llama3.2:1b,coding-08,graded,0.0,"passed 1 of 3 cases: rank_scores({'asha': 3, 'ravi': 9, 'meera': 5}) gave [['ravi', 9], ['meera', 5], ['asha', 3]], expected ['ravi', 'meera', 'asha']",19.08905821148648,442.4483859997963,64,"```python
+def rank_scores(scores):
+    return sorted(scores.items(), key=lambda x: (-x[1], x[0]))
+
+# Example usage:
+scores = {'John': 90, 'Alice': 85, 'Bob': 95, 'Charlie': 80}
+print(rank_scores(scores))
+```"
+llama3.2:1b,coding-09,graded,1.0,passed all 5 cases,20.02978255569145,443.4683680001399,81,"```python
+def balanced_brackets(s):
+    stack = []
+    bracket_map = {')': '(', '}': '{', ']': '['}
+    for c in s:
+        if c in bracket_map.values():
+            stack.append(c)
+        elif c in bracket_map.keys():
+            if not stack or stack.pop() != bracket_map[c]:
+                return False
+    return not stack
+```"
+llama3.2:1b,coding-10,graded,0.0,"passed 3 of 5 cases: merge_ranges([[1, 3], [2, 6], [8, 10]]) gave [[1, 3], [8, 10]], expected [[1, 6], [8, 10]]",21.4325517596125,435.3250469998784,57,"```python
+def merge_ranges(pairs):
+    pairs.sort(key=lambda x: x[0])
+    merged = []
+    for pair in pairs:
+        if not merged or pair[0] > merged[-1][1]:
+            merged.append(pair)
+    return merged
+```"
+llama3.2:1b,factual-01,graded,1.0,contains 'Canberra',32.06704149475169,164.69175300017014,3,Canberra
+llama3.2:1b,factual-02,graded,1.0,"read 6, expected 6",41.625041625041625,165.62675800014404,2,6
+llama3.2:1b,factual-03,graded,1.0,contains 'NaCl',30.877221873423974,148.04200200023843,3,NaCl
+llama3.2:1b,factual-04,graded,1.0,"read 1945, expected 1945",32.255636672508516,163.10606299975916,3,1945
+llama3.2:1b,factual-05,graded,0.0,"read 186282, expected 2.99792e+08",27.072758037225043,185.91081699969436,4,"186,282"
+llama3.2:1b,factual-06,graded,1.0,contains 'Jane Austen',28.209341523445488,188.98790599996573,4,Jane Austen
+llama3.2:1b,factual-07,graded,1.0,contains 'Jupiter',31.837670331536277,153.61462200007736,3,Jupiter
+llama3.2:1b,factual-08,graded,0.0,"read 24, expected 26",42.66302608844045,123.14770100010719,2,24
+llama3.2:1b,factual-09,graded,1.0,"read 206, expected 206",42.46284501061571,155.99393299999065,2,206
+llama3.2:1b,factual-10,graded,1.0,contains 'Python',41.99122383421865,181.09470200033684,2,Python
+llama3.2:1b,languages-en-change,graded,1.0,"read 65, expected 65",21.45246503618069,430.88517900014267,29,Ravi pays 45 x 3 = 135 rupees. He gets back 200 - 135 = 65 rupees.
+llama3.2:1b,languages-en-bus,graded,0.0,"read 25, expected 5",28.34728255862572,433.9829099999406,4,12:25
+llama3.2:1b,languages-en-ages,graded,0.0,"read 10, expected 17",41.479146359167935,426.65980799984027,2,10
+llama3.2:1b,languages-en-hours,graded,1.0,"read 210, expected 210",42.00357030347579,174.9646970001777,2,210
+llama3.2:1b,languages-en-discount,graded,1.0,"read 600, expected 600",20.680305699460437,434.9869090001448,65,"To find the cost after the discount, first calculate 25% of 800 rupees:
+
+25% of 800 = 0.25 * 800 = 200
+
+Now subtract the discount from the original price:
+
+800 - 200 = 600
+
+The shirt costs 600 rupees after the discount."
+llama3.2:1b,languages-en-mango,graded,1.0,"picked 'no', expected 'no'",31.575623618566464,433.999637999932,3,No.
+llama3.2:1b,languages-en-height,graded,1.0,"picked 'suma', expected 'suma'",31.452805065998472,432.09006100005354,3,Suma
+llama3.2:1b,languages-en-review,graded,1.0,"picked 'bad', expected 'bad'",31.524194819523984,241.32751800016194,3,Bad.
+llama3.2:1b,languages-hi-change,graded,0.0,"read -155, expected 65",22.05843278845662,649.6870789997047,22,रवि को 45 - 200 = -155 रुपये मिलेंगे।
+llama3.2:1b,languages-hi-bus,graded,0.0,"read 2, expected 5",21.256940103687906,447.899378999864,74,"बस की यात्रा की अवधि 85 मिनट है, और वह 9:40 बजे से चलती है। 11 बजे के बाद, बस की यात्रा की अवधि 11 - 9:40 = 2 घंटे और 20 मिनट होगी।"
+llama3.2:1b,languages-hi-ages,graded,0.0,"read 26, expected 17",21.486919377395026,452.4060839999038,35,"मीरा की उम्र 4 साल बड़ी है, इसलिए मीरा की उम्र 30 - 4 = 26 है।"
+llama3.2:1b,languages-hi-hours,graded,0.0,"read 180, expected 210",41.74406712445993,433.3555299999716,2,180
+llama3.2:1b,languages-hi-discount,graded,0.0,"read 200, expected 600",22.90755137018395,438.93356100034,11,800 x 25/100 = 200।
+llama3.2:1b,languages-hi-mango,graded,1.0,"picked 'no', expected 'no'",28.203175677581292,436.3770179998028,4,नहीं
+llama3.2:1b,languages-hi-height,graded,0.0,"picked 'latha', expected 'suma'",24.772812663861835,436.5813809999963,6,लता गीता
+llama3.2:1b,languages-hi-review,graded,1.0,"picked 'bad', expected 'bad'",28.462660547194652,436.7664119999972,4,बुरी
+llama3.2:1b,languages-ml-change,graded,0.0,"read 200, expected 65",19.946027623936022,1568.028563000098,152,രവിക്ക് 200 രൂപയുടെ ഒരു നോട്ട് കൊടുക്കാൻ അവസരം എന്നത് അതിന്റെ വീതമുള്ള നോട്ട്ബുക്കുകളിൽ ഒന്നാണ്.
+llama3.2:1b,languages-ml-bus,graded,0.0,"read 50, expected 5",20.675998827966236,1529.001569999764,70,11 മണി കഴിഞ്ഞ് 9:40 മണിയിൽ 9:40 + 11 മണിയിലേക്ക് 10:50.
+llama3.2:1b,languages-ml-ages,graded,0.0,"read 20, expected 17",21.322526473855028,1567.676049000056,33,മീരയ്ക്ക് 20 വയസ്സുണ്ട്.
+llama3.2:1b,languages-ml-hours,graded,0.0,"read 120, expected 210",21.033679127018182,717.6354260000153,55,മൂന്നര മണിക്കൂറിൽ 120 മിനിറ്റ് ഉണ്ട്.
+llama3.2:1b,languages-ml-discount,graded,1.0,"read 600, expected 600",19.05967202116386,1300.8010560001821,20,800 - (800 * 0.25) = 800 - 200 = 600
+llama3.2:1b,languages-ml-mango,graded,0.0,named none of the options,18.067957200622985,1573.9133379997838,120,നിരവധി മാങ്ങകൾ കൊട്ടയിലുണ്ട്. അവയുടെ പഴുത്തതല്ലാതെ അവ പഴുത്തതായിരിക്കുന
+llama3.2:1b,languages-ml-height,graded,0.0,"picked 'latha', expected 'suma'",18.586153649282142,1360.2074379996338,79,ലതയ്ക്ക് ഗീതയ്ക്ക് സുമയേക്കാൾ ഉയരം കുറവ് ആർക്കാണ്.
+llama3.2:1b,languages-ml-review,graded,0.0,"picked 'good', expected 'bad'",22.183770353609297,1613.807276999978,11,നല്ലത്.
+llama3.2:1b,languages-te-change,graded,1.0,"read 65, expected 65",19.036353152524782,1792.1716920000108,200,"రవి 3 నోటు పుస్తకాలను కొన్నాడు, అంటే 3 x 45 = 135 రూపాయలు. అతను 200 రూపాయల నోటు ఇచ్చాడు, అంటే 200 - 135 = 65 రూపాయలు మిగిలి ఉన్నాయి.
+
+రవి తిరి"
+llama3.2:1b,languages-te-bus,graded,0.0,"read 10, expected 5",19.42699118160303,1803.9894560001812,200,"బస్సు ఉదయం 9:40 గంటలు బయలుదేరుతుంది. ప్రయాణానికి 85 నిమిషాలు పడుతుంది. అంటే బస్సు 9:40 + 85 = 10:25 గంటలు ప్రయాణిస్తుంది.
+
+11 గంటల తర్"
+llama3.2:1b,languages-te-ages,graded,0.0,"read 26, expected 17",20.086452830098278,1164.016194999931,109,"ఇద్దరు వయస్సుల మొత్తం 30 అయితే, మీరా వయస్సు 30 - 4 = 26 అని మనం చూడవచ్చు."
+llama3.2:1b,languages-te-hours,graded,0.0,"read 180, expected 210",19.314190478415615,908.5784489998332,62,మూడున్నర గంటల్లో 180 నిమిషాలు ఉంటాయి.
+llama3.2:1b,languages-te-discount,graded,1.0,"read 600, expected 600",20.247418775958096,1594.9559519999639,173,"చొక్కా ధర 800 రూపాయలు. దుకాణం 25% తగ్గింపు ఇస్తుంది. తగ్గింపు తర్వాత చొక్కా ధర 800 - (800 * 25/100) = 800 - 200 = 600 రూపాయలు.
+
+జవాబు 600"
+llama3.2:1b,languages-te-mango,graded,0.0,named none of the options,20.657520946527608,1546.0593009997865,52,బుట్టలోని మామిడి కాయ పండలేదు.
+llama3.2:1b,languages-te-height,graded,0.0,"picked 'latha', expected 'suma'",20.209237316421895,1110.5894120000812,62,లత గీత కంటే పొడవు కంటే పొట్టి ఎక్కువ.
+llama3.2:1b,languages-te-review,graded,0.0,"picked 'good', expected 'bad'",20.7753687228422,1553.004102000159,13,మంచిది
+llama3.2:1b,languages-ta-change,graded,0.0,"read 245, expected 65",20.161128656638795,1522.1266519997698,176,"ரவி தலா 45 ரூபாய் விலையுள்ள 3 நோட்டுப் புத்தகங்களை வாங்கி, 200 ரூபாய் நோட்டு கொடுத்தான். அதாவது, 45 + 200 = 245 ரூபாய் திரும்பக் கிடைக்கும்."
+llama3.2:1b,languages-ta-bus,graded,0.0,"read 74, expected 5",19.253992994071663,1530.3678199998103,183,பேருந்து காலை 9:40 மணிக்குப் புறப்படுகிறது. பயணத்திற்கு 85 நிமிடங்கள் ஆகும். 11 மணிக்குப் பிறகு பேருந்து வந்து சேரும் போது 85 - 11 = 74 நிமிடங்கள் ஆகும்.
+llama3.2:1b,languages-ta-ages,graded,0.0,"read 16, expected 17",21.8361072771557,1140.1360609997937,24,மீராவின் வயது 16.
+llama3.2:1b,languages-ta-hours,graded,0.0,"read 180, expected 210",21.875684858088455,712.6666040003329,55,மூன்றரை மணி நேரத்தில் 180 நிமிடங்கள் உள்ளன.
+llama3.2:1b,languages-ta-discount,graded,1.0,"read 600, expected 600",20.127588158836137,1328.7842699996872,97,"கடை 25% தள்ளுபடி தரும் போது, சட்டையின் விலை 800 - (800 * 25/100) = 800 - 200 = 600 ரூபாய் ஆகும்."
+llama3.2:1b,languages-ta-mango,graded,0.0,"picked 'yes', expected 'no'",19.54179151700136,1331.445820999761,42,விடை: இது கூடையில் உள்ளதா? ஆம்
+llama3.2:1b,languages-ta-height,graded,0.0,"picked 'latha', expected 'suma'",18.879378200417666,1123.158735999823,78,"லதா கீதா விட உயரம்: கீதா
+கீதா சுமாவை விட உயரம்: சுமா"
+llama3.2:1b,languages-ta-review,graded,0.0,"picked 'good', expected 'bad'",22.437714943110194,1578.4090160000233,11,நல்லது.
+llama3.2:1b,reasoning-01,graded,0.0,"read 1.4, expected 1.5",28.35491851505292,425.9190830002808,4,1.40
+llama3.2:1b,reasoning-02,graded,0.0,"read 4, expected 3",40.50961090518725,423.95295699998314,2,4
+llama3.2:1b,reasoning-03,graded,1.0,"picked 'no', expected 'no'",31.302496895835727,423.1062320000092,3,No.
+llama3.2:1b,reasoning-04,graded,0.0,"read 41, expected 43",42.17629692113032,423.65423499995813,2,41
+llama3.2:1b,reasoning-05,graded,0.0,"read 30, expected 15",23.620621327321448,424.6050639999339,9,The pen costs 30 rupees.
+llama3.2:1b,reasoning-06,graded,0.0,"read 15, expected 8",41.04163674047321,231.98747800006458,2,15
+llama3.2:1b,reasoning-07,graded,0.0,"picked 'wednesday', expected 'thursday'",30.79260156426416,230.78224100027,3,Wednesday.
+llama3.2:1b,reasoning-08,graded,0.0,"read 90, expected 6",41.770222008729974,424.56449300016175,2,90
+llama3.2:1b,reasoning-09,graded,0.0,"read 12, expected 30",35.75450953751542,861.3045040001452,2,12
+llama3.2:1b,reasoning-10,graded,0.0,"named several options: apples, mixed",19.086931012362523,658.2457419999628,23,"Since you took an apple from the MIXED box, the box labelled APPLES must now contain only apples."
+llama3.2:1b,summary-01,graded,1.0,covers 5 of 5 points,17.23188230980904,1319.0869800000655,87,"Here is a summary of the text in 60 words or less:
+
+The Internet of Things (IoT) refers to connected physical objects exchanging data with other devices and systems over the internet. By 2025, over 75 billion devices are expected to be connected globally. IoT enables automation, data collection, and efficiency in various industries, but raises concerns about privacy and data security due to increased connected devices and potential cyber threats."
+llama3.2:1b,summary-02,graded,0.8,covers 4 of 5 points,17.46989926542018,1106.6284429998632,89,"Here is a summary of the text in 60 words or less:
+
+Climate change refers to long-term shifts in global temperatures and weather patterns. Human activities since the industrial revolution, primarily burning fossil fuels, have increased greenhouse gas concentrations, leading to rising sea levels, extreme weather, and ecosystem disruption. Scientists warn that without significant emissions reduction, global temperatures could rise by 2-4°C by the end of the century, causing irreversible damage."
+llama3.2:1b,summary-03,graded,0.8,covers 4 of 5 points,17.67526727043567,1111.3692669996453,78,"Here is a summary of the text in 60 words or less:
+
+Blockchain technology is a distributed ledger system that records transactions across many computers. It provides transparency in supply chain management and healthcare by securing patient records and automating processes. Smart contracts use code to automate insurance claims and real estate transactions without intermediaries. However, it faces scalability challenges, high energy consumption, and regulatory uncertainty."
+llama3.2:1b,summary-04,graded,0.8,covers 4 of 5 points,17.013840759457818,1130.5129700003818,102,"Artificial intelligence (AI) is transforming the job market, creating new roles in AI development, data science, and machine learning operations. However, it also displaces millions of workers in manufacturing, data entry, and customer service. The World Economic Forum estimates 85 million jobs will be displaced, but 97 million new roles will be created by 2025. The key challenge is the skills gap, with workers lacking technical skills for new AI-driven roles, affecting lower-income and developing economy workers disproportionately."
+llama3.2:1b,summary-05,graded,0.8,covers 4 of 5 points,17.45332570041223,1318.6171229999673,85,"Here is a summary of the text in 60 words or less:
+
+Quantum computing uses superposition and entanglement to perform computations that would be impossible for classical computers. Quantum bits (qubits) can exist in multiple states simultaneously, allowing for many possible solutions to be evaluated at once. Companies like Google and startups are racing to build practical quantum computers, with applications in cryptography, drug discovery, and optimization problems."
+llama3.2:1b,summary-06,graded,0.4,covers 2 of 5 points,17.12874242076421,1586.9543569997404,92,"Here is a summary of the text in 60 words or less:
+
+The human microbiome plays a crucial role in various bodily functions, including digestion, immune system, mental health, and metabolism. Research has shown that gut bacteria differ between healthy individuals and those with conditions like obesity, depression, and autoimmune diseases. Fecal microbiota transplantation (FMT) has shown success in treating certain conditions, but challenges remain, including personalization and establishing causality."
+llama3.2:1b,summary-07,graded,0.8,covers 4 of 5 points,17.00849857979037,1565.8906839998963,102,"Here is a summary of the text in 60 words or less:
+
+Large language models (LLMs) like GPT-4 and Gemini have made significant leaps in natural language processing. However, they exhibit well-documented failure modes, including hallucination, sensitivity to prompt phrasing, and difficulty with complex tasks. To address these issues, reinforcement learning from human feedback (RLHF) is used, and open-source alternatives like Mistral and Llama are developed to make capable models accessible for local deployment."
+llama3.2:1b,summary-08,graded,0.8,covers 4 of 5 points,19.512562875353524,1147.862501000418,88,"Here is a summary of the text in 60 words or less:
+
+Solar energy converts sunlight into electricity using photovoltaic cells or concentrated solar power systems. The cost of solar panels has fallen over 90% in the last decade, making it the cheapest source of electricity globally. China leads global solar manufacturing and capacity, followed by the US, India, and Germany. Solar is intermittent, requiring battery storage and grid improvements for reliability."
+llama3.2:1b,summary-09,graded,0.6,covers 3 of 5 points,18.84269512451993,1529.7551439998642,112,"Here is a summary of the text in 60 words or less:
+
+CRISPR-Cas9 is a gene-editing technology that allows precise editing of DNA sequences in living organisms. It uses a guide RNA to cut and modify the genome. CRISPR has accelerated research into genetic diseases and has led to FDA approval for sickle cell disease and beta-thalassemia. It is also being used to develop disease-resistant crops, control invasive species, and create biofuels, but raises ethical concerns about germline editing and genetic inequality."
+llama3.2:1b,summary-10,graded,1.0,covers 5 of 5 points,18.45878203065061,1556.902338999862,94,"Here is a summary of the text in 60 words or less:
+
+Urbanization is accelerating, with 68% of the world's population projected to live in cities by 2050. Cities offer opportunities for economic productivity and infrastructure delivery, but rapid growth also leads to informal settlements, overburdened infrastructure, and environmental challenges. Inclusive urban planning is crucial for making cities livable for all residents, prioritizing affordable housing, transit, and green space."
+qwen2.5:0.5b,coding-01,graded,1.0,passed all 5 cases,29.760468616841834,520.0316550001389,140,"```python
+def fizzbuzz(n):
+    if n % 4 == 0 and n % 7 == 0:
+        return ""FizzBuzz""
+    elif n % 4 == 0:
+        return ""Fizz""
+    elif n % 7 == 0:
+        return ""Buzz""
+    else:
+        return str(n)
+
+# Test the function with a few values
+print(fizzbuzz(4))  # Output: Fizz
+print(fizzbuzz(7))  # Output: Buzz
+print(fizzbuzz(10))  # Output: FizzBuzz
+print(fizzbuzz(15))  # Output: FizzBuzz
+```"
+qwen2.5:0.5b,coding-02,graded,0.0,"passed 3 of 5 cases: count_runs('abab') gave 1, expected 4",30.604973676957126,268.58102200003486,166,"```python
+def count_runs(s):
+    """"""
+    Count the number of runs of identical characters in a string.
+
+    Args:
+    s (str): The input string.
+
+    Returns:
+    int: The number of runs of identical characters.
+    """"""
+    if not s:
+        return 0
+
+    count = 1
+    previous_char = s[0]
+    for char in s[1:]:
+        if char == previous_char:
+            count += 1
+        else:
+            previous_char = char
+            count = 1
+    return count
+
+# Test the function
+print(count_runs(""aabccc""))  # Output: 3
+print(count_runs(""aabbcc""))  # Output: 3
+print(count_runs(""aabbcc""))  # Output: 2
+```"
+qwen2.5:0.5b,coding-03,graded,1.0,passed all 5 cases,31.139237982522374,248.2690880001428,278,"```python
+def is_palindrome(s: str) -> bool:
+    """"""
+    Check if the given string is a palindrome, ignoring case and only considering letters and digits.
+
+    Args:
+    s (str): The input string to check.
+
+    Returns:
+    bool: True if the string is a palindrome, False otherwise.
+    """"""
+    # Convert the string to lowercase and remove non-alphanumeric characters
+    cleaned_s = ''.join(char.lower() for char in s if char.isalnum())
+    
+    # Check if the cleaned string is equal to its reverse
+    return cleaned_s == cleaned_s[::-1]
+
+# Example usage
+if __name__ == ""__main__"":
+    test_strings = [""A man, a plan, a canal, Panama!"", ""No lemon, no melon"", ""Hello, World!""]
+    for test_str in test_strings:
+        print(f""'{test_str}' is a palindrome: {is_palindrome(test_str)}"")
+```
+
+This Python code defines a function `is_palindrome` that checks if a given string is a palindrome, ignoring case and only considering letters and digits. It uses a list comprehension to filter out non-alphanumeric characters and convert the string to lowercase before checking if it's a palindrome. The `if __name__ == ""__main__"":` block demonstrates how to use the function with a few test strings."
+qwen2.5:0.5b,coding-04,graded,0.0,"passed 2 of 5 cases: tribonacci(1) gave 1, expected 0",32.5458010777799,354.435242000136,114,"```python
+def tribonacci(n):
+    if n == 0:
+        return 0
+    elif n == 1 or n == 2:
+        return 1
+    else:
+        a, b, c = 0, 1, 1
+        for _ in range(3, n + 1):
+            a, b, c = b, c, a + b + c
+        return c
+
+# Test the function
+print(tribonacci(10))  # Output: 149
+```"
+qwen2.5:0.5b,coding-05,graded,1.0,passed all 5 cases,30.9677043276456,289.0990079999938,136,"```python
+def first_index(sorted_list, target):
+    left, right = 0, len(sorted_list) - 1
+    
+    while left <= right:
+        mid = (left + right) // 2
+        if sorted_list[mid] == target:
+            # If the target is found, check if it's the first occurrence
+            if mid == 0 or sorted_list[mid-1] != target:
+                return mid
+            else:
+                right = mid - 1
+        elif sorted_list[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    
+    return -1
+```"
+qwen2.5:0.5b,coding-06,graded,1.0,passed all 4 cases,30.216742650288534,208.39853600000424,399,"```python
+def find_duplicates(lst):
+    """"""
+    This function takes a list of integers and returns a sorted list of the values that appear more than once.
+    
+    Example usage:
+    >>> find_duplicates([1, 2, 3, 2, 4, 5, 3, 6, 6])
+    [2, 3, 6]
+    >>> find_duplicates([10, 20, 30, 40, 50, 60, 70, 80, 90, 100])
+    [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+    """"""
+    # Create a dictionary to count occurrences of each number
+    counts = {}
+    for num in lst:
+        if num in counts:
+            counts[num] += 1
+        else:
+            counts[num] = 1
+    
+    # Find the duplicates
+    duplicates = []
+    for num, count in counts.items():
+        if count > 1:
+            duplicates.append(num)
+    
+    # Sort the duplicates
+    duplicates.sort()
+    return duplicates
+
+# Test the function
+print(find_duplicates([1, 2, 3, 2, 4, 5, 3, 6, 6]))  # Output: [2, 3, 6]
+print(find_duplicates([10, 20, 30, 40, 50, 60, 70, 80, 90, 100]))  # Output: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+```"
+qwen2.5:0.5b,coding-07,graded,1.0,passed all 3 cases,32.142784091075114,217.06036299997322,176,"```python
+def flatten(lst):
+    """"""
+    Flattens a list of integers and nested lists, of any depth, into a single list.
+    
+    Args:
+    lst (list): A list of integers and/or nested lists.
+    
+    Returns:
+    list: A single list containing all the elements from the input list.
+    """"""
+    flat_list = []
+    for item in lst:
+        if isinstance(item, list):
+            flat_list.extend(flatten(item))
+        else:
+            flat_list.append(item)
+    return flat_list
+
+# Example usage
+example_list = [1, [2, [3, 4], 5], 6, [7, 8]]
+print(flatten(example_list))  # Output: [1, 2, 3, 4, 5, 6, 7, 8]
+```"
+qwen2.5:0.5b,coding-08,graded,0.0,"passed 1 of 3 cases: rank_scores({'asha': 3, 'ravi': 9, 'meera': 5}) gave ['asha', 'meera', 'ravi'], expected ['ravi', 'meera', 'asha']",32.97422828529302,263.2040109999707,77,"```python
+def rank_scores(scores):
+    # Sort the scores in descending order
+    sorted_scores = sorted(scores.items(), key=lambda x: x[1], reverse=True)
+    # Extract the names from the sorted scores
+    names = [name for name, score in sorted_scores]
+    # Sort the names alphabetically
+    names.sort()
+    return names
+```"
+qwen2.5:0.5b,coding-09,graded,0.0,"passed 4 of 5 cases: balanced_brackets('{[()]}') gave False, expected True",30.772745291702783,270.9247300001607,229,"```python
+def balanced_brackets(s):
+    # Initialize a counter for the number of opening and closing brackets
+    opening_brackets = 0
+    closing_brackets = 0
+
+    # Iterate through each character in the string
+    for char in s:
+        if char == '(':
+            opening_brackets += 1
+        elif char == '[':
+            opening_brackets += 1
+        elif char == '{':
+            opening_brackets += 1
+
+        # If the number of opening brackets is greater than the number of closing brackets, return False
+        if opening_brackets > closing_brackets:
+            return False
+
+        # If the number of opening brackets is less than the number of closing brackets, return False
+        if opening_brackets < closing_brackets:
+            return False
+
+    # If the number of opening brackets is equal to the number of closing brackets, return True
+    return opening_brackets == closing_brackets
+
+# Test the function with a string
+test_string = ""((())){}[]""
+print(balanced_brackets(test_string))  # Output: True
+```"
+qwen2.5:0.5b,coding-10,graded,0.0,"passed 2 of 5 cases: merge_ranges([[1, 3], [2, 6], [8, 10]]) gave [[1, 3], [2, 6], [8, 10]], expected [[1, 6], [8, 10]]",30.82736442382021,256.819772000199,198,"```python
+def merge_ranges(ranges):
+    """"""
+    Merge overlapping or touching ranges in a list of [start, end] pairs.
+    
+    Args:
+    ranges (list of tuples): A list of [start, end] pairs representing the ranges.
+    
+    Returns:
+    list of tuples: A list of merged ranges, sorted by start.
+    """"""
+    merged_ranges = []
+    for start, end in sorted(ranges):
+        if end - start > 1:
+            # Merge overlapping ranges
+            merged_ranges.append((min(start, end), max(start, end)))
+    return merged_ranges
+
+# Example usage
+ranges = [(1, 3), (5, 7), (10, 12), (15, 17)]
+print(merge_ranges(ranges))  # Output: [(1, 3), (5, 7), (10, 12), (15, 17)]
+```"
+qwen2.5:0.5b,factual-01,graded,0.0,does not contain 'Canberra',44.17221273337653,128.4147750000102,3,Sydney
+qwen2.5:0.5b,factual-02,graded,1.0,"read 6, expected 6",33.4675754972724,125.50006100013888,9,A hexagon has 6 sides.
+qwen2.5:0.5b,factual-03,graded,1.0,contains 'NaCl',44.06580493537015,130.18400299984023,3,NaCl
+qwen2.5:0.5b,factual-04,graded,1.0,"read 1945, expected 1945",36.60134546545931,127.0867029998044,5,1945
+qwen2.5:0.5b,factual-05,graded,1.0,"read 2.99792e+08, expected 2.99792e+08",33.360535000333606,167.82774599982986,26,"The speed of light in a vacuum is approximately 299,792,458 metres per second."
+qwen2.5:0.5b,factual-06,graded,1.0,contains 'Jane Austen',34.68360459765862,137.6120859999901,15,"Jane Austen wrote the novel ""Pride and Prejudice."""
+qwen2.5:0.5b,factual-07,graded,1.0,contains 'Jupiter',43.513734022300795,135.00905299997612,4,Jupiter.
+qwen2.5:0.5b,factual-08,graded,0.0,no number in the answer,47.66141331977631,99.03264400008993,3,Fe.
+qwen2.5:0.5b,factual-09,graded,1.0,"read 206, expected 206",34.034925506056794,133.86797399994066,12,An adult human usually has 206 bones.
+qwen2.5:0.5b,factual-10,graded,1.0,contains 'Python',60.803210409509624,136.47436800010837,2,Python
+qwen2.5:0.5b,languages-en-change,graded,0.0,"read 250, expected 65",41.12560788789159,255.10738400021182,4,250
+qwen2.5:0.5b,languages-en-bus,graded,0.0,"read 12.5, expected 5",40.81066301003126,254.18411900000137,5,12.5
+qwen2.5:0.5b,languages-en-ages,graded,0.0,"read 26, expected 17",35.977176079495166,213.66575999991255,10,Meera is 26 years old.
+qwen2.5:0.5b,languages-en-hours,graded,0.0,"read 198, expected 210",34.26057122160962,128.45143200001985,14,3.3 hours are equal to 198 minutes.
+qwen2.5:0.5b,languages-en-discount,graded,0.0,"read 1000, expected 600",39.125467549337216,238.98914599999443,5,1000
+qwen2.5:0.5b,languages-en-mango,graded,1.0,"picked 'no', expected 'no'",42.89390906491278,207.039764000001,3,No.
+qwen2.5:0.5b,languages-en-height,graded,1.0,"picked 'suma', expected 'suma'",44.23278238945491,221.83515400001852,3,Suma
+qwen2.5:0.5b,languages-en-review,graded,1.0,"picked 'bad', expected 'bad'",43.109642189969826,180.36414900007003,3,Bad.
+qwen2.5:0.5b,languages-hi-change,graded,0.0,"read 3, expected 65",29.308126000322975,624.4139580001047,200,"यह प्रश्न नहीं है। यह वापस मिलेंगे 45 रुपये वापस। यह वापस मिलेंगे 3 कॉपियाँ वापस, जो 45 रुपये वापस रखा गया। यह वापस मिलेंगे 200 रुपये वापस। यह वापस मिलेंगे 45 रुपये वापस। यह वापस मिलेंगे 3 कॉपियाँ वापस। यह व"
+qwen2.5:0.5b,languages-hi-bus,graded,0.0,"read 15, expected 5",32.11363669324847,577.7043739999499,31,11 बजे 11:15 मिनट बाद पहुँचेगी।
+qwen2.5:0.5b,languages-hi-ages,graded,0.0,"read 30, expected 17",30.80500318888829,478.75764599984905,81,"दोनों की उम्र का जोड़ 30 है, तो दोनों की उम्र का अर्थ 30 है। अतः मीरा की उम्र 30 साल है।"
+qwen2.5:0.5b,languages-hi-hours,graded,0.0,"read 1, expected 210",33.754419719332,333.1047970000327,24,3 घंटे में 1 मिनट होता है।
+qwen2.5:0.5b,languages-hi-discount,graded,1.0,"read 600, expected 600",30.32167030772562,547.60073500006,185,"शर्ट की कीमत 800 रुपये है। दुकान 25% की छूट देती है।
+
+1. दुकान 25% की छूट की कीमत = 800 रुपये × 25/100 = 200 रुपये
+2. अंतर तथा शर्ट = 800 रुपये - 200 रुपये = 600 रुपये
+
+Therefore, शर्ट की कीमत 600 रुपये है।"
+qwen2.5:0.5b,languages-hi-mango,graded,0.0,named none of the options,30.322916316584386,482.6698409999608,120,"यह अनुसार तुम आम पके हुए हैं। यह आम टोकरी का है। यह आम पके हुए है, जो आम टोकरी का है। यह आम पके हुए है, जो आम टोकरी का है। यह आम प"
+qwen2.5:0.5b,languages-hi-height,graded,0.0,"picked 'geetha', expected 'suma'",35.37794256037246,432.6390229998651,5,गीता
+qwen2.5:0.5b,languages-hi-review,graded,1.0,"picked 'bad', expected 'bad'",30.347297228326166,465.78092300001117,44,"बुरी। ""खाना ठंडा था और वेटर ने बदतमीज़ी की।"""
+qwen2.5:0.5b,languages-ml-change,graded,0.0,"read 200, expected 65",29.584687202581442,918.612166999992,200,3 നോട്ട്ബുക്കുകൾ വാങ്ങി 200 രൂപയുടെ ഒരു നോട്ട് കൊടുത്തു. രൂപയുടെ നോട്ട് കൊടുത്തു എന്ന നോട്ട് കൊടുത്തു എന്ന നോട്ട് കൊടുത്തു എന്ന നോട്ട് കൊടുത്തു എന്ന
+qwen2.5:0.5b,languages-ml-bus,graded,0.0,"read 85, expected 5",29.238390769821404,997.9917949999617,115,9:40-11:00 പുറപ്പെടുന്നു. 85 മിനിറ്റ് എടുക്കുന്നു. 11:00 പുറപ്പെടുന്നു. 85 മിനിറ്റ് എഴുതുക.
+qwen2.5:0.5b,languages-ml-ages,graded,0.0,"read 30, expected 17",30.90584138062575,885.9304210000118,35,4 വയസ്സ് കൂടുതലാണ് 30 ആണ്.
+qwen2.5:0.5b,languages-ml-hours,graded,0.0,"read 4, expected 210",31.471891588145606,424.18417099997896,200,"നില്കും മണിക്കൂറിൽ എത്ര മിനിറ്റ് ഉണ്ട് എന്ന സംഖ്യ മാത്രം എഴുതുക:
+
+1. മണിക്കൂറിൽ എത്ര മിനിറ്റ് ഉണ്ട്: 100
+
+2. എഴുതുക: 100
+
+3. മാത്രം എഴുതുക: 100
+
+4. മാത്രം എഴ"
+qwen2.5:0.5b,languages-ml-discount,graded,0.0,"read 25, expected 600",31.021550516035735,795.6990069999392,200,"25% കിഴിവ് നൽകുന്നു, ഒ�ി വില കിഴിവിന് ശേഷം ഷർട്ടിന് എത്ര രൂപയാകും?
+
+25% കിഴിവ് നൽകുന്നു, ഒ�ി വില കിഴിവിന് ശേഷം ഷർട്ടിന് എത്ര രൂപയാകും?
+
+25% കിഴിവ് നൽക"
+qwen2.5:0.5b,languages-ml-mango,graded,0.0,"named several options: no, yes",30.947695815097834,823.7418359999538,120,"കൊട്ടയിലെ എല്ലാ മാങ്ങ പഴുത്തതാണ്. അതെ, അല്ല എന്നിവയിൽ ഒന്ന് മാത്രം എഴുതുക. അതിന്റെ പേരിക്ക"
+qwen2.5:0.5b,languages-ml-height,graded,0.0,"named several options: geetha, suma",31.531194204566503,744.1566990000865,120,"നിലവിലെ പേര് മാത്രം എഴുതുക, ഗീതയ്ക്ക് സുമയേക്കാൾ ഉയരമുണ്ട്. ഗീതയ്ക്ക് സുമയേക്കാൾ ഉയരമുണ്ട്"
+qwen2.5:0.5b,languages-ml-review,graded,0.0,"named several options: bad, good",31.488599945997052,933.9018559999204,120,"ഈ അഭിപ്രായം നല്ലതാണോ മോശമാണോ? ""ഭക്ഷണം തണുത്തുപോയിരുന്നു, വെയിറ്റർ മോശമായി പെരുമാറ"
+qwen2.5:0.5b,languages-te-change,graded,0.0,no number in the answer,30.466784654368038,1062.9503980001118,200,"అనేక ప్రాంతాల్లో రూపాయల నోటు ఇచ్చాడు, అనేక ప్రాంతాల్లో విప్రమానికి రూపాయల నోటు ఇచ్చాడు. అనేక ప్రాంతాల్లో రూపాయల నోటు ఇచ్చాడు, అనేక ప్"
+qwen2.5:0.5b,languages-te-bus,graded,0.0,"read 11, expected 5",29.480827880608544,1071.209080000017,200,ఒక బస్సు ఉదయం 9:40 గంటలకు బయలుదేరుతుంది. ప్రయాణానికి 85 నిమిషాలు పడుతుంది. ఇది 11 గంటల తర్వాత ఎన్ని నిమిషాలకు బస్సు చేరుతుంది. సంఖ్య మాత్ర
+qwen2.5:0.5b,languages-te-ages,graded,0.0,"read 30, expected 17",30.155101255552875,747.1126360001108,200,అను కంటే 4 సంవత్సరాలు పెద్దది 30 మొత్తం 30 సంవత్సరాలు పెద్దది 30 మొత్తం 30 సంవత్సరాలు పెద్దది 30 మొత్తం 30 సంవత్సరాలు పెద్దది 30 మొత్తం 30 సంవత్సరా
+qwen2.5:0.5b,languages-te-hours,graded,0.0,"read 1, expected 210",29.146420834094783,524.2817289999948,200,"మూడు గంటల్లో ఎన్ని నిమిషాలు ఉంటుంది:
+
+1. గంటల్లో ఎన్ని నిమిషాలు: గంటల్లో ఎన్ని నిమిషాలు ఉంటుంది సమాధానం గంటల్లో ఎన్ని నిమిషాలు ఉంటుం"
+qwen2.5:0.5b,languages-te-discount,graded,0.0,"read 25, expected 600",29.786656054674005,919.2622250000113,200,ఒక చొక్కా ధర 800 రూపాయలు దుకాణం 25% తగ్గింపు ఇస్తుంది. తగ్గింపు తర్వాత చొక్కా ధర ఎన్ని రూపాయలు 800 రూపాయలు దుకాణం 25% తగ్గింపు ఇస్తుంది. సం
+qwen2.5:0.5b,languages-te-mango,graded,0.0,named none of the options,29.911760307094074,889.0661890000047,120,బుట్టలోని మామిడి పండ్లన్నీ పండినవి మాధ్యమైన మామిడి కాయ పండలేదు. ఈ మామిడి కాయ బుట
+qwen2.5:0.5b,languages-te-height,graded,0.0,"named several options: geetha, suma",29.68241302187248,637.1143349999784,120,పేరు మాత్రమే రాయండి. గీత కంటే పొడవు సుమ కంటే పొడవు అందరికంటే పొట్టి ఎవరు. గీత కంట
+qwen2.5:0.5b,languages-te-review,graded,0.0,"picked 'good', expected 'bad'",28.189117027589155,928.6566329999459,120,"అభిప్రాయం మంచిది, చెంది. వెయిటర్ దురుసుగా ప్రవర్తించాడు. అనేక మాత్రమే రాయండి, అ"
+qwen2.5:0.5b,languages-ta-change,graded,0.0,no number in the answer,28.31941410530546,932.9402799999116,200,நான் முன்னால் பெற்ற பெற்ற போது அவனுக்கு எத்தனை ரூபாய் திரும்பக் கிடைக்கும் இன் முதல் பெற்ற பெற்ற போது அவனுக்கு இது முதல் பெற்ற பெற்ற போது அவனுக்கு இது முதல் பெற்ற பெற்ற போது அவனுக்க
+qwen2.5:0.5b,languages-ta-bus,graded,0.0,"read 96, expected 5",29.15500539631049,922.4784100001671,166,"9:40 மணிக்குப் புறப்படுகிறது. பயணத்திற்கு 85 நிமிடங்கள் ஆகும். 11 மணிக்குப் பிறகு, பயணத்திற்கு 85 + 11 = 96 நிமிடங்கள் ஆகும்.
+
+எனவே, பயணத்திற்கு 96 நிமிடங்கள் ஆகும்."
+qwen2.5:0.5b,languages-ta-ages,graded,0.0,"read 4, expected 17",28.743317717567873,668.1921330000478,200,நான் மீரா அனுவை விட மூத்தவள் 4 வயது மூத்தவள். இது மீரா அனுவை விட மூத்தவள் மூலம் 4 வயது மூத்தவள் மூலம் 4 வயது மூத்தவள் மூலம் 4 வயது மூத்தவள் மூலம் 4 வயது மூத்தவள் மூலம் 4 வயது மூத
+qwen2.5:0.5b,languages-ta-hours,graded,0.0,no number in the answer,28.99039359822532,416.75625400011995,200,மூன்றரை மணி நேரத்தில் எத்தனை நிமிடங்கள் உள்ளன? எண்ணை மட்டும் எழுதவும் இது மூன்றான பெயர் மற்றும் பெயர் மற்றும் பெயர் மற்றும் பெயர் மற்றும் பெயர் மற்றும் பெயர் மற்றும் பெயர் மற்றும் பெயர
+qwen2.5:0.5b,languages-ta-discount,graded,1.0,"read 600, expected 600",28.8641763347658,799.7365879998597,189,"ஒரு சட்டையின் விலை 800 ரூபாய் கடை 25% தள்ளுபடி தருகிறது. தள்ளுபடிக்குப் பிறகு சட்டையின் விலை என்பது 800 × 25/100 = 200 ரூபாய்.
+
+எனவே, சட்டையின் விலை என்பது 800 - 200 = 600 ரூபாய்."
+qwen2.5:0.5b,languages-ta-mango,graded,0.0,named none of the options,30.4589091547805,792.0669130000988,120,நான் முதல் பெற்ற மாங்காய் பழுக்கவில்லை. இது கூடையில் உள்ள எல்லா மாம்பழங்களும் பழுத்தவை. இது இந்த மாங்கா
+qwen2.5:0.5b,languages-ta-height,graded,0.0,named none of the options,30.113837835477565,606.39524599992,120,ஒரு பெயர் மற்றும் பெயர் மற்றும் பெயர் மற்றும் பெயர் மற்றும் பெயர் மற்றும் பெயர் மற்றும் பெயர் மற்றும் பெயர் மற
+qwen2.5:0.5b,languages-ta-review,graded,0.0,"named several options: bad, good",28.405472983887346,836.3998570000604,120,இந்த முக்கிய கருத்து நல்லது மோசமானது. இது மோசமான மரியாதை இல்லாமல் நடந்து மற்றும் இந்த முக்கிய கருத்து நல்லது ம
+qwen2.5:0.5b,reasoning-01,graded,0.0,"read 90, expected 1.5",29.717488835046577,213.28724299996793,160,"1. **Determine the time taken to travel 84 km at 56 km/h**:
+   \[
+   \text{Time} = \frac{\text{Distance}}{\text{Speed}} = \frac{84 \text{ km}}{56 \text{ km/h}}
+   \]
+   \[
+   \text{Time} = 1.5 \text{ hours}
+   \]
+
+2. **Convert the time from hours to minutes**:
+   \[
+   1.5 \text{ hours} \times 60 \text{ minutes/hour} = 90 \text{ minutes}
+   \]
+
+**Conclusion**: The trip takes 90 minutes. Therefore, the answer is 90 minutes."
+qwen2.5:0.5b,reasoning-02,graded,0.0,"read 2, expected 3",61.43827178565023,215.65401400016526,2,2
+qwen2.5:0.5b,reasoning-03,graded,0.0,"picked 'yes', expected 'no'",45.877873101803,207.54973799989784,3,Yes.
+qwen2.5:0.5b,reasoning-04,graded,0.0,"read 52, expected 43",43.97859708275306,217.65166400018643,3,52
+qwen2.5:0.5b,reasoning-05,graded,0.0,"read 20, expected 15",42.15555399423874,273.5718619999261,3,20
+qwen2.5:0.5b,reasoning-06,graded,0.0,"read 15, expected 8",45.47383807484748,205.94688999995014,3,15
+qwen2.5:0.5b,reasoning-07,graded,0.0,"picked 'friday', expected 'thursday'",59.56813104988831,177.21520700001747,2,Friday
+qwen2.5:0.5b,reasoning-08,graded,0.0,"read 60, expected 6",30.011567958869747,236.85556700002053,200,"To determine how many minutes 60 machines would take to make 60 toys, we need to first understand the relationship between the number of machines, the number of toys, and the time it takes to make them.
+
+1. **Determine the time per toy per machine:**
+   - 6 machines take 6 minutes to make 6 toys.
+   - Therefore, 1 machine takes \( \frac{6 \text{ minutes}}{6 \text{ toys}} = 1 \text{ minute per toy per machine} \).
+
+2. **Calculate the time per toy for 60 machines:**
+   - Since 1 machine takes 1 minute per toy, 60 machines will take \( 60 \text{ machines} \times 1 \text{ minute per toy per machine} = 60 \text{ minutes per toy} \).
+
+3. **Determine the time to make 60 toys:**
+   - If"
+qwen2.5:0.5b,reasoning-09,graded,0.0,"read 40, expected 30",28.02224461822284,559.386103000179,200,"To determine how many minutes after the start the second rope is gone, we need to analyze the burning process of both ropes step by step.
+
+1. **First Rope:**
+   - Each end of the first rope burns in 40 minutes.
+   - Since the first rope is burned from one end to the other, it takes 40 minutes for the first end to burn completely.
+   - Therefore, the first end of the first rope is gone after 40 minutes.
+
+2. **Second Rope:**
+   - The second rope is burned from one end to the other.
+   - Since the first end of the first rope is gone after 40 minutes, the second end of the second rope will be gone after the first end of the first rope has been burned for 40 minutes.
+   - Therefore, the second end of the second rope is gone after 40 minutes.
+
+Thus, the second rope is gone after \(\boxed{40}\) minutes"
+qwen2.5:0.5b,reasoning-10,graded,0.0,"picked 'apples', expected 'mixed'",40.23497223786915,418.2011800003238,3,apples
+qwen2.5:0.5b,summary-01,graded,1.0,covers 5 of 5 points,27.09526448672948,1024.2515199997797,132,"The Internet of Things (IoT) refers to the network of physical objects embedded with sensors, software, and other technologies to connect and exchange data with other devices and systems over the internet. These devices range from ordinary household items like smart thermostats and refrigerators to sophisticated industrial tools. By 2025, it is estimated that over 75 billion devices will be connected globally. IoT enables greater automation, better data collection, and improved efficiency across industries such as healthcare, agriculture, manufacturing, and transportation. However, IoT raises significant concerns about privacy and data security, as more connected devices create more potential entry points for cybercriminals."
+qwen2.5:0.5b,summary-02,graded,0.8,covers 4 of 5 points,27.83576281367425,724.1557670004113,126,"Climate change refers to long-term shifts in global temperatures and weather patterns. While some climate change is natural, human activities since the industrial revolution have been the main driver. This has increased concentrations of greenhouse gases like carbon dioxide and methane in the atmosphere, trapping heat. Consequences include rising sea levels, more frequent extreme weather events, melting glaciers, and disruption of ecosystems. Scientists warn that without significant reduction in emissions, global temperatures could rise by 2–4°C by the end of this century, causing irreversible damage. International agreements like the Paris Agreement aim to limit warming to 1.5°C above pre-industrial levels."
+qwen2.5:0.5b,summary-03,graded,0.8,covers 4 of 5 points,27.014047304598392,718.5166789995492,63,"Blockchain technology is a distributed ledger system that records transactions across many computers, providing transparency and security. It has expanded beyond cryptocurrency and is used in supply chain management, healthcare, and smart contracts. Despite its potential, blockchain faces scalability challenges, high energy consumption, regulatory uncertainty, and a steep learning curve for adoption."
+qwen2.5:0.5b,summary-04,graded,0.8,covers 4 of 5 points,26.253858776665922,810.4548729997987,108,"Artificial intelligence is transforming the global job market, automating repetitive and routine tasks but creating new categories of jobs in AI development, data science, and machine learning operations. The World Economic Forum estimates that AI will displace 85 million jobs but create 97 million new roles by 2025. The key challenge is the skills gap, with workers displaced by automation often lacking technical skills for new AI-driven roles. The impact is uneven across demographics, with lower-income workers and those in developing economies being disproportionately affected."
+qwen2.5:0.5b,summary-05,graded,0.8,covers 4 of 5 points,27.303359598094545,941.3268289999905,68,"Quantum computing leverages quantum mechanical phenomena to perform computations that are impossible for classical computers. Companies like IBM, Google, and startups are racing to build practical quantum computers. Key applications include cryptography, drug discovery, materials science, and optimization problems in logistics. However, qubits are fragile and require temperatures near absolute zero to maintain coherence."
+qwen2.5:0.5b,summary-06,graded,0.6,covers 3 of 5 points,26.65933672894906,1142.066653999791,161,"The microbiome is a vast community of trillions of microorganisms living in and on the human body, playing roles far beyond digestion, influencing immune system, mental health, metabolic function, and responses to cancer immunotherapy. Research has shown that the composition of gut bacteria differs significantly between healthy individuals and those with conditions such as obesity, depression, Type 2 diabetes, and autoimmune diseases. Fecal microbiota transplantation (FMT) has shown remarkable success in treating recurrent Clostridioides difficile infections and is being investigated for IBD, autism, and neurological conditions. Diet is the most powerful modulator of the microbiome; high-fiber, plant-rich diets promote microbial diversity, while ultra-processed food diets reduce it. Personalized interventions and establishing causality versus correlation remain major scientific hurdles."
+qwen2.5:0.5b,summary-07,graded,0.8,covers 4 of 5 points,27.974612358820824,1086.540960000093,185,"Large language models like GPT-4, Claude, and Gemini represent a significant leap in natural language processing. They are trained on massive corpora using a transformer architecture and self-supervised learning, enabling them to perform remarkably well on tasks like question answering, code generation, and creative writing. However, they exhibit a range of well-documented failure modes: hallucination, sensitivity to prompt phrasing, difficulty with multi-step mathematical reasoning, and an inability to access real-time information. Alignment is a central concern: ensuring LLMs behave safely and in accordance with human values requires techniques like reinforcement learning from human feedback (RLHF). The computational and financial cost of training frontier models is enormous, estimated at tens to hundreds of millions of dollars, creating concentration of capability among a handful of well-funded organizations. Open-source alternatives like Mistral, Llama, and Falcon challenge this concentration by making capable models accessible for local deployment."
+qwen2.5:0.5b,summary-08,graded,0.8,covers 4 of 5 points,28.951159110745277,777.161748999788,102,"Solar energy is a rapidly growing renewable energy source, with photovoltaic (PV) cells and concentrated solar power (CSP) systems converting sunlight into electricity. It is one of the cheapest sources of electricity in history and is intermittent, only generating power when the sun shines. China leads global solar manufacturing and capacity, followed by the United States, India, and Germany. Rooftop solar and utility-scale solar farms are important in the energy mix, and many countries are expanding capacity to meet climate targets."
+qwen2.5:0.5b,summary-09,graded,0.6,covers 3 of 5 points,28.043802225706546,1003.6403149997568,179,"CRISPR-Cas9 is a revolutionary gene-editing technology that allows scientists to precisely edit DNA sequences in living organisms. It uses a guide RNA to direct the Cas9 protein to a specific location in the genome, where it cuts and allows modifications. CRISPR has accelerated research into genetic diseases and has led to the first FDA-approved CRISPR therapy (Casgevy, approved in 2023 for sickle cell disease and beta-thalassemia). Beyond medicine, CRISPR is being used to develop disease-resistant crops, control invasive species via gene drives, and create biofuels. Ethical debates surround germline editing (modifying heritable DNA in embryos), as any changes would be passed to future generations, raising concerns about designer babies and genetic inequality. Regulatory frameworks globally are still catching up to the pace of CRISPR's capabilities."
+qwen2.5:0.5b,summary-10,graded,0.8,covers 4 of 5 points,27.455252153611653,1110.3195850000702,114,"Urbanization is accelerating globally, with 68% of the world's population expected to live in urban areas by 2050, up from 55% in 2018. While cities offer economic productivity and infrastructure, rapid unplanned urbanization leads to overburdened infrastructure, worsening air and water quality, and increased urban heat island effects. The concept of the 'smart city' is gaining traction, but deployment remains uneven between wealthy and developing nations. Inclusive urban planning is essential for making cities livable for all residents."
+tinyllama:latest,coding-01,graded,1.0,passed all 5 cases,29.588020188818284,852.3356489999969,266,"```python
+def fizzbuzz(n):
+    if n % 4 == 0 and n % 7 == 0:
+        return ""FizzBuzz""
+    elif n % 4 == 0:
+        return ""Fizz""
+    elif n % 7 == 0:
+        return ""Buzz""
+    else:
+        return str(n)
+```
+
+Explanation:
+
+The `fizzbuzz` function takes an integer `n` as input and returns a string based on whether `n` is divisible by both 4 and 7, or only by 4, or only by 7. The function checks if `n` is divisible by 4 using the modulo operator `%`. If it is, the function returns ""FizzBuzz"". If it is divisible by 7 but not by 4, the function returns ""Fizz"". If it is divisible by 4 but not by 7, the function returns ""Buzz"". If `n` is divisible by 7 and not by 4 or 7, the function returns ""Fizz"". The function uses the `str()` function to convert the integer `n` to a string."
+tinyllama:latest,coding-02,graded,0.0,"passed 1 of 5 cases: count_runs('aabccc') gave ""NameError: name 'i' is not defined"", expected 3",30.606387553082328,438.66592499989565,306,"```python
+def count_runs(string):
+    """"""
+    Counts the number of runs of identical characters in a string.
+
+    Args:
+        string (str): The string to count runs in.
+
+    Returns:
+        int: The number of runs of identical characters in the string.
+    """"""
+    # Initialize a counter to count runs
+    runs = 0
+
+    # Iterate over the string
+    for I in range(len(string)):
+        # Check if the current character is the same as the previous one
+        if string[i] == string[i - 1]:
+            # Increase the counter if the current character is the same as the previous one
+            runs += 1
+
+    return runs
+
+# Example usage
+string = ""aaabcbbc""
+count = count_runs(string)
+print(count)  # Output: 3
+```
+
+Explanation:
+
+1. The function `count_runs` takes a string as input.
+2. It initializes a counter `runs` to count runs of identical characters.
+3. The function iterates over the string from left to right, checking if the current character is the same as the previous one. If it is, the counter `runs` is incremented.
+4. The function returns the number of runs of identical characters in the string."
+tinyllama:latest,coding-03,graded,0.0,"passed 0 of 5 cases: is_palindrome('A man, a plan, a canal: Panama!') gave ""NameError: name 'i' is not defined"", expected True",29.873872049048114,439.4768350000504,387,"Here's a Python function called `is_palindrome` that returns True if a string is a palindrome, counting only letters and digits and ignoring case, and False otherwise:
+
+```python
+def is_palindrome(s):
+    """"""
+    Check if a string is a palindrome, counting only letters and digits and ignoring case.
+    :param s: string to check
+    :return: True if palindrome, False otherwise
+    """"""
+    s = s.lower()
+    for I in range(len(s) // 2):
+        if s[i] != s[len(s) - I - 1]:
+            return False
+    return True
+```
+
+Here's a Python code block that uses the `is_palindrome` function to check if a given string is a palindrome:
+
+```python
+string = input(""Enter a string: "")
+is_palindrome(string)
+```
+
+Explanation:
+
+1. We first define a function called `is_palindrome` that takes a string as input and returns True if it's a palindrome, ignoring case.
+
+2. We then create a Python string `s` with the input string and convert it to lowercase.
+
+3. We iterate through each character in the string, starting from the beginning and moving to the end, and compare it to the character at the same index in the string's reverse.
+
+4. If the characters are not equal, we return False.
+
+5. If the characters are equal, we return True.
+
+6. Finally, we call the `is_palindrome` function with the `s` string as input and return its result."
+tinyllama:latest,coding-04,graded,0.0,"passed 2 of 5 cases: tribonacci(2) gave 0, expected 1",31.293313767475308,634.7027049998815,346,"```python
+def tribonacci(n):
+    """"""
+    Returns the nth tribonaci number.
+    """"""
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 0
+    else:
+        return tribonacci(n-1) + tribonacci(n-2)
+```
+
+Here's the Python code block:
+
+```python
+# Define the tribonaci function
+def tribonacci(n):
+    """"""
+    Returns the nth tribonaci number.
+    """"""
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 0
+    else:
+        return tribonacci(n-1) + tribonacci(n-2)
+```
+
+Explanation:
+
+1. The function `tribonacci` takes an integer `n` as input.
+2. The function checks if `n` is 0, 1, or greater than 1. If it's 0, the function returns 0.
+3. If `n` is 1, the function returns 0.
+4. If `n` is greater than 1, the function recursively calls itself with `n-1` and `n-2` as arguments.
+5. The function returns the sum of the three tribonaci numbers obtained from calling itself with `n-1` and `n-2` as arguments.
+
+Hope this helps! Let me know if you have any further questions."
+tinyllama:latest,coding-05,graded,1.0,passed all 5 cases,29.712207557597115,627.6333829998748,305,"```python
+def first_index(arr, target):
+    """"""
+    This function takes a sorted list and a target value. It returns the index of the target's first appearance, or -1 if it is not there.
+    """"""
+    # Sort the list
+    arr.sort()
+
+    # Find the index of the target
+    for I, val in enumerate(arr):
+        if val == target:
+            return I
+
+    # If the target is not found, return -1
+    return -1
+```
+
+Explanation:
+
+The `first_index` function takes a sorted list `arr` and a target value `target`. It uses a binary search to find the index of the target's first appearance in the sorted list.
+
+The function first sorts the list using the `sort()` method, which is a built-in function in Python. This ensures that the list is sorted in ascending order.
+
+Next, the function iterates through the sorted list using a `for` loop. For each element `val` in the list, it compares it with the target value `target`. If the target value is found, the function returns the index of the target's first appearance.
+
+If the target is not found, the function returns -1.
+
+The function returns the index of the target's first appearance, or -1 if it is not there."
+tinyllama:latest,coding-06,graded,0.0,"passed 1 of 4 cases: find_duplicates([1, 2, 3, 2, 4, 3, 5]) gave [1, 2, 2, 3, 3, 4, 5], expected [2, 3]",30.6141063931061,456.9180270000288,219,"Here's a Python function called `find_duplicates` that returns a sorted list of the values that appear more than once in a list:
+
+```python
+def find_duplicates(lst):
+    """"""
+    Finds the duplicate values in a list and returns a sorted list.
+
+    :param lst: A list of values to search for duplicates.
+    :return: A sorted list of duplicate values.
+    """"""
+    seen = set()
+    return sorted(list(filter(lambda x: x not in seen, lst)))
+```
+
+Here's an example usage:
+
+```python
+>>> find_duplicates([1, 2, 3, 1, 2, 3])
+[1, 2]
+```
+
+In this example, the list `[1, 2, 3, 1, 2, 3]` contains duplicate values `1` and `2`, so the function returns a sorted list `[1, 2]`."
+tinyllama:latest,coding-07,graded,0.0,"passed 1 of 3 cases: flatten([[1, 2], [3, [4, 5]], [6]]) gave ""TypeError: 'int' object is not iterable"", expected [1, 2, 3, 4, 5, 6]",30.57066723079738,421.46137099985026,400,"Here's a Python function called `flatten` that flatters a list of integers and nested lists, of any depth, into a single list:
+
+```python
+def flatten(lst):
+    """"""
+    Flattens a list of integers and nested lists into a single list.
+
+    Args:
+        lst (list): A list of integers and nested lists.
+
+    Returns:
+        list: A single list containing the flattened list.
+    """"""
+    if not isinstance(lst, list):
+        raise TypeError(""Input must be a list."")
+    if len(lst) == 0:
+        return []
+    if len(lst) == 1:
+        return lst[0]
+    flat_lst = []
+    for item in lst:
+        if isinstance(item, list):
+            flat_lst += flatten(item)
+        else:
+            flat_lst.append(item)
+    return flat_lst
+```
+
+Here's how to use it:
+
+```python
+lst = [1, [2, [3, 4], 5], [6, 7, 8]]
+flat_lst = flatten(lst)
+print(flat_lst)  # Output: [1, 2, 3, 4, 5, 6, 7, 8]
+```
+
+Explanation:
+
+1. The function takes a list of integers and nested lists as input.
+2. If the input list is empty, the function returns an empty list.
+3. If the input list is a single list, the function returns that list.
+4. If the input list is a nested list, the function recursively calls itself on each level of the nested list.
+5. The function returns a single list containing"
+tinyllama:latest,coding-08,graded,0.0,no function called rank_scores,31.899596789096588,437.04195999998774,290,"```python
+def rank_score(names_dict, scores):
+    """"""
+    This function takes a dictionary of names and scores and returns a list of the names, highest score first.
+    Names with equal scores go in alphabetical order.
+    """"""
+    # Convert the dictionary to a list of tuples
+    names_list = [(name, score) for name, score in names_dict.items()]
+    
+    # Sort the list in alphabetical order
+    names_list.sort(key=lambda x: x[1], reverse=True)
+    
+    # Return the sorted list of names
+    return names_list[:5]
+```
+
+Here's a Python code block that demonstrates the `rank_score` function:
+
+```python
+names_dict = {'John': 100, 'Jane': 50, 'Bob': 20, 'Alice': 15, 'Charlie': 10}
+scores = [10, 5, 2, 1, 10]
+ranked_names = rank_score(names_dict, scores)
+print(ranked_names)
+```
+
+Output:
+```
+['Alice', 'Charlie', 'Jane', 'John', 'Bob']
+```"
+tinyllama:latest,coding-09,graded,0.0,"passed 1 of 5 cases: balanced_brackets('{[()]}') gave ""NameError: name 'i' is not defined"", expected True",29.32720316581293,451.96603499994126,400,"```python
+def balanced_brackets(input_str):
+    # Remove brackets from the input string
+    input_str = input_str.replace('(', '').replace(')', '').replace('[', '').replace(']', '')
+    
+    # Split the input string into brackets and bracket pairs
+    brackets = []
+    bracket_pairs = []
+    for I in range(len(input_str) - 1):
+        if input_str[i] == input_str[i+1]:
+            bracket_pairs.append((i, i+1))
+        else:
+            brackets.append(input_str[i:i+2])
+    
+    # Check if all brackets are closed
+    for I in range(len(brackets)):
+        if brackets[i][0] != brackets[i][1]:
+            return False
+    
+    # Check if all brackets are closed in reverse order
+    for I in reversed(range(len(brackets))):
+        if brackets[i][0] != brackets[i][1]:
+            return False
+    
+    # Check if all brackets are closed in both directions
+    for I in range(len(brackets)):
+        if brackets[i][0] != brackets[i][1]:
+            return False
+    
+    return True
+```
+
+Explanation:
+
+1. The function `balanced_brackets` takes a string `input_str` as input.
+
+2. It removes all brackets from the input string using the `replace()` method.
+
+3. It splits the input string into brackets and bracket pairs using the `split()` method.
+
+4. It checks if all brackets are closed by the right bracket in the right order using the `all()` method"
+tinyllama:latest,coding-10,graded,0.0,no function called merge_ranges,30.30721971945479,433.21855399995,365,"```python
+def merge_range(start_list, end_list):
+    """"""
+    Merge overlapping or touching ranges in a list of [start, end] pairs.
+    Returns a sorted list of merged ranges.
+    """"""
+    # Sort the input list by start
+    start_list.sort()
+    
+    # Initialize a list to store merged ranges
+    merged_list = []
+    
+    # Iterate over the input list
+    for start, end in zip(start_list, end_list):
+        # Check if the range is overlapping or touching
+        if start >= end:
+            # If so, add the range to the merged list
+            merged_list.append((start, end))
+        else:
+            # If not, add the start to the merged list
+            merged_list.append((start, end))
+    
+    # Sort the merged list by start
+    merged_list.sort()
+    
+    # Return the merged list
+    return merged_list
+```
+
+Here's a Python code block that uses the `merge_range` function to merge overlapping or touching ranges in a list of [start, end] pairs:
+
+```python
+start_list = [1, 3, 5, 7]
+end_list = [2, 4, 6, 8]
+
+merged_list = merge_range(start_list, end_list)
+print(merged_list)  # Output: [(1, 3), (2, 4), (5, 7), (6, 8)]
+```"
+tinyllama:latest,factual-01,graded,1.0,contains 'Canberra',36.855860081753,189.5972460001758,11,The capital city of Australia is Canberra.
+tinyllama:latest,factual-02,graded,1.0,"read 6, expected 6",37.590098767984514,186.50606599999264,8,A hexagon has six sides.
+tinyllama:latest,factual-03,graded,1.0,contains 'NaCl',31.743736343580093,168.09452299980876,18,The chemical formula for table salt is NaCl (sodium chloride).
+tinyllama:latest,factual-04,graded,1.0,"read 1945, expected 1945",31.298097812078858,187.36395099995207,51,"World War II ended on September 2, 1945, with the signing of the Treaty of Moscow. The war officially ended on September 2, 1945, with the signing of the Treaty of Moscow."
+tinyllama:latest,factual-05,graded,1.0,"read 2.99792e+08, expected 2.99792e+08",31.87608702437392,216.24895400009336,48,"The speed of light in a vacuum, also known as the speed of light in a vacuum tube, is approximately 299,792,458 meters per second (m/s)."
+tinyllama:latest,factual-06,graded,0.0,does not contain 'Jane Austen',32.812509321735604,211.99329700016278,22,The novel Pride and Prejudice by Zadie Smith was written by Zadie Smith.
+tinyllama:latest,factual-07,graded,1.0,contains 'Jupiter',34.22664886880926,195.7574549999208,12,The largest planet in the solar system is Jupiter.
+tinyllama:latest,factual-08,graded,1.0,"read 26, expected 26",34.598811059038155,162.06561300009525,11,The atomic number of iron is 26.
+tinyllama:latest,factual-09,graded,0.0,"read 12, expected 206",33.529480795989876,187.87662699992325,12,An adult human usually has 12 bones.
+tinyllama:latest,factual-10,graded,0.0,does not contain 'Python',33.69726378218089,213.36532300006184,16,"Guido van Rossum created the programming language called ""Vanilla."""
+tinyllama:latest,languages-en-change,graded,0.0,"read 200, expected 65",32.22672523022458,420.08803799990346,41,Ravi buys 3 notebooks at 45 rupees each and pays with a 200-rupē note. He gets back 200 rupees.
+tinyllama:latest,languages-en-bus,graded,0.0,"read 10, expected 5",31.71749761630806,413.571753000042,65,"The bus leaves at 9:40 in the morning and the journey takes 85 minutes. The bus arrives at 11 o'clock. Therefore, the bus arrives at 11:40. The number of minutes after 11 o'clock is 10 minutes."
+tinyllama:latest,languages-en-ages,graded,0.0,"read 4, expected 17",30.63609544765643,414.12882899999204,34,"Meera is 4 years older than Anu. Their ages add up to 30. Therefore, Meera is 4 years older than Anu."
+tinyllama:latest,languages-en-hours,graded,0.0,"read 35, expected 210",32.51750525699668,195.68232000005992,18,There are 3 hours and 35 minutes in three and a half hours.
+tinyllama:latest,languages-en-discount,graded,0.0,"read 25, expected 600",32.43939625649367,420.9139629999754,21,The shirt costs 800 rupees after the 25% discount.
+tinyllama:latest,languages-en-mango,graded,0.0,"picked 'yes', expected 'no'",34.152263208387794,412.65979600007086,11,"Yes, this mango is from the basket."
+tinyllama:latest,languages-en-height,graded,0.0,named none of the options,34.33431054063333,414.97255000012956,13,The shortest person in the given group is not named.
+tinyllama:latest,languages-en-review,graded,0.0,"picked 'good', expected 'bad'",31.358703799451145,412.52869699997063,41,"Based on the given text, the review is considered good. The review mentions that the food was cold and the waiter was rude, but does not provide any further details or criticisms."
+tinyllama:latest,languages-hi-change,graded,0.0,"read 600, expected 65",30.47292283296606,1048.6599840000963,54,Ravi's 45-rupee coin is worth 3 coins and costs 200 rupees. The value of the coin can be written as 3 x 200 = 600 rupees.
+tinyllama:latest,languages-hi-bus,graded,0.0,"read 12, expected 5",30.55512073268359,1055.390007999904,65,"Sure, here's the updated sentence with the additional information:
+
+The sun rises at 6:40 AM and the travel is expected to last for 85 minutes. The traveler's watch will show 11 minutes after the first minute of the 12th minute."
+tinyllama:latest,languages-hi-ages,graded,0.0,"read 30, expected 17",30.261063709676566,832.3413739999523,200,"मीरा अनु से 4 साल बड़ी है। दोनों की उम्र का जोड़ 30 है। मीरा की उम्र कितने साल है? केवल संख्या लिखिए कि मीरा की उम्र कितने साल है।
+
+Explanation: The given text is a dialogue between a person and an AI assistant. The person is asking about the age of the other person, and the AI assistant is providing the information about their age. The given text is a summary of the information provided by the AI assistant"
+tinyllama:latest,languages-hi-hours,graded,0.0,no number in the answer,32.60145304229614,655.9332830001949,73,कुछ घंटे में कितने मिनट होते हैं कितना है। केवल संख्या किए जाएं।
+tinyllama:latest,languages-hi-discount,graded,0.0,"read 25, expected 600",29.76608778713085,1044.0223139999034,133,किसी कीमत 800 रुपये की होती है। दुकान 25% की छूट के बाद शर्ट कितने रुपये की होगी. केवल संख्या लिखिए कि शर्ट कितने रुपये की होगी.
+tinyllama:latest,languages-hi-mango,graded,1.0,"picked 'no', expected 'no'",29.573469246426107,832.6981459999843,120,"नहीं। यह आम टोकरी है। केवल हाँ या नहीं लिखिए।
+
+इस बात को अपने समय में कहा नहीं है। इस बात को अपने समय में कहा नह"
+tinyllama:latest,languages-hi-height,graded,0.0,named none of the options,30.280885493840866,670.9932040002968,120,"केवल नाम लिखिए किसकी है? लंबाई किसकी है? 
+
+केवल नाम लिखिए किसकी है? लंबाई किसकी है? 
+
+केवल नाम लिखिए किसकी है?"
+tinyllama:latest,languages-hi-review,graded,0.0,named none of the options,29.875813711355327,835.5564510002296,120,"""The rain was heavy and the wind was strong, but the rainbow was shining brightly."" This is a more accurate translation of the original sentence ""खाना ठंडा था और वेटर ने बदतमीज़ी की।"" The original sentence is not entirely accurate, as it does not convey the full impact of the rain on the scene. The rainbow is a symbol of hope and beauty, and the rain is a reminder of the natural world's"
+tinyllama:latest,languages-ml-change,graded,0.0,"read 200, expected 65",29.56940158324166,1243.8815890000114,148,"Ravichi 45 രൂപ വീതമുള്ള 3 നോട്ട്ബുക്കുകൾ വാങ്ങി, 200 രൂപയുടെ ഒരു നോട്ട് കൊടുത്തു. Ravichi എത്ര രൂപ തിരികെ കിട്ടും? സംഖ്യ മാത്രം എഴുതുക."
+tinyllama:latest,languages-ml-bus,graded,0.0,"read 0, expected 5",29.067456410079025,1263.2618269999512,200,"Yes, the 9:40-hour time zone (also known as the Pacific Standard Time Zone) began at 8:59 PM on June 21, 2021, and ended at 11:59 PM on June 21, 2021. The 11-hour time difference between the Pacific Standard Time Zone and the Eastern Standard Time Zone (also known as the Eastern Daylight Time Zone) is called Daylight Saving Time (DST).
+
+As for the 11-hour time difference, it is common for people to adjust their schedules and routines to accommodate DST. For example, if you are used to waking up at 7:00 AM and going to bed at 9:00 PM, you may adjust your schedule to wake up at 7:00 AM and go to bed at 8:00 PM during DST. However"
+tinyllama:latest,languages-ml-ages,graded,0.0,"read 4, expected 17",31.40899458947798,1058.7826680002763,146,"Yes, there are 4 vehicle types available for rent in this city:
+
+1. Sedans: This includes cars like sedans, coupes, and convertibles.
+
+2. SUVs: This includes SUVs like crossovers, SUVs, and pickup trucks.
+
+3. Mini vans: This includes vans like mini vans, cargo vans, and passenger vans.
+
+4. Rental cars: This includes rental cars like economy cars, compact cars, and midsize cars.
+
+The number of vehicle types available for rent in this city depends on the availability of rental car companies in the area."
+tinyllama:latest,languages-ml-hours,graded,0.0,no number in the answer,34.226448864015815,628.0883350000295,41,"Sure, I understand. Here's the revised sentence with the added phrase ""satisfying"":
+
+The mineral richness of the earth's interior is a satisfying discovery."
+tinyllama:latest,languages-ml-discount,graded,0.0,"read 19, expected 600",29.844434393502148,1041.9760179997866,200,"Yes, the 800-year-old St. Thomas Church in Kochi, Kerala, is a beautiful example of a Gothic-style church. The church has a unique architectural style that combines elements of Gothic, Romanesque, and Byzantine styles. The church's interior is adorned with intricate carvings, stained glass windows, and ornate decorations.
+
+The church's history dates back to the 16th century, and it has undergone several renovations and restorations over the years. The current structure was built in the 19th century, and it is considered one of the finest examples of Gothic architecture in India.
+
+Despite its age and historical significance, the church has undergone a significant decline in recent years. The church's roof has collapsed, and the church's interior has suffered damage from water and vandalism"
+tinyllama:latest,languages-ml-mango,graded,0.0,"picked 'yes', expected 'no'",30.475819899602186,1054.3482150001182,99,"Yes, this is correct. The phrase ""helpful AI assistant"" refers to a virtual assistant that provides assistance and support to humans. The phrase ""helpful AI"" refers to a type of AI that is designed to perform specific tasks and provide assistance to humans. In this context, ""helpful AI assistant"" refers to a virtual assistant that provides assistance and support to humans, but it does not necessarily have the capability to perform specific tasks or provide specific assistance."
+tinyllama:latest,languages-ml-height,graded,0.0,named none of the options,31.08619840144406,1057.4688900001092,120,"Yes, there are various ways to approach this question. Here are a few suggestions:
+
+1. Ask the person if they have any specific requests or preferences. This can help you tailor your responses to their needs and interests.
+
+2. Consider the person's background, culture, and values. For example, if they are from a Muslim background, you may want to emphasize the importance of respecting religious beliefs and values.
+
+3. Ask about their personal experiences or stories. This can help you understand their perspective and provide insights into their beliefs and"
+tinyllama:latest,languages-ml-review,graded,0.0,named none of the options,30.98970537104503,1082.745796999916,82,"Sure, I understand. ""Happiness is not abundant, it's shared."" This statement is not enough to convey the full meaning of happiness. Happiness is a feeling that is shared between individuals, and it requires a sense of mutual understanding and respect. It's not just about being happy for someone else's happiness, but also about being happy for oneself."
+tinyllama:latest,languages-te-change,graded,0.0,"read 10, expected 65",28.295907279971026,2408.253154000249,200,"Yes, the 45-day strike by the 30,000 Rupiah (Rs) per day workers in Indonesia has been called off after the government and unions reached a deal to end the strike. The strike, which began on November 26, had disrupted transportation, logistics, and supply chain operations across the country. The strike had affected the production and supply of goods, including food, medicine, and consumer goods. The strike had also led to shortages of essential goods, including fuel, food, and medicine. The strike had disrupted the lives of millions of Indonesians, causing economic losses and social unrest. The strike had been called off after the government and unions reached a deal to end the strike, which had been ongoing since November 26. The deal had included a 10% wage increase for the workers, as well as a commitment to negotiate with the unions over the"
+tinyllama:latest,languages-te-bus,graded,0.0,"read 160, expected 5",27.49648491810928,2592.5890309999886,200,"Yes, the 9:40 AM train from Guwahati to New Delhi passes through the Bhubaneswar-Puri-Rourkela (BPR) railway line, which is a 11-kilometer stretch of track. The railway line is known for its high-speed trains, and the 9:40 AM train is one of the fastest trains in India, with a top speed of 160 km/h. The railway line is also known for its scenic beauty, with lush greenery and waterfalls along the way. The Bhubaneswar-Puri-Rourkela railway line is a part of the Eastern Coastal Region (ECR), which is a network of railway lines that connects the eastern coastal regions of India. The ECR is a major transportation corridor, connecting major cities like Kolkata, Chennai, and Mumbai to the rest of"
+tinyllama:latest,languages-te-ages,graded,0.0,"read 30, expected 17",29.58517198814837,1700.6941110003027,155,"Yes, there are four spiritual gurus in the 4th stage of the 30-day Vyasa Puja. The Vyasa Puja is a Hindu ritual that is performed to seek divine blessings and achieve spiritual enlightenment. The spiritual gurus in this stage are known for their spiritual knowledge and wisdom, and they are considered to be the most powerful and influential figures in the Vyasa Puja tradition. The 30-day Vyasa Puja is a long and complex ritual that involves various rituals, prayers, and offerings. It is believed that by performing this ritual, one can achieve spiritual enlightenment and attain the highest level of spiritual awareness."
+tinyllama:latest,languages-te-hours,graded,0.0,no number in the answer,28.8796194936854,1136.5311330000623,200,"మూడున్నర గంటల్లో ఎన్ని నిమిషాలు ఉంటాయి? సంఖ్య మాత్రమే రాయండి.
+
+మూడున్నర గంటల్లో"
+tinyllama:latest,languages-te-discount,graded,0.0,"read 25, expected 600",27.50227753235815,2213.3269589999145,200,ఒక చొక్కా ధర 800 రూపాయలు. దుకాణం 25% తగ్గింపు ఇస్తుంది. తగ్గింపు తర్వాత చొక్కా ధర ఎన్
+tinyllama:latest,languages-te-mango,graded,0.0,"picked 'yes', expected 'no'",28.47002978332471,2153.2534540001507,93,"Yes, that's correct. AI assistants like Google Assistant and Amazon Alexa are designed to provide helpful and personalized recommendations based on user data and preferences. They use machine learning algorithms to analyze user interactions and preferences, and provide tailored suggestions and recommendations based on their knowledge and understanding of the user's needs and interests. This helps users to find the products, services, and information they need more efficiently and effectively."
+tinyllama:latest,languages-te-height,graded,0.0,"named several options: geetha, suma",28.95605460243216,1565.1271550000274,120,పేరు మాత్రమే రాయండి. పొడవు. గీత సుమ కంటే పొడవు.
+tinyllama:latest,languages-te-review,graded,0.0,named none of the options,28.580302074739397,2132.236498000111,120,"Certainly! While AI assistants can be helpful in various areas, they cannot replace human intelligence and creativity. The ability to analyze and understand complex data, make informed decisions, and solve problems is what makes humans unique and valuable.
+
+In terms of the ""Bhagavad Gita"" mentioned in the text, it is a philosophical text that has been studied and interpreted for centuries. It is not a ""how-to"" guide or a set of instructions for achieving a particular goal. Rather, it is a spiritual text that explores the nature"
+tinyllama:latest,languages-ta-change,graded,0.0,"read 200, expected 65",29.782904181931222,1478.5214069997892,152,"Yes, the Ravi Thali (45-page booklet) with 3 vegetarian dishes and 200 Rupayya (Indian) dishes has been printed and is available for purchase. The author, who is also known for her cookbooks, has made sure to include a variety of traditional Indian dishes in the Ravi Thali. The booklet is designed to be a guide for those who want to try out Indian cuisine, and the author has ensured that it is easy to navigate and understand. The booklet is available for purchase at Rs. 200, and it is a must-have for anyone who wants to explore the rich and diverse Indian culinary scene."
+tinyllama:latest,languages-ta-bus,graded,0.0,"read 3, expected 5",29.045110424037567,1501.6174689999389,69,"Yes, according to the given material, there are 85 newspapers in the world with a circulation of over 1 million. The article mentions that 11 newspapers have a circulation of over 1 million, with the most circulating newspaper being The New York Times with a circulation of over 3 million."
+tinyllama:latest,languages-ta-ages,graded,0.0,"read 30, expected 17",30.411248783022074,1070.5541520001134,72,"Yes, Ms. A is a helpful AI assistant. She can understand and respond to queries related to the 4th year of study in the MBA program at the University of Money. Ms. A's study program includes 30. Ms. A's study program is also available to Ms. A."
+tinyllama:latest,languages-ta-hours,graded,0.0,no number in the answer,30.515545665845867,852.5280730000304,137,"No, there is no evidence to suggest that the Mundari people have a tradition of performing rituals or ceremonies in which they offer gifts or offerings to their ancestors. The Mundari people are known for their strong cultural traditions and beliefs, and they do not practice ancestor worship or offerings.
+
+In fact, the Mundari people are known for their strong sense of identity and pride in their cultural heritage, and they do not typically associate themselves with ancestor worship or offerings. Instead, they focus on their own unique traditions and beliefs, which are rooted in their history and their unique cultural practices."
+tinyllama:latest,languages-ta-discount,graded,0.0,"read 100, expected 600",31.205784888565468,1087.4637150000126,94,"Sure, that's correct! The 800-rupee bill with a 25% marking is still in circulation. The marking on the bill indicates that it is a 25%-marked bill, which means it has been issued with a lower denomination than the 100-rupee bill. This means that the bill is still in circulation and can be used for transactions."
+tinyllama:latest,languages-ta-mango,graded,0.0,named none of the options,30.492711394956846,1250.4239270001563,54,"Sure, here's a revised version of the text with the added sentence:
+
+You are a helpful AI assistant. While there are many helpful things about this world, it's not always easy to understand the limitations of our abilities."
+tinyllama:latest,languages-ta-height,graded,0.0,named none of the options,29.215142500509444,852.8338579999399,120,"Yes, you can indeed help a person with a difficult task. A person with a similar name to yours, for example, may have a similar name or a name that sounds similar. In this case, you can use the pronunciation of the person's name to help them out.
+
+As for whether or not a person with a similar name to yours is likely to have a similar name or a name that sounds similar, it depends on the context. In general, people with similar names tend to have similar names, but there are exceptions. It's always a good idea to"
+tinyllama:latest,languages-ta-review,graded,0.0,"picked 'good', expected 'bad'",28.831975484583133,1278.88124600031,98,"Sure, I understand. ""Playing music is a good thing, but it's not the only thing that matters. A responsible musician should also be a responsible citizen."" This is a common misconception about music, and it's important to distinguish between the two. Music is a form of art, and it's not just about entertaining people. It's also about inspiring and educating people, and making a positive impact on society."
+tinyllama:latest,reasoning-01,graded,0.0,"read 36, expected 1.5",32.825158842995215,416.2016099999164,32,"The train travels 84 km at a constant 56 km per hour, which is equal to 1 hour and 36 minutes."
+tinyllama:latest,reasoning-02,graded,0.0,"read 4, expected 3",33.254027516196224,416.23156099967673,11,The answer is 4 mangoe(s).
+tinyllama:latest,reasoning-03,graded,0.0,"picked 'yes', expected 'no'",33.803269198672375,418.27573499995196,16,"Yes, this shirt is one of Priya's shirt."
+tinyllama:latest,reasoning-04,graded,0.0,"read 31, expected 43",33.0692304339134,411.56078899985005,22,"The sequence is 3, 7, 13, 21, 31."
+tinyllama:latest,reasoning-05,graded,0.0,"read 130, expected 15",31.35910354775991,433.67563300034817,33,"The pen costs exactly 100 rupees more than the notebook. Therefore, the pen costs 130 rupees in total."
+tinyllama:latest,reasoning-06,graded,0.0,"read 15, expected 8",32.505743478057184,412.7691449998565,34,"The farm owner has 23 hens, and all but 8 of them have escaped. Therefore, the number of remaining hens is 15."
+tinyllama:latest,reasoning-07,graded,0.0,"picked 'tuesday', expected 'thursday'",39.60490150260996,411.11084499971184,5,Tuesday.
+tinyllama:latest,reasoning-08,graded,0.0,"read 60, expected 6",35.66620003388289,417.74775100020634,8,The number is 60.
+tinyllama:latest,reasoning-09,graded,0.0,"read 40, expected 30",30.671357680427455,842.6811049994285,24,"The second rope will be gone after 40 minutes, which is the number of minutes after the start."
+tinyllama:latest,reasoning-10,graded,0.0,"picked 'oranges', expected 'mixed'",33.033406938540075,837.6225680003699,13,The box labelled ORANGES contains only oranges.
+tinyllama:latest,summary-01,graded,0.8,covers 4 of 5 points,26.675892607015992,1734.7241589995974,295,"L'Internet des objets (IoT) désigne le réseau de objets physiques embarqués avec des sensors, des logiciels et d'autres technologies pour connecter et échangeer des données avec d'autres appareils et systèmes sur Internet. Ces objets incluent des objets domestiques comme des thermostats et des réfrigérateurs industriels, ainsi que des objets industriels comme des outils industriels. En 2025, il est estimé qu'il y aura plus de 75 milliards d'objets connectés globalement. L'IoT permet de gérer davantage de traitement, de meilleures données collectées et de meilleures efficacité dans les secteurs industriels tels que la santé, l'agriculture et la transportation. En matière de santé, les IoT appareils peuvent surveiller les vies des patients à distance, réduisant les visites hospitalières. En matière d'agriculture, les sensors de sol peuvent optimiser l'irrigation à distance. Toutefois, les risques d'accès à la confidentialité et les menaces de cybercriminels sont importantes, car le réseau IoT crée plus de points d'entrée pour les cybercriminels."
+tinyllama:latest,summary-02,graded,0.6,covers 3 of 5 points,25.812206902390624,1319.3906350006728,225,"L'évolution climatique s'appuie sur des changements naturels, principalement la consommation de gaz à effet de serre (GHG) depuis la révolution industrielle, qui a augmenté les concentrations de gaz à effet de serre dans l'atmosphère, entraînant des réchauffements de température. Les conséquences incluent des inondations plus fréquentes, des événements extrêmes de climat, la perte de glaciers et des perturbations des eaux, ainsi que des dommages à l'environnement. Les scientifiques prévoient que si les émissions de GHG sont réduites à 2-4°C par la fin du siècle, les températures seraient atteintes de 1,5°C à l'échelle globale. Les accords internationaux de Paris visent à limiter la hausse de la température à 1,5°C à l'échelle globale."
+tinyllama:latest,summary-03,graded,0.8,covers 4 of 5 points,28.64631245299584,1320.8118600005037,71,"Blockchain technology, originally designed for Bitcoin, has expanded far beyond cryptocurrency to provide transparency in supply chain management, secure patient records, and automated processes in healthcare. Despite its potential, blockchain faces scalability challenges, high energy consumption, regulatory uncertainty, and a steep learning curve for adoption."
+tinyllama:latest,summary-04,graded,0.8,covers 4 of 5 points,26.691117522526632,1315.236850000474,139,"Artificial intelligence (AI) is transforming the global job market in profound ways, creating new categories of jobs in AI development, data science, and machine learning operations. The World Economic Forum estimates that AI will dispense 85 million jobs but create 97 million new roles by 2025. The skills gap is a challenge, with workers displaced by automaton often lacking the technical skills required for new AI-driven roles. This has led to investment in reskilling programs by governments and corporations, with lower-income demographics and developing economies being disproportionately affected."
+tinyllama:latest,summary-05,graded,0.8,covers 4 of 5 points,28.11636446085518,1546.9686030000958,187,"Leveraging quantum mechanical phenomena like superposition and entanglement, quantum computing leverages the ability to perform computation using multiple possible solutions simultaneously. While classical computers can only perform one solution at a time, quantum computers can evaluate many possible solutions simultaneously, making them more efficient and practical for solving complex problems. Companies like IBM, Google, and startup companies like IoNQ and RIGETTI are racing to build practical quantum computers, with Google's Sycamore processor claiming quantum supremacy in 2019 by completing a task in 200 seconds that would take classical supercomputers 10,000 years. Quantum computing applications include cryptography, drug discovery, materials science, and optimization problems in logistics. However, qubits are extremely fragile and require temperatures near absolute zero to maintain coherence, making them challenging to maintain."
+tinyllama:latest,summary-06,graded,0.2,covers 1 of 5 points,26.216120594154734,2177.664722999907,226,"The microbiome, the vast community of triillions of microorganisms living in and on the human body, has emerged as a frontier in medical science, with the gut microbiome playing crucial roles in the immune system, mental health, and cancer immuno-therapy. Research has shown that the composition of gut bacteria varies significantly between healthy individuals and those with conditions such as obesity, diabetes, and autoimmune diseases. Feacal microbioa transplantation (FMT) has shown remarkable success in treating recurrent Clostridium difficile infections and is being investigated for IBD, autism, and neurological conditions. Diet is the most powerful modulator of the microbioome, with high-fiber, plant-rich diets promoting microbial diversity, while ultra-processed foods reduce it. The field faces significant challenges, including the variability of microbial composition between individuals and the difficulty of establishing causality versus correlation in relation to disease."
+tinyllama:latest,summary-07,graded,0.2,covers 1 of 5 points,26.25726550471636,1994.7951750000357,231,"Achieving natural language processing (NLP) using large language models (LLMs) requires a significant leap forward in terms of natural langauge processing. These models are trained on massive corpora of text using a transformer architecture and self-supervised learning, enabling them to perform remarkably well on tasks like question answering, code generation, and creative writing. However, they exhibit a range of failure modes, including hallucination (generating plausible but false information), sensitivity to prompt phrasing, difficulty with multi-step mathematical reasoning, and an inability to access real-time information. To address these concerns, alignment is a central concern, requiring techniques like reinforcement learning from human feedback (RLHF) to ensure LLMs behave safely and in accordance with human values. The computational and financial cost of training frontier models is enormous, creating a concentration of capability among a handful of well-funded organizations. Open-source alternatives like Mistral, Llamas, and Falcon challenge this concentration by making capable models accessible for local deployment."
+tinyllama:latest,summary-08,graded,0.8,covers 4 of 5 points,28.42327103322057,1313.4242469996025,123,"Solar energy is a fast-growing renewable energy source globally, with a cost of electricity that has fallen by over 90% in the last decade. China leads global solar manufacturing and capacity, followed by the United States, India, and Germany. Solar is intermittent, meaning it only generates power when the sun shines, but battery storage and grid improvements are critical for reliability. Rooftop solar and utility-scale solar farms play important roles in the energy mix, and many countries are aggressively expanding capacity to meet climate targets."
+tinyllama:latest,summary-09,graded,0.2,covers 1 of 5 points,26.143925213179127,1823.878596999748,234,"Crispr-CaSgR is a groundbreaking gene-editing technology that allows scientists to precisely edit DNA sequences in living organisms. Derived from a natural immune defense mechanism, it uses a guide RNA to direct the Cas9 protein — which acts like a molecular scissors — to a specific location in the genome, where it cuts and allows modifications. Crispr has accelerated research into gene therapy and has led to the first FDA-approved CRISPR therapy (Cas9vYy, approved in 2023 for sickle cell disease and beta-thalassemia). Beyond medicine, Crispr is being used to develop disease-resistant crops, control invasive species via gene drives, and create biofuels. Ethical debates surround germline editing (editing heritable DNA in embryos), as any changes would be passed to future generations, raising concerns about designer baiees and gene tiic inequality. Regulatory frameworks globally are still catching up to the pace of Crispr's capabilities."
+tinyllama:latest,summary-10,graded,0.2,covers 1 of 5 points,25.765723265242467,2066.966782000236,265,"Urbanization is accelerating globally, with the United Nations projecting that 68% of the world's population will live in urban areas by 2050, up from 55% in 2018. This rapid growth presents both opportunities and severe challenges. On the opportunity side, cities are engines of economic productivity — urban workers are on average 50% more productive than rural ones — and concentrated populations make it cheaper to deliver infrastructure, healthcare, and education. However, rapid unplanned urbanization leads to the proliferation of informal settlements (slums), overburdened infrastructure, worsening air and water quality, and increased urban heat island effects. Climate change compounds these challenges: sea-level rise threatens coastal cities, and extreme heat events disproportionatelly affect dense urban areas. The concept of the 'smart city' — using sensor data and AI to optimize urban services — is gaining traction, but deployment remains uneven between wealthy and developing nations. Inclusive urban planning that prioritizes affordable housing, transit, and green space is essential for making cities livable for all residents."

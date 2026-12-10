@@ -1,0 +1,545 @@
+{
+  "name": "coding",
+  "description": "Python functions, run against several test cases each. Most carry a twist on a familiar one.",
+  "tasks": [
+    {
+      "id": "coding-01",
+      "prompt": "Write a Python function called `fizzbuzz` that takes an integer n and returns 'FizzBuzz' if n is divisible by both 4 and 7, 'Fizz' if only by 4, 'Buzz' if only by 7, and otherwise n as a string. Reply with one Python code block and no explanation.",
+      "grader": {
+        "type": "code",
+        "function": "fizzbuzz",
+        "cases": [
+          {
+            "args": [
+              28
+            ],
+            "returns": "FizzBuzz"
+          },
+          {
+            "args": [
+              12
+            ],
+            "returns": "Fizz"
+          },
+          {
+            "args": [
+              21
+            ],
+            "returns": "Buzz"
+          },
+          {
+            "args": [
+              15
+            ],
+            "returns": "15"
+          },
+          {
+            "args": [
+              3
+            ],
+            "returns": "3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "coding-02",
+      "prompt": "Write a Python function called `count_runs` that counts the runs of identical characters in a string. For example, 'aabccc' has 3 runs. An empty string has 0. Reply with one Python code block and no explanation.",
+      "grader": {
+        "type": "code",
+        "function": "count_runs",
+        "cases": [
+          {
+            "args": [
+              "aabccc"
+            ],
+            "returns": 3
+          },
+          {
+            "args": [
+              ""
+            ],
+            "returns": 0
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "returns": 1
+          },
+          {
+            "args": [
+              "abab"
+            ],
+            "returns": 4
+          },
+          {
+            "args": [
+              "aaaa"
+            ],
+            "returns": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "coding-03",
+      "prompt": "Write a Python function called `is_palindrome` that returns True if a string is a palindrome, counting only letters and digits and ignoring case, and False otherwise. Reply with one Python code block and no explanation.",
+      "grader": {
+        "type": "code",
+        "function": "is_palindrome",
+        "cases": [
+          {
+            "args": [
+              "A man, a plan, a canal: Panama!"
+            ],
+            "returns": true
+          },
+          {
+            "args": [
+              "hello"
+            ],
+            "returns": false
+          },
+          {
+            "args": [
+              "No 'x' in Nixon"
+            ],
+            "returns": true
+          },
+          {
+            "args": [
+              "12-21"
+            ],
+            "returns": true
+          },
+          {
+            "args": [
+              "ab"
+            ],
+            "returns": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "coding-04",
+      "prompt": "Write a Python function called `tribonacci` that returns the nth tribonacci number. tribonacci(0) is 0, tribonacci(1) is 0, tribonacci(2) is 1, and each later one is the sum of the three before it. Reply with one Python code block and no explanation.",
+      "grader": {
+        "type": "code",
+        "function": "tribonacci",
+        "cases": [
+          {
+            "args": [
+              0
+            ],
+            "returns": 0
+          },
+          {
+            "args": [
+              1
+            ],
+            "returns": 0
+          },
+          {
+            "args": [
+              2
+            ],
+            "returns": 1
+          },
+          {
+            "args": [
+              4
+            ],
+            "returns": 2
+          },
+          {
+            "args": [
+              10
+            ],
+            "returns": 81
+          }
+        ]
+      }
+    },
+    {
+      "id": "coding-05",
+      "prompt": "Write a Python function called `first_index` that takes a sorted list, which may contain repeats, and a target. Return the index of the target's first appearance, or -1 if it is not there. Use binary search. Reply with one Python code block and no explanation.",
+      "grader": {
+        "type": "code",
+        "function": "first_index",
+        "cases": [
+          {
+            "args": [
+              [
+                1,
+                2,
+                2,
+                2,
+                3
+              ],
+              2
+            ],
+            "returns": 1
+          },
+          {
+            "args": [
+              [
+                5,
+                5,
+                5
+              ],
+              5
+            ],
+            "returns": 0
+          },
+          {
+            "args": [
+              [
+                1,
+                3,
+                5
+              ],
+              4
+            ],
+            "returns": -1
+          },
+          {
+            "args": [
+              [],
+              4
+            ],
+            "returns": -1
+          },
+          {
+            "args": [
+              [
+                1,
+                3,
+                5,
+                7
+              ],
+              7
+            ],
+            "returns": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "coding-06",
+      "prompt": "Write a Python function called `find_duplicates` that returns a sorted list of the values that appear more than once in a list. Reply with one Python code block and no explanation.",
+      "grader": {
+        "type": "code",
+        "function": "find_duplicates",
+        "cases": [
+          {
+            "args": [
+              [
+                1,
+                2,
+                3,
+                2,
+                4,
+                3,
+                5
+              ]
+            ],
+            "returns": [
+              2,
+              3
+            ]
+          },
+          {
+            "args": [
+              [
+                5,
+                1,
+                5,
+                1,
+                5
+              ]
+            ],
+            "returns": [
+              1,
+              5
+            ]
+          },
+          {
+            "args": [
+              [
+                1,
+                2
+              ]
+            ],
+            "returns": []
+          },
+          {
+            "args": [
+              []
+            ],
+            "returns": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "coding-07",
+      "prompt": "Write a Python function called `flatten` that flattens a list of integers and nested lists, of any depth, into a single list. Reply with one Python code block and no explanation.",
+      "grader": {
+        "type": "code",
+        "function": "flatten",
+        "cases": [
+          {
+            "args": [
+              [
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  [
+                    4,
+                    5
+                  ]
+                ],
+                [
+                  6
+                ]
+              ]
+            ],
+            "returns": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "args": [
+              [
+                1,
+                [
+                  2,
+                  [
+                    3,
+                    [
+                      4
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "returns": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "args": [
+              []
+            ],
+            "returns": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "coding-08",
+      "prompt": "Write a Python function called `rank_scores` that takes a dictionary of names and scores, and returns a list of the names, highest score first. Names with equal scores go in alphabetical order. Reply with one Python code block and no explanation.",
+      "grader": {
+        "type": "code",
+        "function": "rank_scores",
+        "cases": [
+          {
+            "args": [
+              {
+                "asha": 3,
+                "ravi": 9,
+                "meera": 5
+              }
+            ],
+            "returns": [
+              "ravi",
+              "meera",
+              "asha"
+            ]
+          },
+          {
+            "args": [
+              {
+                "zed": 1,
+                "amy": 1,
+                "bob": 2
+              }
+            ],
+            "returns": [
+              "bob",
+              "amy",
+              "zed"
+            ]
+          },
+          {
+            "args": [
+              {}
+            ],
+            "returns": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "coding-09",
+      "prompt": "Write a Python function called `balanced_brackets` that returns True if every (, [ and { in a string is closed by the right bracket in the right order, and False otherwise. Ignore other characters. Reply with one Python code block and no explanation.",
+      "grader": {
+        "type": "code",
+        "function": "balanced_brackets",
+        "cases": [
+          {
+            "args": [
+              "{[()]}"
+            ],
+            "returns": true
+          },
+          {
+            "args": [
+              "([)]"
+            ],
+            "returns": false
+          },
+          {
+            "args": [
+              "(("
+            ],
+            "returns": false
+          },
+          {
+            "args": [
+              "a(b)c]"
+            ],
+            "returns": false
+          },
+          {
+            "args": [
+              ""
+            ],
+            "returns": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "coding-10",
+      "prompt": "Write a Python function called `merge_ranges` that takes a list of [start, end] pairs and merges the ones that overlap or touch. Return the merged pairs sorted by start. Reply with one Python code block and no explanation.",
+      "grader": {
+        "type": "code",
+        "function": "merge_ranges",
+        "cases": [
+          {
+            "args": [
+              [
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  6
+                ],
+                [
+                  8,
+                  10
+                ]
+              ]
+            ],
+            "returns": [
+              [
+                1,
+                6
+              ],
+              [
+                8,
+                10
+              ]
+            ]
+          },
+          {
+            "args": [
+              [
+                [
+                  5,
+                  7
+                ],
+                [
+                  1,
+                  2
+                ]
+              ]
+            ],
+            "returns": [
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                7
+              ]
+            ]
+          },
+          {
+            "args": [
+              [
+                [
+                  1,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ]
+            ],
+            "returns": [
+              [
+                1,
+                5
+              ]
+            ]
+          },
+          {
+            "args": [
+              [
+                [
+                  1,
+                  9
+                ],
+                [
+                  2,
+                  3
+                ]
+              ]
+            ],
+            "returns": [
+              [
+                1,
+                9
+              ]
+            ]
+          },
+          {
+            "args": [
+              []
+            ],
+            "returns": []
+          }
+        ]
+      }
+    }
+  ]
+}

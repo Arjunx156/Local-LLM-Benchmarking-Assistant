@@ -1,0 +1,212 @@
+[
+ {
+  "run": "28a87230",
+  "model": "llama3:latest",
+  "question": "c001",
+  "old_score": 0.0,
+  "text": "Here is a Python function that meets your requirements:\n```\ndef fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)\n```\nHere's an explanation of how the function works:\n\n1. If `n` is divisible by both 3 and 5, we return 'FizzBuzz'.\n2. If `n` is only divisible by 3, we return 'Fizz'.\n3. If `n` is only divisible by 5, we return 'Buzz'.\n4. If `n` is not divisible by either 3 or 5, we simply convert it to a string and return it.\n\nNow, let's call the function with `fizzbuzz(15)`:\n```\nprint(fizzbuzz(15))  # Output: FizzBuzz\n```\nAs expected, since 15 is divisible by both 3 and 5, the output is 'FizzBuzz'."
+ },
+ {
+  "run": "28a87230",
+  "model": "llama3:latest",
+  "question": "c002",
+  "old_score": 0.0,
+  "text": "Here is the Python function:\n```\ndef count_vowels(s):\n    return sum(1 for c in s.lower() if c in 'aeiou')\n```\nAnd here's how you can use it:\n```\nprint(count_vowels('Hello World'))  # Output: 3\n```\nExplanation:\n\n* The `sum` function is used to count the number of vowels.\n* The generator expression `(1 for c in s.lower() if c in 'aeiou')` iterates over each character `c` in the input string `s`, converted to lowercase using the `.lower()` method. It counts only characters that are vowels (i.e., those found in the string `'aeiou'`) and returns 1 for each vowel found.\n* The outer `sum` function adds up all these 1's, effectively counting the total number of vowels in the input string.\n\nWhen you call `count_vowels('Hello World')`, it correctly returns 3, since there are three vowels (e, o, and o) in the input string."
+ },
+ {
+  "run": "28a87230",
+  "model": "llama3:latest",
+  "question": "c003",
+  "old_score": 0.0,
+  "text": "Here is a Python function that does what you asked for:\n```\ndef is_palindrome(s):\n    s = ''.join(e for e in s if e.isalnum()).lower()\n    return s == s[::-1]\n```\nHere's an explanation of how the function works:\n\n1. The `isalnum()` method returns `True` if a character is alphanumeric (i.e., it's either a letter or a number). We use this to filter out spaces and non-alphanumeric characters from the input string.\n2. The `.lower()` method converts the entire string to lowercase, so that we can ignore case when checking for palindromes.\n3. We then check if the resulting string is equal to its reverse (`s[::-1]`). If it is, the original string was a palindrome.\n\nLet's test the function:\n```\nprint(is_palindrome('A man a plan a canal Panama'))\n```\nThis should print `True`, because \"A man a plan a canal Panama\" is indeed a palindrome when ignoring spaces and case.\n\nNote that this implementation assumes that the input string only contains ASCII characters. If you need to support non-ASCII characters, you may want to use a more sophisticated approach to filtering out non-alphanumeric characters."
+ },
+ {
+  "run": "28a87230",
+  "model": "llama3:latest",
+  "question": "c004",
+  "old_score": 0.0,
+  "text": "Here is a Python function that calculates the nth Fibonacci number:\n```\ndef fibonacci(n):\n    if n <= 1:\n        return n\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n```\nThis function uses a recursive approach to calculate the Fibonacci numbers. The base cases are `fib(0)` and `fib(1)`, which are defined as 0 and 1, respectively. For larger values of `n`, the function calls itself with arguments `n-1` and `n-2`, and returns the sum of these two values.\n\nNow, let's call this function with `n=10`:\n```\nprint(fibonacci(10))  # Output: 55\n```\nThe result is the 10th Fibonacci number, which is indeed 55.\n\nNote that while this recursive approach works for small values of `n`, it can become inefficient for larger values due to the repeated computation of earlier Fibonacci numbers. A more efficient approach would be to use an iterative method or a memoized recursive function."
+ },
+ {
+  "run": "28a87230",
+  "model": "llama3:latest",
+  "question": "c005",
+  "old_score": 0.0,
+  "text": "Here is a Python function that performs binary search on a sorted list:\n```\ndef binary_search(arr, target):\n    low = 0\n    high = len(arr) - 1\n\n    while low <= high:\n        mid = (low + high) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n\n    return -1\n```\nHere's an explanation of how the function works:\n\n1. We initialize `low` to 0, which is the index of the first element in the list, and `high` to the length of the list minus 1, which is the index of the last element.\n2. We loop until `low` is greater than `high`.\n3. In each iteration, we calculate the midpoint of the range `[low, high]` using the formula `(low + high) // 2`. This gives us the index of the middle element of the range.\n4. We compare the middle element to the target value:\n\t* If they're equal, we return the midpoint index.\n\t* If the middle element is less than the target value, we know that the target value must be in the second half of the range, so we set `low` to the midpoint index plus 1.\n\t* If the middle element is greater than the target value, we know that the target value must be in the first half of the range, so we set `high` to the midpoint index minus 1.\n5. If the loop completes without finding the target value, we return -1.\n\nNow, let's call the function with the example list:\n```\narr = [1, 3, 5, 7, 9, 11, 13]\nresult = binary_search(arr, 7)\nprint(result)  # Output: 3\n```\nThe output is 3, which is the index of the target value 7 in the list."
+ },
+ {
+  "run": "28a87230",
+  "model": "llama3:latest",
+  "question": "c006",
+  "old_score": 1.0,
+  "text": "Here is a Python function called `find_duplicates` that solves your problem:\n\n```Python\ndef find_duplicates(lst):\n    frequency = {}\n    for item in lst:\n        if item in frequency:\n            frequency[item] += 1\n        else:\n            frequency[item] = 1\n    return [k for k, v in frequency.items() if v > 1]\n\nprint(find_duplicates([1, 2, 3, 2, 4, 3, 5]))\n```\n\nWhen you call `find_duplicates([1, 2, 3, 2, 4, 3, 5])` and print the result, it will return a sorted list of values that appear more than once in the input list."
+ },
+ {
+  "run": "28a87230",
+  "model": "llama3:latest",
+  "question": "c007",
+  "old_score": 1.0,
+  "text": "Here is a Python function that does what you described:\n```\ndef flatten(nested_list):\n    flat_list = []\n    for item in nested_list:\n        if isinstance(item, list) and len(item) <= 2:  # only go up to 2 levels deep\n            flat_list.extend(flatten(item))  # recursive call\n        else:\n            flat_list.append(item)\n    return flat_list\n\nprint(flatten([[1, 2], [3, [4, 5]], [6]]))\n```\nHere's an explanation of how the function works:\n\n1. We initialize an empty list `flat_list` to store the flattened elements.\n2. We iterate over each item in the input `nested_list`.\n3. If the item is a list and its length is <= 2, we recursively call `flatten` on that sublist (to flatten it up to 2 levels deep). We then extend our `flat_list` with the result of the recursive call.\n4. If the item is not a list or its length > 2, we simply append it to our `flat_list`.\n5. Finally, we return the flattened list.\n\nCalling `flatten([[1, 2], [3, [4, 5]], [6]])` and printing the result gives:\n```\n[1, 2, 3, 4, 5, 6]\n```\nWhich is the expected output!"
+ },
+ {
+  "run": "28a87230",
+  "model": "llama3:latest",
+  "question": "c008",
+  "old_score": 0.0,
+  "text": "Here is the Python function `sort_by_value` that does what you described:\n```\ndef sort_by_value(d):\n    return sorted(d.items(), key=lambda x: x[1], reverse=True)\n```\nHere's an explanation of how it works:\n\n* The `items()` method returns a list of (key, value) tuples from the dictionary.\n* We pass this list to the `sorted` function, which sorts the list based on the values in descending order. To do this, we use the `key` argument and provide a lambda function that extracts the value from each tuple (`x[1]`). The `reverse=True` argument tells `sorted` to sort in descending order.\n\nNow, let's test it:\n```\nprint(sort_by_value({'a': 3, 'b': 1, 'c': 4, 'd': 2}))\n```\nThis will print the following output:\n```\n[('c', 4), ('a', 3), ('d', 2), ('b', 1)]\n```\nAs expected, the list is sorted by value in descending order!"
+ },
+ {
+  "run": "28a87230",
+  "model": "llama3:latest",
+  "question": "c009",
+  "old_score": 0.0,
+  "text": "Here is a Python function that does what you asked for:\n```\ndef balanced_parens(s):\n    \"\"\"\n    Returns True if the input string has balanced brackets ((), [], {}), False otherwise.\n    \"\"\"\n    stack = []\n    bracket_map = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    open_brackets = set([\"(\", \"[\", \"{\"])\n\n    for c in s:\n        if c in open_brackets:\n            stack.append(c)\n        elif c in bracket_map:\n            if not stack or stack.pop() != bracket_map[c]:\n                return False\n\n    return not stack\n```\nHere's an explanation of how the function works:\n\n1. We use a stack to keep track of the opening brackets we encounter.\n2. We also maintain a dictionary `bracket_map` that maps closing brackets to their corresponding opening brackets.\n3. We iterate through each character in the input string.\n4. If we encounter an opening bracket, we push it onto the stack.\n5. If we encounter a closing bracket, we check if the stack is empty or if the top of the stack doesn't match the current closing bracket (using `bracket_map`). If either condition is true, we return False.\n6. Finally, we return True only if the stack is empty at the end of the iteration.\n\nNow, let's test the function:\n```\nprint(balanced_parens('{[()]}'))  # Should print: True\n```\nIndeed, the string `{[()]}` has balanced brackets!"
+ },
+ {
+  "run": "28a87230",
+  "model": "llama3:latest",
+  "question": "c010",
+  "old_score": 1.0,
+  "text": "Here is a Python function that calculates the length of the longest common subsequence (LCS) of two strings:\n\n```Python\ndef lcs_length(X, Y):\n    m = len(X)\n    n = len(Y)\n\n    L = [[0] * (n + 1) for _ in range(m + 1)]\n\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n\n            if X[i - 1] == Y[j - 1]:\n                L[i][j] = L[i - 1][j - 1] + 1\n            else:\n                L[i][j] = max(L[i - 1][j], L[i][j - 1])\n\n    return L[m][n]\n\nprint(lcs_length('ABCBDAB', 'BDCAB'))\n```\n\nThis function uses dynamic programming to build a 2D array `L` where `L[i][j]` is the length of the LCS of the first `i` characters of `X` and the first `j` characters of `Y`. The LCS length is then the value at the bottom-right corner of this array.\n\nWhen you call `lcs_length('ABCBDAB', 'BDCAB')`, it prints the result: 4. This means that the longest common subsequence of these two strings has a length of 4, which is `\"BCBA\"`.\n\nNote: The LCS itself can be constructed by tracing back from the bottom-right corner to the top-left corner of the `L` array, following the diagonal or horizontal/vertical edges depending on whether the corresponding characters in `X` and `Y` are equal."
+ },
+ {
+  "run": "8da4b71f",
+  "model": "llama3:latest",
+  "question": "c001",
+  "old_score": 1.0,
+  "text": "Here is a Python function called `fizzbuzz` that meets your requirements:\n```\ndef fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)\n\nprint(fizzbuzz(15))  # Output: FizzBuzz\n```\nHere's how the function works:\n\n1. If `n` is divisible by both 3 and 5, return `'FizzBuzz'`.\n2. If `n` is only divisible by 3, return `'Fizz'`.\n3. If `n` is only divisible by 5, return `'Buzz'`.\n4. Otherwise, convert `n` to a string and return it.\n\nCalling `fizzbuzz(15)` with the above implementation will indeed print `'FizzBuzz'`, as expected!"
+ },
+ {
+  "run": "8da4b71f",
+  "model": "llama3:latest",
+  "question": "c002",
+  "old_score": 1.0,
+  "text": "Here is a Python function that does what you asked for:\n```\ndef count_vowels(s):\n    s = s.lower()  # convert to lowercase\n    vowels = 'aeiou'\n    return sum(1 for c in s if c in vowels)\n\nprint(count_vowels('Hello World'))  # Output: 3\n```\nHere's an explanation of how the function works:\n\n1. `s.lower()` converts the input string `s` to lowercase, so that we can ignore case when counting vowels.\n2. We define a string `vowels` containing all the vowel characters (a, e, i, o, u) in lowercase.\n3. The `sum` function is used with a generator expression to count the number of characters in `s` that are also in `vowels`. For each character `c` in `s`, we check if it's in `vowels` using the `in` operator, and if so, add 1 to the sum.\n4. Finally, we print the result of calling `count_vowels('Hello World')`.\n\nWhen you run this code, you should see that the output is `3`, indicating that there are three vowels in the string \"Hello World\"."
+ },
+ {
+  "run": "8da4b71f",
+  "model": "llama3:latest",
+  "question": "c003",
+  "old_score": 1.0,
+  "text": "Here's how you can solve this problem in Python:\n\n```Python\ndef is_palindrome(s):\n    s = s.replace(\" \", \"\").lower()  # remove spaces and convert to lowercase\n    return s == s[::-1]  # check if string is equal to its reverse\n\nprint(is_palindrome('A man a plan a canal Panama'))\n```\n\nIn this function, we first remove all the spaces from the input string using the `replace` method. Then we convert the entire string to lowercase using the `lower` method.\n\nAfter that, we check if the resulting string is equal to its reverse (`s[::-1]`). If it is, then the original string was a palindrome and we return `True`. Otherwise, we return `False`.\n\nWhen you call this function with the input 'A man a plan a canal Panama', it will return `True` because the string is indeed a palindrome when ignoring spaces and case."
+ },
+ {
+  "run": "8da4b71f",
+  "model": "llama3:latest",
+  "question": "c004",
+  "old_score": 0.0,
+  "text": "Here is a Python function called `fibonacci` that returns the nth Fibonacci number:\n```\ndef fibonacci(n):\n    if n <= 1:\n        return n\n    else:\n        a, b = 0, 1\n        for i in range(2, n+1):\n            a, b = b, a + b\n        return b\n```\nHere's an explanation of how the function works:\n\n* If `n` is 0 or 1, we simply return `n`, since fib(0) = 0 and fib(1) = 1.\n* Otherwise, we initialize two variables `a` and `b` to 0 and 1, respectively, which will be used to calculate the Fibonacci sequence.\n* We then loop from 2 to `n+1`, updating `a` and `b` in each iteration using the recurrence relation `a, b = b, a + b`. This is the core of the Fibonacci algorithm.\n* Finally, we return the value of `b`, which will be the nth Fibonacci number.\n\nNow, let's call the function with `n=10`:\n```\nprint(fibonacci(10))  # Output: 55\n```\nThe result is indeed the 10th Fibonacci number, which is 55."
+ },
+ {
+  "run": "8da4b71f",
+  "model": "llama3:latest",
+  "question": "c005",
+  "old_score": 0.0,
+  "text": "Here is a Python function called `binary_search` that performs binary search on a sorted list:\n\n```Python\ndef binary_search(sorted_list, target):\n    low = 0\n    high = len(sorted_list) - 1\n    \n    while low <= high:\n        mid = (low + high) // 2\n        if sorted_list[mid] == target:\n            return mid\n        elif sorted_list[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n            \n    return -1\n```\n\nNow, let's call this function with the given list and target value:\n\n```Python\nprint(binary_search([1, 3, 5, 7, 9, 11, 13], 7))\n```\n\nThis will output: `3`, which is the index of the target value in the sorted list."
+ },
+ {
+  "run": "8da4b71f",
+  "model": "llama3:latest",
+  "question": "c006",
+  "old_score": 0.0,
+  "text": "Here is a Python function that solves the problem:\n```\ndef find_duplicates(lst):\n    freq = {}\n    for item in lst:\n        if item in freq:\n            freq[item] += 1\n        else:\n            freq[item] = 1\n    return [k for k, v in freq.items() if v > 1]\n```\nHere's an explanation of how the function works:\n\n1. We create an empty dictionary `freq` to store the frequency of each item in the input list.\n2. We iterate through the input list, and for each item, we check if it's already in the `freq` dictionary. If it is, we increment its count by 1. If not, we set its count to 1.\n3. Finally, we use a list comprehension to create a new list containing only the items that appear more than once (i.e., those with a frequency greater than 1). We return this list.\n\nNow, let's call the function and print the result:\n```\nprint(find_duplicates([1, 2, 3, 2, 4, 3, 5]))\n```\nThis should output: `[2, 3]`, which are the duplicate values in the input list.\n\nNote that the returned list is sorted because dictionaries preserve the order of items inserted. In Python 3.7 and later, dictionaries maintain insertion order, while in earlier versions of Python, dictionaries may not maintain a specific order."
+ },
+ {
+  "run": "8da4b71f",
+  "model": "llama3:latest",
+  "question": "c007",
+  "old_score": 1.0,
+  "text": "Here is a Python function called `flatten` that flattens a nested list up to 2 levels deep into a single list:\n\n```Python\ndef flatten(nested_list):\n    flat_list = []\n    for item in nested_list:\n        if isinstance(item, list) and len(item) <= 2:\n            if len(item) == 1:\n                flat_list.extend(flatten(item))\n            else:\n                flat_list.append(item[0])\n                flat_list.extend(flatten(item[1:]))\n        else:\n            flat_list.append(item)\n    return flat_list\n\nprint(flatten([[1, 2], [3, [4, 5]], [6]]))\n```\n\nWhen you call `flatten([[1, 2], [3, [4, 5]], [6]])` and print the result, it will output:\n\n```Python\n[1, 2, 3, 4, 5, 6]\n```\n\nThis function works by iterating over each item in the input list. If the item is itself a list and has length less than or equal to 2, it recursively calls itself on that sublist (or sublists). This effectively flattens any sublists down to their individual elements. The base case for this recursion is when the sublist has only one element, in which case we just add it to our result list; if the sublist has two elements, we add the first element and then recursively flatten the rest of the sublist. If the item is not a list, we just add it to our result list."
+ },
+ {
+  "run": "8da4b71f",
+  "model": "llama3:latest",
+  "question": "c008",
+  "old_score": 0.0,
+  "text": "Here is the Python function `sort_by_value` that does what you described:\n```\ndef sort_by_value(d):\n    return sorted(d.items(), key=lambda x: x[1], reverse=True)\n```\nHere's an explanation of how it works:\n\n* The `sorted` function takes a list or iterable as input and returns a new list with the elements in sorted order.\n* We pass `d.items()` to `sorted`, which returns a list of (key, value) tuples representing the dictionary's key-value pairs.\n* The `key` argument specifies a function that is used to extract the sort key from each tuple. In this case, we use a lambda function that simply returns the value (i.e., `x[1]`) for each tuple.\n* We set `reverse=True` to sort in descending order.\n\nNow, let's call the function and print the result:\n```\nd = {'a': 3, 'b': 1, 'c': 4, 'd': 2}\nresult = sort_by_value(d)\nprint(result)  # Output: [('c', 4), ('a', 3), ('d', 2), ('b', 1)]\n```\nAs expected, the output is a list of (key, value) tuples sorted by value in descending order."
+ },
+ {
+  "run": "8da4b71f",
+  "model": "llama3:latest",
+  "question": "c009",
+  "old_score": 0.0,
+  "text": "Here is a Python function that uses a stack to check for balanced brackets:\n```\ndef balanced_parens(s):\n    \"\"\"\n    Returns True if the input string has balanced brackets ((), [], {}), False otherwise.\n    \"\"\"\n    stack = []\n    bracket_map = {')': '(', ']': '[', '}': '{'}\n\n    for c in s:\n        if c in bracket_map.values():\n            stack.append(c)\n        elif c in bracket_map:\n            if not stack or stack.pop() != bracket_map[c]:\n                return False\n\n    return not stack\n```\nHere's an explanation of how the function works:\n\n1. We create a stack to keep track of the opening brackets.\n2. We iterate through each character in the input string.\n3. If we encounter an opening bracket (i.e., one of the values in `bracket_map`), we push it onto the stack.\n4. If we encounter a closing bracket, we check if the top of the stack matches the corresponding opening bracket using the `bracket_map`. If it doesn't match or the stack is empty, we return False (i.e., the brackets are not balanced).\n5. Finally, we return True if the stack is empty after processing all characters in the input string.\n\nNow, let's test our function:\n```\nprint(balanced_parens('{[()]}'))  # Should print: True\n```\nIndeed, it returns `True`, indicating that the brackets are balanced!"
+ },
+ {
+  "run": "8da4b71f",
+  "model": "llama3:latest",
+  "question": "c010",
+  "old_score": 0.0,
+  "text": "Here is the Python function `lcs_length` to compute the length of the longest common subsequence of two strings using dynamic programming:\n```\ndef lcs_length(s1, s2):\n    m = len(s1)\n    n = len(s2)\n\n    # Create a 2D array to store lengths of LCS\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n\n    # Fill the table in bottom-up manner\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if s1[i - 1] == s2[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n\n    # The length of LCS is stored in the last cell\n    return dp[m][n]\n```\nAnd here's how you can call it with your example strings:\n```\nprint(lcs_length('ABCBDAB', 'BDCAB'))\n```\nThis should output `4`, which means that the longest common subsequence of `'ABCBDAB'` and `'BDCAB'` has length 4."
+ },
+ {
+  "run": "e55665a6",
+  "model": "llama3:latest",
+  "question": "c001",
+  "old_score": 1.0,
+  "text": "Here is a Python function that meets your requirements:\n```\ndef fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)\n\nprint(fizzbuzz(15))  # Output: FizzBuzz\n```\nHere's how the function works:\n\n1. If `n` is divisible by both 3 and 5, we return `'FizzBuzz'`.\n2. If `n` is only divisible by 3, we return `'Fizz'`.\n3. If `n` is only divisible by 5, we return `'Buzz'`.\n4. Otherwise, we convert `n` to a string using the `str()` function and return it.\n\nWhen we call `fizzbuzz(15)`, the function returns `'FizzBuzz'`, which is printed to the console when we use the `print()` function."
+ },
+ {
+  "run": "e55665a6",
+  "model": "llama3:latest",
+  "question": "c002",
+  "old_score": 0.0,
+  "text": "Here is a Python function called `count_vowels` that does what you asked for:\n```\ndef count_vowels(s):\n    vowels = 'aeiou'\n    s = s.lower()  # convert to lowercase for case-insensitivity\n    return sum(1 for c in s if c in vowels)\n```\nAnd here's the output when we call `count_vowels('Hello World')`:\n```\n>>> count_vowels('Hello World')\n2\n```\nExplanation:\n\n* The function takes a string `s` as input.\n* We define a string `vowels` containing all the vowels (a, e, i, o, u) in lowercase.\n* We convert the input string `s` to lowercase using the `lower()` method, so that we can count vowels regardless of case.\n* The `sum` function is used with a generator expression to iterate over each character `c` in the string. For each character, we check if it's in the `vowels` string using the `in` operator. If it is, we increment the sum by 1.\n* The final result is the count of vowels in the input string.\n\nYou can test this function with different inputs to verify its correctness!"
+ },
+ {
+  "run": "e55665a6",
+  "model": "llama3:latest",
+  "question": "c003",
+  "old_score": 1.0,
+  "text": "Here is a Python function that meets your requirements:\n\n```Python\ndef is_palindrome(s):\n    s = s.replace(\" \", \"\").lower()  # remove spaces and convert to lowercase\n    return s == s[::-1]  # check if string is equal to its reverse\n\nprint(is_palindrome('A man a plan a canal Panama'))\n```\n\nWhen you run this code, it will print `True`, because the function correctly identifies 'A man a plan a canal Panama' as a palindrome ignoring spaces and case.\n\nHere's how the function works:\n\n- It uses the `replace` method to remove all spaces from the string.\n- It converts the string to lowercase using the `lower` method.\n- Then it checks if the resulting string is equal to its reverse. If they are equal, the original string is a palindrome."
+ },
+ {
+  "run": "e55665a6",
+  "model": "llama3:latest",
+  "question": "c004",
+  "old_score": 0.0,
+  "text": "Here is a simple recursive function to calculate the nth Fibonacci number:\n\n```Python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n```\n\nHowever, this function is not efficient for large values of `n` because it does a lot of repeated computation. A more efficient way to calculate the nth Fibonacci number is to use dynamic programming and store the results in a list:\n\n```Python\ndef fibonacci(n):\n    fib_list = [0, 1]\n    while len(fib_list) < n+1:\n        fib_list.append(fib_list[-1] + fib_list[-2])\n    return fib_list[n]\n```\n\nNow, let's call `fibonacci(10)` and print the result:\n\n```Python\nprint(fibonacci(10))\n```\n\nThis will output: `55`"
+ },
+ {
+  "run": "e55665a6",
+  "model": "llama3:latest",
+  "question": "c005",
+  "old_score": 0.0,
+  "text": "Here is a Python function called `binary_search` that performs binary search on a sorted list:\n```\ndef binary_search(arr, target):\n    low = 0\n    high = len(arr) - 1\n\n    while low <= high:\n        mid = (low + high) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n\n    return -1\n```\nHere's an explanation of how the function works:\n\n1. We initialize two variables: `low` to 0, which is the index of the first element in the array, and `high` to the length of the array minus 1, which is the index of the last element in the array.\n2. We loop until `low` is greater than `high`.\n3. In each iteration, we calculate the midpoint of the range `[low, high]` using the formula `(low + high) // 2`. This gives us the index of the middle element of the range.\n4. We compare the middle element to the target value:\n\t* If they're equal, we return the index of the middle element (i.e., the target value is found).\n\t* If the middle element is less than the target value, we know that the target value must be in the second half of the range, so we set `low` to `mid + 1`.\n\t* If the middle element is greater than the target value, we know that the target value must be in the first half of the range, so we set `high` to `mid - 1`.\n5. If the loop completes without finding the target value, we return `-1`.\n\nNow, let's call the function with the example you provided:\n```\narr = [1, 3, 5, 7, 9, 11, 13]\ntarget = 7\nresult = binary_search(arr, target)\nprint(result)  # Output: 3\n```\nThe output is `3`, which is the index of the target value (7) in the array."
+ },
+ {
+  "run": "e55665a6",
+  "model": "llama3:latest",
+  "question": "c006",
+  "old_score": 1.0,
+  "text": "Here is a Python function that does what you asked for:\n```\ndef find_duplicates(lst):\n    freq = {}\n    duplicates = []\n    for item in lst:\n        if item in freq:\n            freq[item] += 1\n        else:\n            freq[item] = 1\n    for key, value in freq.items():\n        if value > 1:\n            duplicates.append(key)\n    return sorted(duplicates)\n\nprint(find_duplicates([1, 2, 3, 2, 4, 3, 5]))\n```\nThis function uses a dictionary to keep track of the frequency of each item in the input list. Then it iterates over the frequency dictionary and adds items that appear more than once to a separate list, which is then returned sorted.\n\nWhen you call `find_duplicates([1, 2, 3, 2, 4, 3, 5])` and print the result, you should get:\n```\n[2, 3]\n```\nThis is because the values 2 and 3 appear more than once in the input list."
+ },
+ {
+  "run": "e55665a6",
+  "model": "llama3:latest",
+  "question": "c007",
+  "old_score": 1.0,
+  "text": "Here is the Python function you asked for:\n```\ndef flatten(nested_list):\n    flat_list = []\n    for item in nested_list:\n        if isinstance(item, list) and len(item) <= 2:  # check if it's a sublist\n            if len(item) == 1:  # if the sublist has only one element\n                flat_list.append(item[0])\n            else:\n                flat_list.extend(item)\n        else:\n            flat_list.append(item)\n    return flat_list\n\nprint(flatten([[1, 2], [3, [4, 5]], [6]]))\n```\nWhen you run this code with the provided input `[[1, 2], [3, [4, 5]], [6]]`, it will print:\n```\n[1, 2, 3, 4, 5, 6]\n```\nHere's how the function works:\n\n1. Initialize an empty list `flat_list` to store the flattened result.\n2. Iterate through each item in the input `nested_list`.\n3. For each item, check if it's a sublist (i.e., a list with at most two elements). If so:\n   * If the sublist has only one element, append that single element to `flat_list`.\n   * If the sublist has two or more elements, extend `flat_list` with all elements from the sublist.\n4. If the item is not a sublist (i.e., it's a single value), simply append it to `flat_list`.\n5. Return the flattened list `flat_list`.\n\nNote that this function only flattens up to 2 levels deep, as requested."
+ },
+ {
+  "run": "e55665a6",
+  "model": "llama3:latest",
+  "question": "c008",
+  "old_score": 0.0,
+  "text": "Here is a Python function that does what you described:\n```\ndef sort_by_value(d):\n    return sorted(d.items(), key=lambda x: x[1], reverse=True)\n```\nLet's break it down:\n\n* `d.items()` returns a list of tuples, where each tuple contains a key-value pair from the original dictionary.\n* The `key` argument to the `sorted` function specifies that we want to sort by the value (i.e., the second element) of each tuple. We use a lambda function to extract this value from each tuple.\n* The `reverse=True` argument tells `sorted` to sort in descending order.\n\nNow, let's call the function and print the result:\n```\nprint(sort_by_value({'a': 3, 'b': 1, 'c': 4, 'd': 2}))\n# Output: [('c', 4), ('a', 3), ('d', 2), ('b', 1)]\n```\nAs expected, the function returns a list of (key, value) tuples sorted by value in descending order."
+ },
+ {
+  "run": "e55665a6",
+  "model": "llama3:latest",
+  "question": "c009",
+  "old_score": 0.0,
+  "text": "Here is a Python function that uses a stack to check for balanced parentheses:\n```\ndef balanced_parens(s):\n    stack = []\n    mapping = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n\n    for char in s:\n        if char in mapping.values():\n            stack.append(char)\n        elif char in mapping.keys():\n            if not stack or mapping[char] != stack.pop():\n                return False\n\n    return not stack\n```\nHere's an explanation of how the function works:\n\n1. We initialize an empty stack `[]`.\n2. We define a dictionary `mapping` that maps closing parentheses to their corresponding opening parentheses.\n3. We iterate through each character in the input string `s`.\n4. If we encounter an opening parenthesis (`(`, `[`, or `{`), we push it onto the stack.\n5. If we encounter a closing parenthesis (`)`, `]`, or `}`), we check if:\n\t* The stack is empty (i.e., there's no matching opening parenthesis).\n\t* The top of the stack doesn't match the current closing parenthesis (e.g., `)` when the stack contains `[` instead of `(`).\n\tIf either condition is true, we return `False`, indicating that the parentheses are not balanced.\n6. If we reach the end of the string and the stack is empty, it means all parentheses were matched correctly, so we return `True`.\n\nNow, let's test the function with your example:\n```\nprint(balanced_parens('{[()]}'))  # Should print: True\n```\nThis should output `True`, indicating that the input string has balanced parentheses."
+ },
+ {
+  "run": "e55665a6",
+  "model": "llama3:latest",
+  "question": "c010",
+  "old_score": 1.0,
+  "text": "Here is a Python function to compute the length of the longest common subsequence (LCS) of two strings:\n\n```Python\ndef lcs_length(X , Y):\n    m = len(X)\n    n = len(Y)\n\n    L = [[0] * (n + 1) for _ in range(m + 1)]\n\n    for i in range(1, m+1):\n        for j in range(1, n+1):\n\n            if X[i-1] == Y[j-1]:\n                L[i][j] = L[i-1][j-1]+1\n            else:\n                L[i][j] = max(L[i-1][j],L[i][j-1])\n\n    return L[m][n]\n\nprint(lcs_length('ABCBDAB', 'BDCAB'))\n```\n\nWhen you call `lcs_length('ABCBDAB', 'BDCAB')`, it will print the length of the LCS, which is 4.\n\nHere's a brief explanation:\n\n- The function `lcs_length` takes two strings X and Y as inputs.\n- It initializes a 2D array L with dimensions (m+1) x (n+1), where m and n are the lengths of X and Y respectively. Each cell in the array will store the length of LCS for that particular subsequence of X and Y.\n- It then fills this array using the following rules:\n    - If the current characters in both strings match, it means we've found a character in our LCS, so we increase the length by 1.\n    - If they don't match, we choose the maximum length from the previous cell either horizontally or vertically because one of them could be part of our LCS.\n- Finally, the function returns the value at the bottom-right corner of the array, which represents the length of the LCS for the entire strings."
+ }
+]
